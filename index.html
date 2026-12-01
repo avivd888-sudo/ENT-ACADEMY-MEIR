@@ -1667,9 +1667,9 @@
   }
   .lm-progress {
     width: 100%; max-width: 480px;
-    height: 6px;
-    background: rgba(255,255,255,.10);
-    border-radius: 99px; overflow: hidden;
+    height: 12px;
+    background: rgba(255,255,255,.14);
+    border-radius: 99px;
   }
   .lm-progress-fill {
     height: 100%;
@@ -1785,25 +1785,65 @@
   .fp-btn-play:hover { background: linear-gradient(135deg, #6366f1, #4f46e5); }
   .fp-progress {
     position: absolute;
-    left: 12px; right: 12px; bottom: 4px;
-    height: 6px;
-    background: rgba(255,255,255,.10);
+    left: 12px; right: 12px; bottom: 3px;
+    height: 9px;
+    background: rgba(255,255,255,.14);
     border-radius: 99px;
-    overflow: hidden;
     cursor: pointer;
     transition: height .15s;
+    touch-action: none;           /* let a finger drag SCRUB instead of scrolling the page */
+    -webkit-user-select: none; user-select: none;
   }
-  .fp-progress:hover { height: 10px; bottom: 2px; }
+  /* Invisible tall hit-area so the thin bar is easy to grab with a fingertip. */
+  .fp-progress::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -11px; bottom: -11px;
+  }
+  .fp-progress:hover { height: 11px; }
   .fp-progress-fill {
+    position: relative;
     height: 100%;
     background: linear-gradient(90deg, #818cf8, #c4b5fd);
     border-radius: 99px;
     transition: width .1s linear;
     pointer-events: none;
   }
-  .lm-progress { cursor: pointer; }
-  .lm-progress:hover { height: 10px; }
-  .lm-progress-fill { pointer-events: none; transition: width .1s linear; }
+  /* Draggable knob at the playhead so it's obvious the bar can be scrubbed. */
+  .fp-progress-fill::after {
+    content: ""; position: absolute; right: -7px; top: 50%;
+    width: 14px; height: 14px; border-radius: 50%;
+    transform: translateY(-50%);
+    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  }
+  /* In-chapter episode scrubber — large, obvious and finger-draggable, right under the controls. */
+  .pod-scrub-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+  .pod-scrub {
+    position: relative; flex: 1; height: 14px;
+    background: rgba(255,255,255,.16);
+    border-radius: 99px; cursor: pointer;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+  }
+  .pod-scrub::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; bottom: -13px; }
+  .pod-scrub-fill {
+    position: relative; height: 100%;
+    background: linear-gradient(90deg, #818cf8, #c4b5fd);
+    border-radius: 99px; transition: width .1s linear; pointer-events: none;
+  }
+  .pod-scrub-fill::after {
+    content: ""; position: absolute; right: -9px; top: 50%;
+    width: 20px; height: 20px; border-radius: 50%; transform: translateY(-50%);
+    background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+  .pod-scrub-label { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.85); min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+  .lm-progress { cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; }
+  .lm-progress::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
+  .lm-progress:hover { height: 14px; }
+  .lm-progress-fill { position: relative; pointer-events: none; transition: width .1s linear; }
+  .lm-progress-fill::after {
+    content: ""; position: absolute; right: -9px; top: 50%;
+    width: 18px; height: 18px; border-radius: 50%;
+    transform: translateY(-50%);
+    background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45);
+  }
   @media (max-width: 540px) {
     #floating-player { right: 10px; left: auto; padding: 9px 12px; gap: 9px; bottom: 74px; max-width: calc(100vw - 20px); /* compact card above mobile tabbar, right-docked so it never covers centered buttons */ }
     .fp-art { width: 38px; height: 38px; font-size: 18px; }
@@ -4043,6 +4083,7 @@ const I = {
 /* ---------------- SECTIONS (Cummings 8e Parts) ---------------- */
 const SECTIONS = [
   { id: 'surgprep',    name: '⭐ Surgery Prep · on-call',                          chapters: 'prep',   volume: 'Prep',   color: '#eab308' },
+  { id: 'reference',   name: '📚 Reference · Anatomy & Exam',                      chapters: 'ref',    volume: 'Ref',    color: '#0ea5e9' },
   { id: 'foundations', name: 'Foundations',                                       chapters: '1–4',    volume: 'Vol. 1', color: '#64748b' },
   { id: 'part1',       name: 'Part 1 · General Otolaryngology',                   chapters: '5–14',   volume: 'Vol. 1', color: '#3b82f6' },
   { id: 'part2',       name: 'Part 2 · Facial Plastic & Reconstructive Surgery',  chapters: '15–33',  volume: 'Vol. 1', color: '#f97316' },
@@ -4061,6 +4102,11 @@ const SURGERY_PREP = [
   { week: 902, section: 'surgprep', chapter: 902, prep: true, title: 'Parathyroidectomy — Indications, Imaging, Approach & Follow-up', chapters: 'Surgery prep · Parathyroid' },
   { week: 903, section: 'surgprep', chapter: 903, prep: true, title: 'Thyroidectomy — Graves, Lugol & Preparation', chapters: 'Surgery prep · Thyroid' }
 ];
+/* Reference / learning units (not Cummings chapters) — foundational anatomy & exam. */
+const REFERENCE = [
+  { week: 910, section: 'reference', chapter: 910, ref: true, title: 'Neck Anatomy — Fascial Layers, Spaces & Triangles', chapters: 'Reference · Neck anatomy' },
+  { week: 911, section: 'reference', chapter: 911, ref: true, title: 'Cranial Nerves & Their Examination', chapters: 'Reference · Cranial nerves' }
+];
 /* Foundations (chs 1-4) = research / statistics / disparities / COVID — summarized as one unit.
    All remaining chapters (5-215) are individual units in chapter order. */
 const FOUNDATIONS_SUMMARY = `
@@ -4075,6 +4121,7 @@ const FOUNDATIONS_SUMMARY = `
 `;
 const CURRICULUM = [
   ...SURGERY_PREP,
+  ...REFERENCE,
   // ====== FOUNDATIONS ======
   { week: 1, section: 'foundations', chapter: null, chapterRange: '1–4', title: 'Foundations — Research, Statistics, Disparities & COVID-19', chapters: 'Vol. 1 · Ch. 1–4', page: 2, isFoundations: true },
 
@@ -16419,6 +16466,288 @@ const CONTENT = {
       { speaker: "cohost", text: "That's the prep — go operate well." }
     ]
   },
+  910: {
+    objectives: [
+      "Distinguish the superficial cervical fascia from the three layers of the deep cervical fascia.",
+      "Describe the investing, pretracheal, and prevertebral layers and what each encloses.",
+      "Explain the carotid sheath and the deep neck spaces (retropharyngeal, danger, prevertebral, parapharyngeal).",
+      "Trace how fascial planes direct the spread of deep neck infection to the mediastinum.",
+      "Review the anterior and posterior triangles and their key contents."
+    ],
+    summary: `
+      <h4>1. Superficial vs deep cervical fascia</h4>
+      <p>The neck is organized by fascia. The <strong>superficial cervical fascia</strong> is the subcutaneous layer — it contains the <strong>platysma</strong>, superficial veins (e.g., the <strong>external jugular vein</strong>), cutaneous nerves, superficial lymph nodes, and fat; it is not a discrete "layer" like the deep fascia. Beneath it, the <strong>deep cervical fascia</strong> is organized into <strong>three layers</strong> — investing, pretracheal, and prevertebral — plus the <strong>carotid sheath</strong>, and these planes define the spaces through which infection and tumor spread.</p>
+      <h4>2. Investing (superficial) layer of deep fascia</h4>
+      <p>The <strong>investing layer</strong> surrounds the entire neck like a <strong>collar</strong>. It <strong>splits to enclose two muscles — the sternocleidomastoid and the trapezius — and two glands — the submandibular and parotid</strong>. It attaches superiorly to the mandible, mastoid, occiput, and hyoid, and inferiorly to the clavicle, manubrium, acromion, and scapular spine.</p>
+      <h4>3. Pretracheal (middle) layer</h4>
+      <p>The <strong>pretracheal layer</strong> is in the anterior neck and has two parts: a <strong>muscular division</strong> enclosing the <strong>infrahyoid (strap) muscles</strong>, and a <strong>visceral division</strong> enclosing the <strong>thyroid, trachea, and esophagus</strong>, continuing posteriorly as the <strong>buccopharyngeal fascia</strong> over the pharynx and larynx. Crucially, it is <strong>continuous inferiorly into the mediastinum</strong>, so it is a conduit for infection to reach the <strong>anterior mediastinum</strong>.</p>
+      <h4>4. Prevertebral layer and the carotid sheath</h4>
+      <p>The <strong>prevertebral layer</strong> surrounds the <strong>vertebral column and the prevertebral/scalene/deep muscles</strong>, forms the <strong>floor of the posterior triangle</strong>, and extends laterally as the <strong>axillary sheath</strong>. It splits into a posterior <strong>prevertebral</strong> component and an anterior <strong>alar</strong> component, and the plane between them is the <strong>"danger space."</strong> The <strong>carotid sheath</strong> receives contributions from all three deep layers and contains the <strong>common/internal carotid artery, internal jugular vein, vagus nerve (CN X)</strong>, and deep cervical nodes (with the ansa cervicalis on its surface).</p>
+      <h4>5. The deep neck spaces — and how infection spreads</h4>
+      <p><strong>Retropharyngeal space</strong> — between the buccopharyngeal (visceral) fascia and the alar fascia; runs from the skull base to roughly the <strong>T4 level</strong> (where alar fuses with visceral fascia); infection here can descend to the mediastinum. The <strong>"danger space" (space 4)</strong> lies between the <strong>alar and prevertebral fascia</strong> and runs from the <strong>skull base all the way to the diaphragm</strong>, allowing rapid spread to the <strong>posterior mediastinum</strong> (hence "danger"). The <strong>prevertebral space</strong> lies between the prevertebral fascia and the vertebral bodies, extending to the coccyx. The <strong>parapharyngeal (lateral pharyngeal) space</strong> is an inverted cone from skull base to hyoid, divided by the styloid into a <strong>pre-styloid</strong> compartment (fat, deep parotid) and a <strong>post-styloid</strong> compartment (carotid sheath, CN IX–XII, sympathetic chain) — a central hub connecting the other spaces. The <strong>submandibular/sublingual space</strong> is the seat of <strong>Ludwig's angina</strong>.</p>
+      <h4>6. The triangles of the neck</h4>
+      <p>The sternocleidomastoid divides the neck into two triangles. The <strong>anterior triangle</strong> (midline, mandible, anterior SCM) subdivides into <strong>submental, submandibular (digastric), carotid, and muscular</strong> triangles. The <strong>posterior triangle</strong> (posterior SCM, trapezius, clavicle) subdivides into <strong>occipital and subclavian (supraclavicular)</strong> triangles and contains the <strong>spinal accessory nerve (CN XI), the brachial plexus and cervical plexus, and the subclavian/transverse cervical vessels</strong>. These, with the nodal levels I–VII, map clinical anatomy onto the fascial framework.</p>
+    `,
+    keyPoints: [
+      { category: "Fascial layers", items: [
+        "Superficial cervical fascia: subcutaneous — platysma, external jugular vein, cutaneous nerves, fat (not a true deep layer).",
+        "Deep cervical fascia = 3 layers (investing, pretracheal, prevertebral) + carotid sheath."
+      ]},
+      { category: "What each encloses", items: [
+        "Investing: collar around neck; splits for SCM + trapezius (muscles) and submandibular + parotid (glands).",
+        "Pretracheal: muscular (strap muscles) + visceral (thyroid/trachea/esophagus; buccopharyngeal posteriorly) → continuous into ANTERIOR mediastinum. Prevertebral: vertebral column + deep muscles, floor of posterior triangle, axillary sheath; splits into alar + prevertebral (the danger space)."
+      ]},
+      { category: "Carotid sheath & spaces", items: [
+        "Carotid sheath (all 3 layers): carotid artery, internal jugular vein, vagus (CN X), deep nodes.",
+        "Retropharyngeal (skull base→~T4) ; DANGER space (alar↔prevertebral, skull base→diaphragm → posterior mediastinum); prevertebral (→coccyx); parapharyngeal (skull base→hyoid; pre-styloid fat/deep parotid vs post-styloid carotid sheath + CN IX–XII + sympathetic chain)."
+      ]},
+      { category: "Clinical / triangles", items: [
+        "Fascial planes direct infection: retropharyngeal/danger space → mediastinitis; submandibular space → Ludwig's angina.",
+        "Anterior triangle → submental/submandibular/carotid/muscular; posterior triangle → occipital/subclavian (contains CN XI, brachial & cervical plexus, subclavian vessels). Nodal levels I–VII overlay this."
+      ]}
+    ],
+    slides: [
+      { title: "Reference · Neck Anatomy — Fascial Layers & Spaces", subtitle: "Learning reference · neck", body: "<p style='font-size:18px;line-height:1.55;'>The fascial layers are the skeleton of neck anatomy — they enclose the structures and define the spaces through which infection and tumor spread.</p>" },
+      { title: "Superficial cervical fascia", body: "<ul><li>Subcutaneous layer.</li><li>Platysma, external jugular vein, cutaneous nerves, superficial nodes, fat.</li><li>NOT a discrete deep 'layer'.</li></ul>" },
+      { title: "Deep cervical fascia — overview", body: "<ul><li>Three layers: investing, pretracheal, prevertebral.</li><li>Plus the carotid sheath.</li><li>Define the deep neck spaces.</li></ul>" },
+      { title: "Investing layer", body: "<ul><li>Surrounds the whole neck like a collar.</li><li>Splits to enclose 2 muscles: SCM + trapezius.</li><li>And 2 glands: submandibular + parotid.</li></ul>" },
+      { title: "Pretracheal layer", body: "<ul><li>Muscular division: strap (infrahyoid) muscles.</li><li>Visceral division: thyroid, trachea, esophagus; buccopharyngeal fascia posteriorly.</li><li>Continuous into the ANTERIOR mediastinum.</li></ul>" },
+      { title: "Prevertebral layer", body: "<ul><li>Surrounds vertebral column + prevertebral/scalene/deep muscles.</li><li>Floor of the posterior triangle; axillary sheath.</li><li>Splits into alar + prevertebral → the 'danger space' between them.</li></ul>" },
+      { title: "Carotid sheath", body: "<ul><li>Contributions from all 3 deep layers.</li><li>Carotid artery + internal jugular vein + vagus (CN X) + deep nodes.</li><li>Ansa cervicalis on its surface.</li></ul>" },
+      { title: "Deep neck spaces", body: "<ul><li>Retropharyngeal: skull base → ~T4.</li><li><strong>Danger space</strong> (alar↔prevertebral): skull base → diaphragm → posterior mediastinum.</li><li>Prevertebral: → coccyx.</li><li>Parapharyngeal: skull base → hyoid; pre- vs post-styloid.</li></ul>" },
+      { title: "Parapharyngeal space", body: "<ul><li>Inverted cone, skull base → hyoid; central hub.</li><li>Pre-styloid: fat, deep lobe of parotid.</li><li>Post-styloid: carotid sheath, CN IX–XII, sympathetic chain.</li></ul>" },
+      { title: "Infection spread", body: "<ul><li>Retropharyngeal / danger space → mediastinitis.</li><li>Submandibular/sublingual space → Ludwig's angina (airway).</li><li>Parapharyngeal → carotid, cranial nerves; connects spaces.</li></ul>" },
+      { title: "Triangles of the neck", body: "<ul><li>Anterior (SCM/mandible/midline): submental, submandibular, carotid, muscular.</li><li>Posterior (SCM/trapezius/clavicle): occipital, subclavian — contains CN XI, brachial & cervical plexus, subclavian vessels.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Deep cervical fascia = 3 layers (investing — collar around SCM/trapezius/submandibular/parotid; pretracheal — straps + viscera into anterior mediastinum; prevertebral — spine/muscles, splits into alar + prevertebral) + carotid sheath.</li><li>Spaces: retropharyngeal (→T4), the danger space (alar↔prevertebral, → diaphragm/posterior mediastinum), prevertebral (→coccyx), and the parapharyngeal hub (pre-styloid fat/deep parotid vs post-styloid carotid sheath + CN IX–XII).</li><li>Fascial planes direct spread — retropharyngeal/danger → mediastinitis, submandibular → Ludwig's angina — and the SCM splits the neck into the anterior and posterior triangles.</li></ol>" }
+    ],
+    anatomy: [
+      { title: "The three deep layers at a glance", body: "<ul><li><strong>Investing</strong> — collar; splits for SCM, trapezius, submandibular & parotid glands.</li><li><strong>Pretracheal</strong> — strap muscles (muscular) + thyroid/trachea/esophagus and buccopharyngeal fascia (visceral); into the anterior mediastinum.</li><li><strong>Prevertebral</strong> — vertebral column & deep muscles; alar + prevertebral sublayers; axillary sheath.</li></ul>" },
+      { title: "Spaces and their craniocaudal extent", body: "<ul><li>Retropharyngeal: skull base → ~T4 (alar–visceral fusion).</li><li>Danger space: skull base → diaphragm (posterior mediastinum).</li><li>Prevertebral: skull base → coccyx.</li><li>Parapharyngeal: skull base → hyoid; post-styloid holds the carotid sheath and CN IX–XII + sympathetic chain.</li></ul>" }
+    ],
+    pearls: [
+      "The deep cervical fascia has three layers — investing, pretracheal, and prevertebral — plus the carotid sheath, and these planes define the spaces through which deep neck infection and tumor spread.",
+      "The investing layer surrounds the whole neck like a collar and splits to enclose two muscles (sternocleidomastoid and trapezius) and two glands (submandibular and parotid).",
+      "The pretracheal layer has a muscular division around the strap muscles and a visceral division enclosing the thyroid, trachea, and esophagus (continuing as the buccopharyngeal fascia), and it is continuous into the anterior mediastinum.",
+      "The prevertebral layer surrounds the vertebral column and deep muscles, forms the floor of the posterior triangle, and splits into alar and prevertebral sublayers, with the 'danger space' lying between them.",
+      "The carotid sheath, formed from all three deep layers, contains the carotid artery, the internal jugular vein, and the vagus nerve (CN X).",
+      "The retropharyngeal space runs from the skull base to about T4, whereas the danger space (between the alar and prevertebral fascia) runs from the skull base to the diaphragm — so infection in the danger space can spread rapidly to the posterior mediastinum.",
+      "The parapharyngeal space is divided by the styloid into a pre-styloid compartment (fat and deep parotid) and a post-styloid compartment (carotid sheath, cranial nerves IX–XII, and the sympathetic chain), and it is a central hub connecting the deep neck spaces; submandibular-space infection causes Ludwig's angina."
+    ],
+    flashcards: [
+      { q: "What is contained in the superficial cervical fascia, and how does it differ from the deep cervical fascia?", a: "The superficial cervical fascia is the subcutaneous layer containing the platysma, superficial veins such as the external jugular vein, cutaneous nerves, superficial lymph nodes, and fat; it is not a discrete layer. The deep cervical fascia, by contrast, is organized into three distinct layers (investing, pretracheal, prevertebral) plus the carotid sheath, which define the deep neck spaces." },
+      { q: "What does the investing layer of the deep cervical fascia enclose?", a: "It surrounds the entire neck like a collar and splits to enclose two muscles — the sternocleidomastoid and the trapezius — and two glands — the submandibular and parotid. It attaches superiorly to the mandible, mastoid, occiput, and hyoid, and inferiorly to the clavicle, manubrium, acromion, and scapular spine." },
+      { q: "Describe the pretracheal layer and its clinical significance.", a: "The pretracheal (middle) layer has a muscular division enclosing the infrahyoid strap muscles and a visceral division enclosing the thyroid, trachea, and esophagus (continuing posteriorly as the buccopharyngeal fascia). Because it is continuous inferiorly into the mediastinum, it is a route for infection to spread to the anterior mediastinum." },
+      { q: "What does the prevertebral layer form, and what is the 'danger space'?", a: "The prevertebral layer surrounds the vertebral column and the prevertebral, scalene, and deep muscles, forms the floor of the posterior triangle, and extends laterally as the axillary sheath. It splits into a prevertebral and an alar sublayer, and the potential space between the alar and prevertebral fascia is the 'danger space,' which runs from the skull base to the diaphragm." },
+      { q: "What are the contents of the carotid sheath?", a: "The carotid sheath — formed from contributions of all three deep cervical fascial layers — contains the common and internal carotid artery, the internal jugular vein, the vagus nerve (CN X), and deep cervical lymph nodes, with the ansa cervicalis lying on its surface." },
+      { q: "Compare the craniocaudal extent of the retropharyngeal space and the danger space, and the clinical consequence.", a: "The retropharyngeal space (between the buccopharyngeal/visceral fascia and the alar fascia) runs from the skull base to about T4, where the alar and visceral fasciae fuse. The danger space (between the alar and prevertebral fascia) runs from the skull base all the way to the diaphragm, so infection there can spread rapidly to the posterior mediastinum — the reason it is called the danger space." },
+      { q: "How is the parapharyngeal space divided, and what does each compartment contain?", a: "The parapharyngeal (lateral pharyngeal) space is an inverted cone from the skull base to the hyoid, divided by the styloid process into a pre-styloid compartment (fat and the deep lobe of the parotid) and a post-styloid compartment (the carotid sheath, cranial nerves IX–XII, and the cervical sympathetic chain). It is a central hub connecting the deep neck spaces." },
+      { q: "Name the subdivisions and key contents of the posterior triangle of the neck.", a: "The posterior triangle (bounded by the posterior border of sternocleidomastoid, the anterior border of trapezius, and the clavicle) is subdivided by the omohyoid into the occipital and subclavian (supraclavicular) triangles. Its key contents are the spinal accessory nerve (CN XI), the brachial and cervical plexuses, and the subclavian and transverse cervical vessels." }
+    ],
+    quiz: [
+      { stem: "Which structures are enclosed by the investing layer of the deep cervical fascia?",
+        options: ["Thyroid and trachea", "Sternocleidomastoid, trapezius, submandibular and parotid glands", "Carotid artery and vagus", "Vertebral column"],
+        correct: 1, explanation: "The investing layer splits to enclose two muscles (SCM, trapezius) and two glands (submandibular, parotid). The thyroid/trachea (option 0) are in the pretracheal visceral division, the carotid/vagus (option 2) are in the carotid sheath, and the vertebral column (option 3) is within the prevertebral layer." },
+      { stem: "The 'danger space' of the neck lies between which two fascial layers, and where can infection spread?",
+        options: ["Investing and pretracheal; to the axilla", "Alar and prevertebral fascia; to the posterior mediastinum (skull base to diaphragm)", "Buccopharyngeal and investing; to the parotid", "Carotid sheath walls; to the brain"],
+        correct: 1, explanation: "The danger space lies between the alar and prevertebral fascia and extends from the skull base to the diaphragm, allowing rapid spread to the posterior mediastinum. The other pairings (options 0,2,3) are incorrect." },
+      { stem: "The carotid sheath contains all of the following EXCEPT:",
+        options: ["Internal carotid artery", "Internal jugular vein", "Vagus nerve (CN X)", "Hypoglossal nerve (CN XII)"],
+        correct: 3, explanation: "The carotid sheath contains the carotid artery, internal jugular vein, and vagus nerve (CN X). The hypoglossal nerve (CN XII) runs nearby but is not a sheath content (though it passes close superiorly)." },
+      { stem: "The pretracheal (visceral) fascia is clinically important because it is continuous with the:",
+        options: ["Posterior mediastinum", "Anterior mediastinum", "Axillary sheath", "Cranial dura"],
+        correct: 1, explanation: "The pretracheal visceral fascia descends into the anterior mediastinum, a route for anterior mediastinitis. The posterior mediastinum (option 0) is reached via the danger/retropharyngeal spaces, the axillary sheath (option 2) is prevertebral, and the dura (option 3) is unrelated." },
+      { stem: "The post-styloid compartment of the parapharyngeal space contains:",
+        options: ["Fat and deep parotid", "The carotid sheath, cranial nerves IX–XII, and the sympathetic chain", "The thyroid gland", "The strap muscles"],
+        correct: 1, explanation: "The post-styloid parapharyngeal compartment holds the carotid sheath, cranial nerves IX–XII, and the sympathetic chain. The pre-styloid compartment (option 0) has fat and deep parotid; the thyroid and strap muscles (options 2,3) are anterior-visceral/pretracheal." },
+      { stem: "Which neck space infection classically causes Ludwig's angina?",
+        options: ["Retropharyngeal space", "Submandibular/sublingual space", "Prevertebral space", "Danger space"],
+        correct: 1, explanation: "Ludwig's angina is a cellulitis of the submandibular and sublingual spaces (usually odontogenic) that threatens the airway. The retropharyngeal, prevertebral, and danger spaces (options 0,2,3) are posterior spaces involved in other patterns of spread." }
+    ],
+    signs: [
+      { name: "Retropharyngeal fluid/widening", category: "imaging", description: "Widened prevertebral/retropharyngeal soft tissue on lateral neck imaging.", implication: "Retropharyngeal space infection — risk of descent to the mediastinum." },
+      { name: "Floor-of-mouth elevation + brawny submandibular swelling", category: "clinical", description: "Bilateral submandibular induration with tongue elevation and trismus.", implication: "Ludwig's angina — submandibular/sublingual space, airway emergency." },
+      { name: "Parapharyngeal mass displacing the tonsil medially", category: "clinical", description: "Medial bulging of the lateral pharyngeal wall/tonsil.", implication: "Parapharyngeal space lesion (deep parotid or post-styloid)." },
+      { name: "Post-styloid cranial neuropathies", category: "clinical", description: "Deficits of CN IX–XII and/or Horner syndrome with a deep neck mass.", implication: "Post-styloid parapharyngeal involvement (carotid sheath/nerves/sympathetic chain)." }
+    ],
+    podcastTitle: "Deep Dive · Neck Anatomy — Fascial Layers & Spaces",
+    podcastDuration: "~17 min - deep dive",
+    podcastScript: [
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena, here with Marcus, and this is a reference deep dive on the anatomy of the neck, built around the fascial layers — because the fascia is genuinely the skeleton of neck anatomy. It's what encloses every structure and, crucially, what defines the spaces through which infection and tumor spread. We'll go through the superficial fascia, the three deep layers, the carotid sheath, the deep neck spaces and how infection travels, and finally the triangles — and we'll finish with a clinical case. Marcus, start at the surface." },
+      { speaker: "cohost", text: "At the surface is the superficial cervical fascia — the subcutaneous layer. It's not one of the organized 'layers' we'll spend most of our time on; it's the loose connective tissue just under the skin, and it contains the platysma muscle, the superficial veins like the external jugular vein, the cutaneous sensory nerves, superficial lymph nodes, and fat. Deep to that is where the real architecture lives: the deep cervical fascia, which is organized into three distinct layers — investing, pretracheal, and prevertebral — plus the carotid sheath. Those planes are what you need to master, because they are the roadmap for deep neck infections." },
+      { speaker: "host",   text: "Let's take the three deep layers one at a time. Start with the investing layer." },
+      { speaker: "cohost", text: "The investing layer — also called the superficial layer of the deep cervical fascia — wraps around the entire neck like a collar. The memorable rule is that it splits to enclose two muscles and two glands. The two muscles are the sternocleidomastoid and the trapezius — the fascia divides to wrap around each. And the two glands are the submandibular gland and the parotid gland. It attaches superiorly up to the mandible, the mastoid, the occiput, and the hyoid, and inferiorly down to the clavicle, the manubrium, the acromion, and the spine of the scapula. So: a complete collar, splitting for SCM, trapezius, submandibular, and parotid." },
+      { speaker: "host",   text: "Now the pretracheal — the middle layer." },
+      { speaker: "cohost", text: "The pretracheal layer sits in the anterior neck and has two divisions. The muscular division wraps the strap muscles — the infrahyoid muscles. The visceral division encloses the airway and the swallowing tube — the thyroid gland, the trachea, and the esophagus — and it continues posteriorly around the pharynx and larynx as the buccopharyngeal fascia. The clinically critical feature is that the pretracheal visceral fascia is continuous inferiorly, straight down into the mediastinum. So an infection that gets into this visceral compartment — from the thyroid, the esophagus, the pharynx — has a direct highway into the anterior mediastinum. That's how anterior mediastinitis happens." },
+      { speaker: "host",   text: "And the prevertebral layer?" },
+      { speaker: "cohost", text: "The prevertebral layer is the deepest, and it wraps the vertebral column along with the prevertebral, scalene, and other deep muscles. It forms the floor of the posterior triangle, and it extends laterally over the brachial plexus and subclavian artery as the axillary sheath. Here's the subtlety that matters for infection: the prevertebral layer actually splits into two sublayers — a more posterior prevertebral component right on the spine, and a more anterior alar component. And the potential space between the alar and the prevertebral fascia is the famous 'danger space.' Hold onto that, because its extent is what makes it dangerous." },
+      { speaker: "host",   text: "Before the spaces — the carotid sheath." },
+      { speaker: "cohost", text: "The carotid sheath is a tube that runs vertically up the neck, and it's special because it's formed from contributions of all three deep fascial layers — investing, pretracheal, and prevertebral all pitch in. Its contents are three structures you must know cold: the carotid artery — common and then internal — the internal jugular vein, and the vagus nerve, cranial nerve ten, running between and behind them. Deep cervical lymph nodes sit along it, and the ansa cervicalis loops on its surface. The sheath is clinically vital because it's the conduit the great vessels and the vagus travel in, and infection or tumor reaching it is serious." },
+      { speaker: "host",   text: "Now the spaces — and how infection travels. Give us the big ones." },
+      { speaker: "cohost", text: "Four key posterior spaces, defined by those fascial planes. First, the retropharyngeal space — between the buccopharyngeal, or visceral, fascia in front and the alar fascia behind. It runs from the skull base down to about the level of T4, where the alar and visceral fasciae fuse. It's a common route for pharyngeal infections, and it can descend toward the mediastinum. Second, and the scary one, the danger space — between the alar and the prevertebral fascia — which runs from the skull base all the way down to the diaphragm. That huge craniocaudal extent is exactly why it's called the danger space: an infection that enters it can spread rapidly and uninterrupted to the posterior mediastinum. Third, the prevertebral space, right on the vertebral bodies, which extends even further, down to the coccyx. And fourth, the parapharyngeal space." },
+      { speaker: "host",   text: "Tell us about the parapharyngeal space, because it's a hub." },
+      { speaker: "cohost", text: "The parapharyngeal space, also called the lateral pharyngeal space, is shaped like an inverted cone or pyramid, running from the skull base down to the hyoid bone. It's divided by the styloid process — and the muscles hanging off it — into two compartments. The pre-styloid compartment, anteriorly, contains fat and the deep lobe of the parotid gland. The post-styloid compartment, behind the styloid, contains the carotid sheath, cranial nerves nine through twelve, and the cervical sympathetic chain. That division is clinically useful: a pre-styloid mass is usually a deep parotid tumor, while a post-styloid mass involves the carotid, the lower cranial nerves, and the sympathetic chain. And the parapharyngeal space is the central hub — it communicates with the other spaces, so infections and tumors use it as a crossroads." },
+      { speaker: "host",   text: "Round out the triangles." },
+      { speaker: "cohost", text: "The sternocleidomastoid splits the neck into two triangles. The anterior triangle — bounded by the midline, the lower border of the mandible, and the anterior border of SCM — subdivides into the submental, submandibular or digastric, carotid, and muscular triangles. The posterior triangle — bounded by the posterior border of SCM, the anterior border of trapezius, and the clavicle — subdivides into the occipital and the subclavian, or supraclavicular, triangles, and its key contents are the spinal accessory nerve, cranial nerve eleven, running across it superficially, the brachial and cervical plexuses, and the subclavian and transverse cervical vessels. And overlaying all of this clinically are the nodal levels one through seven that you use for neck dissection." },
+      { speaker: "host",   text: "Let's consolidate with a case. A patient presents with a deep neck infection — fever, neck pain, trismus, and difficulty swallowing — and imaging shows fluid in the retropharyngeal region. How do the fascial planes shape your concern and plan?" },
+      { speaker: "cohost", text: "The fascial anatomy is exactly what makes this dangerous. Fluid in the retropharyngeal space means an infection sitting between the visceral and alar fasciae, running from the skull base down toward T4. My immediate worry is spread — because right behind the alar fascia is the danger space, which runs all the way to the diaphragm, so this infection is one fascial plane away from a highway to the posterior mediastinum and descending mediastinitis, which is life-threatening. So I secure the airway first given the trismus and swelling, image with contrast CT to map the spaces and extent down into the chest, start broad-spectrum antibiotics covering oral flora, and plan surgical drainage of the involved spaces. The fascial planes tell me where the infection is, where it can go, and therefore how aggressively and urgently I act." },
+      { speaker: "host",   text: "Now a different presentation along these planes: a patient with bilateral brawny swelling of the floor of mouth, an elevated tongue, and drooling. What space, and why the urgency?" },
+      { speaker: "cohost", text: "That's Ludwig's angina — a rapidly spreading cellulitis of the submandibular and sublingual spaces, usually from a dental source. The urgency is the airway: as the floor of mouth swells and the tongue is pushed up and back, the airway can obstruct quickly, so this is an airway emergency. The fascial anatomy explains the spread — the submandibular and sublingual spaces communicate around the posterior free edge of the mylohyoid, so infection moves between them and elevates the tongue. Management is airway first — often an awake fiberoptic intubation or a surgical airway, because intubation can be very difficult — broad antibiotics, and surgical drainage, plus treating the dental source. Same principle: the fascial space defines the disease." },
+      { speaker: "host",   text: "And one more, to use the parapharyngeal space: a patient has a deep neck mass with lower cranial nerve deficits and a Horner's. Localize it." },
+      { speaker: "cohost", text: "Lower cranial nerve deficits — nine through twelve — plus a Horner syndrome, which is a sympathetic chain lesion, together localize to the post-styloid compartment of the parapharyngeal space, because that's exactly what lives there: the carotid sheath, cranial nerves nine through twelve, and the cervical sympathetic chain. So I'd think of a post-styloid lesion — a vagal or sympathetic paraganglioma, a schwannoma, or a malignant node — rather than a deep parotid tumor, which would be pre-styloid and wouldn't give those nerve findings. The anatomy of the compartment reads out directly as the clinical syndrome." },
+      { speaker: "host",   text: "Give me the takeaways." },
+      { speaker: "cohost", text: "One: the superficial cervical fascia is subcutaneous — platysma, external jugular vein, cutaneous nerves — while the deep cervical fascia is three layers plus the carotid sheath. The investing layer is a collar splitting for the SCM and trapezius and the submandibular and parotid glands; the pretracheal layer wraps the strap muscles and the thyroid-trachea-esophagus viscera and runs into the anterior mediastinum; and the prevertebral layer wraps the spine and deep muscles and splits into alar and prevertebral sublayers. Two: the carotid sheath carries the carotid artery, internal jugular vein, and vagus nerve." },
+      { speaker: "host",   text: "And the rest." },
+      { speaker: "cohost", text: "Three: the spaces and their extents drive infection — the retropharyngeal space runs skull base to about T4, the danger space between alar and prevertebral fascia runs skull base to the diaphragm and opens into the posterior mediastinum, the prevertebral space runs to the coccyx, and the parapharyngeal space is the skull-base-to-hyoid hub split into a pre-styloid compartment of fat and deep parotid and a post-styloid compartment of the carotid sheath, cranial nerves nine to twelve, and the sympathetic chain. And four: fascial planes direct clinical disease — retropharyngeal and danger-space infections descend to mediastinitis, submandibular-space infection is Ludwig's angina and an airway emergency, and the SCM divides the neck into the anterior and posterior triangles, the latter carrying cranial nerve eleven and the brachial and cervical plexuses." },
+      { speaker: "host",   text: "Master the fascial layers and the spaces they create, and the patterns of deep neck infection and the parapharyngeal syndromes fall right out of the anatomy." },
+      { speaker: "cohost", text: "That's the chapter." }
+    ]
+  },
+  911: {
+    objectives: [
+      "List the twelve cranial nerves, their modality (sensory/motor/mixed), and their core function.",
+      "Describe the bedside examination of each cranial nerve with ENT emphasis.",
+      "Apply the localizing rules — uvula deviates away from a CN X lesion, tongue toward a CN XII lesion.",
+      "Distinguish an upper-motor-neuron from a lower-motor-neuron facial palsy (forehead sparing).",
+      "Recognize the skull-base syndromes — cavernous sinus, jugular foramen, cerebellopontine angle."
+    ],
+    summary: `
+      <h4>1. The twelve nerves at a glance</h4>
+      <p>A useful order is <strong>I olfactory, II optic, III oculomotor, IV trochlear, V trigeminal, VI abducens, VII facial, VIII vestibulocochlear, IX glossopharyngeal, X vagus, XI accessory, XII hypoglossal.</strong> Modality follows the classic mnemonic "<strong>Some Say Marry Money But My Brother Says Big Brains Matter Most</strong>" — Sensory, Sensory, Motor, Motor, Both, Motor, Both, Sensory, Both, Both, Motor, Motor. CN III, IV, and VI are the eye movers; V, VII, IX, and X are the great mixed ENT nerves; VIII is hearing and balance; XI and XII are pure motor to the shoulder/neck and the tongue.</p>
+      <h4>2. CN I–IV</h4>
+      <p><strong>I (olfactory)</strong> — smell; test each nostril with a non-irritating odor (coffee, not ammonia, which also stimulates CN V). <strong>II (optic)</strong> — vision; test acuity, fields to confrontation, color, and the pupillary light reflex (afferent limb). <strong>III (oculomotor)</strong> — most extraocular muscles, the levator (lid), and parasympathetic pupil constriction; a complete palsy gives a "<strong>down-and-out</strong>" eye, ptosis, and a <strong>blown (dilated) pupil</strong>. <strong>IV (trochlear)</strong> — superior oblique (depresses the adducted eye); palsy causes vertical diplopia worse on down-gaze and reading, with a compensatory head tilt away from the lesion.</p>
+      <h4>3. CN V and VII — the ENT workhorses</h4>
+      <p><strong>V (trigeminal)</strong> — facial sensation in three divisions (V1 ophthalmic, V2 maxillary, V3 mandibular) and the muscles of mastication; test light touch/pinprick in all three divisions, the <strong>corneal reflex</strong> (afferent V1), and jaw opening (pterygoids — jaw deviates <strong>toward</strong> a weak side). <strong>VII (facial)</strong> — all muscles of facial expression, plus taste to the anterior two-thirds of the tongue, lacrimation/salivation, and stapedius. The central rule: an <strong>upper-motor-neuron</strong> lesion (e.g., stroke) <strong>spares the forehead</strong> because the upper face is bilaterally innervated, whereas a <strong>lower-motor-neuron</strong> lesion (e.g., Bell's palsy) weakens the <strong>whole half of the face including the forehead</strong>. Grade it with the <strong>House–Brackmann</strong> scale.</p>
+      <h4>4. CN VIII–X</h4>
+      <p><strong>VIII (vestibulocochlear)</strong> — hearing and balance; test with whisper/finger rub, <strong>Weber and Rinne</strong> tuning-fork tests, and vestibular tests (head impulse, Dix–Hallpike). <strong>IX (glossopharyngeal)</strong> — posterior-third taste/sensation, the <strong>afferent limb of the gag reflex</strong>, and stylopharyngeus. <strong>X (vagus)</strong> — palate, pharynx, and larynx (and parasympathetics to the viscera); the <strong>efferent limb of the gag</strong>; examine palatal elevation — with a unilateral vagal/CN X lesion the <strong>uvula deviates AWAY from the lesion</strong> (toward the intact side) — and assess the voice and vocal-cord mobility, since the recurrent laryngeal nerve is a vagal branch.</p>
+      <h4>5. CN XI–XII and the localizing rules</h4>
+      <p><strong>XI (accessory)</strong> — sternocleidomastoid and trapezius; test head turn against resistance (SCM turns the head to the <strong>opposite</strong> side) and shoulder shrug. <strong>XII (hypoglossal)</strong> — tongue muscles; on protrusion the <strong>tongue deviates TOWARD the lesion</strong> (the weak genioglossus can't push), with wasting/fasciculation in a lower-motor-neuron lesion. Two rules to never confuse: <strong>uvula away, tongue toward</strong>.</p>
+      <h4>6. Skull-base syndromes</h4>
+      <p>Grouping nerves by where they exit localizes disease. The <strong>cavernous sinus / superior orbital fissure</strong> carries III, IV, V1 (±V2), and VI — a lesion gives a painful ophthalmoplegia. The <strong>cerebellopontine angle</strong> carries VII and VIII (±V) — a vestibular schwannoma presents with unilateral sensorineural hearing loss, tinnitus, and imbalance. The <strong>jugular foramen</strong> carries IX, X, and XI — Vernet syndrome gives dysphagia, hoarseness, and shoulder weakness. And <strong>Horner syndrome</strong> (ptosis, miosis, anhidrosis) marks a sympathetic-chain lesion, not a cranial-nerve palsy, but it travels with post-styloid neck pathology.</p>
+    `,
+    keyPoints: [
+      { category: "Order & modality", items: [
+        "I–XII: Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Vestibulocochlear, Glossopharyngeal, Vagus, Accessory, Hypoglossal.",
+        "Modality: 'Some Say Marry Money But My Brother Says Big Brains Matter Most' → S,S,M,M,B,M,B,S,B,B,M,M."
+      ]},
+      { category: "The two localizing rules", items: [
+        "Uvula deviates AWAY from a CN X (vagal) lesion (toward the intact side).",
+        "Tongue deviates TOWARD a CN XII (hypoglossal) lesion."
+      ]},
+      { category: "Facial nerve", items: [
+        "UMN (stroke) facial palsy SPARES the forehead (upper face bilaterally innervated); LMN (Bell's) weakens the WHOLE half including forehead.",
+        "Grade facial palsy with House–Brackmann; CN VII also carries anterior 2/3 taste, lacrimation/salivation, stapedius."
+      ]},
+      { category: "Reflexes & tests", items: [
+        "Corneal reflex: afferent V1, efferent VII. Gag reflex: afferent IX, efferent X. Pupillary light: afferent II, efferent III.",
+        "Hearing: Weber/Rinne tuning forks. CN III palsy: down-and-out eye, ptosis, blown pupil. Jaw deviates TOWARD weak pterygoid (V3)."
+      ]},
+      { category: "Skull-base syndromes", items: [
+        "Cavernous sinus/SOF: III, IV, V1(±V2), VI → painful ophthalmoplegia. CPA: VII, VIII (±V) → unilateral SNHL/tinnitus/imbalance (vestibular schwannoma).",
+        "Jugular foramen (Vernet): IX, X, XI → dysphagia, hoarseness, shoulder weakness. Horner (ptosis/miosis/anhidrosis) = sympathetic chain, not a cranial nerve."
+      ]}
+    ],
+    slides: [
+      { title: "Reference · Cranial Nerves & Their Examination", subtitle: "Learning reference · neuro-otology", body: "<p style='font-size:18px;line-height:1.55;'>Twelve nerves, their functions, and how to test each at the bedside — with the ENT emphasis and the localizing rules that read anatomy out as clinical signs.</p>" },
+      { title: "The twelve — order", body: "<ul><li>I Olfactory · II Optic · III Oculomotor · IV Trochlear</li><li>V Trigeminal · VI Abducens · VII Facial · VIII Vestibulocochlear</li><li>IX Glossopharyngeal · X Vagus · XI Accessory · XII Hypoglossal</li></ul>" },
+      { title: "The twelve — modality", body: "<p>'Some Say Marry Money But My Brother Says Big Brains Matter Most'</p><ul><li>S S M M B M B S B B M M</li><li>Sensory, Motor, or Both — for I through XII.</li></ul>" },
+      { title: "CN I–II", body: "<ul><li>I Olfactory (smell): test each nostril with coffee, NOT ammonia (that's CN V).</li><li>II Optic (vision): acuity, fields, color, pupillary light reflex (afferent limb).</li></ul>" },
+      { title: "CN III, IV, VI — eye movers", body: "<ul><li>III: most EOMs + lid + pupil constriction. Palsy = down-and-out eye, ptosis, blown pupil.</li><li>IV: superior oblique → vertical diplopia on down-gaze, head tilt away.</li><li>VI: lateral rectus → can't abduct, horizontal diplopia.</li></ul>" },
+      { title: "CN V — trigeminal", body: "<ul><li>Sensation in V1 / V2 / V3; muscles of mastication.</li><li>Test touch/pinprick in all 3 divisions; corneal reflex (afferent V1).</li><li>Jaw deviates TOWARD the weak side (pterygoid).</li></ul>" },
+      { title: "CN VII — facial (the key rule)", body: "<ul><li>All facial expression + anterior 2/3 taste + lacrimation/salivation + stapedius.</li><li><strong>UMN (stroke): spares forehead.</strong></li><li><strong>LMN (Bell's): whole half, including forehead.</strong></li><li>Grade with House–Brackmann.</li></ul>" },
+      { title: "CN VIII — vestibulocochlear", body: "<ul><li>Hearing + balance.</li><li>Whisper/finger rub; Weber & Rinne tuning forks.</li><li>Vestibular: head impulse, Dix–Hallpike.</li></ul>" },
+      { title: "CN IX & X — gag and palate", body: "<ul><li>Gag reflex: afferent IX, efferent X.</li><li>X: palate/pharynx/larynx + recurrent laryngeal (voice).</li><li><strong>Uvula deviates AWAY from a CN X lesion.</strong></li></ul>" },
+      { title: "CN XI & XII", body: "<ul><li>XI: SCM (turns head to opposite side) + trapezius (shrug).</li><li>XII: tongue — <strong>deviates TOWARD the lesion</strong>, with wasting/fasciculation in LMN.</li></ul>" },
+      { title: "The two rules", body: "<ul><li><strong>Uvula AWAY</strong> from a vagal (CN X) lesion.</li><li><strong>Tongue TOWARD</strong> a hypoglossal (CN XII) lesion.</li><li>Never confuse them.</li></ul>" },
+      { title: "Skull-base syndromes", body: "<ul><li>Cavernous sinus/SOF: III, IV, V1(±V2), VI → painful ophthalmoplegia.</li><li>CPA: VII + VIII (±V) → vestibular schwannoma.</li><li>Jugular foramen (Vernet): IX, X, XI.</li><li>Horner = sympathetic chain, not a cranial nerve.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Know all twelve nerves by order, modality (S S M M B M B S B B M M), and core function — III/IV/VI move the eye, V/VII/IX/X are the mixed ENT nerves, VIII is hearing/balance, XI/XII are pure motor.</li><li>The localizing rules: uvula deviates AWAY from a CN X lesion, tongue deviates TOWARD a CN XII lesion; UMN facial palsy spares the forehead, LMN does not.</li><li>Key reflexes (corneal V1→VII, gag IX→X, light II→III) and the skull-base syndromes (cavernous sinus, CPA, jugular foramen) turn the anatomy into bedside localization.</li></ol>" }
+    ],
+    anatomy: [
+      { title: "Reflex arcs to memorize", body: "<ul><li>Pupillary light reflex: afferent CN II, efferent CN III.</li><li>Corneal (blink) reflex: afferent CN V1, efferent CN VII.</li><li>Gag reflex: afferent CN IX, efferent CN X.</li><li>Jaw jerk: afferent and efferent CN V3.</li></ul>" },
+      { title: "Deviation signs — direction and why", body: "<ul><li>Uvula/palate: deviates AWAY from a CN X lesion — the intact side pulls up and over.</li><li>Tongue: deviates TOWARD a CN XII lesion — the weak genioglossus can't push it across.</li><li>Jaw: deviates TOWARD a weak CN V3 (lateral pterygoid).</li><li>SCM: a CN XI lesion weakens turning the head to the OPPOSITE side.</li></ul>" }
+    ],
+    pearls: [
+      "The twelve cranial nerves in order are olfactory, optic, oculomotor, trochlear, trigeminal, abducens, facial, vestibulocochlear, glossopharyngeal, vagus, accessory, and hypoglossal; their modalities follow 'Some Say Marry Money But My Brother Says Big Brains Matter Most.'",
+      "Test smell (CN I) with a non-irritating odor like coffee, not ammonia — ammonia also stimulates the trigeminal nerve and can give a false result.",
+      "A complete third-nerve palsy produces a 'down-and-out' eye with ptosis and a dilated (blown) pupil; a fourth-nerve palsy gives vertical diplopia worse on down-gaze with a compensatory head tilt.",
+      "The corneal reflex has an afferent limb through CN V1 and an efferent limb through CN VII; the gag reflex has an afferent limb through CN IX and an efferent limb through CN X.",
+      "An upper-motor-neuron facial palsy (e.g., stroke) spares the forehead because the upper face is bilaterally innervated, whereas a lower-motor-neuron palsy (e.g., Bell's palsy) weakens the entire half of the face including the forehead; grade facial weakness with the House–Brackmann scale.",
+      "Two localizing rules that must never be confused: the uvula deviates AWAY from a vagal (CN X) lesion toward the intact side, and the tongue deviates TOWARD a hypoglossal (CN XII) lesion.",
+      "Skull-base syndromes group nerves by their exit: the cavernous sinus/superior orbital fissure carries III, IV, V1 and VI (painful ophthalmoplegia); the cerebellopontine angle carries VII and VIII (vestibular schwannoma); and the jugular foramen carries IX, X and XI (Vernet syndrome — dysphagia, hoarseness, shoulder weakness)."
+    ],
+    flashcards: [
+      { q: "List the twelve cranial nerves in order and the mnemonic for their modality.", a: "I olfactory, II optic, III oculomotor, IV trochlear, V trigeminal, VI abducens, VII facial, VIII vestibulocochlear, IX glossopharyngeal, X vagus, XI accessory, XII hypoglossal. Modality mnemonic: 'Some Say Marry Money But My Brother Says Big Brains Matter Most' → Sensory, Sensory, Motor, Motor, Both, Motor, Both, Sensory, Both, Both, Motor, Motor." },
+      { q: "How do you distinguish an upper-motor-neuron from a lower-motor-neuron facial (CN VII) palsy?", a: "An upper-motor-neuron lesion (e.g., a stroke) spares the forehead, because the forehead/upper face receives bilateral cortical innervation, so the patient can still wrinkle the brow. A lower-motor-neuron lesion (e.g., Bell's palsy, affecting the nerve or nucleus) weakens the entire half of the face, including the forehead. Facial weakness is graded with the House–Brackmann scale." },
+      { q: "What are the two cardinal deviation rules for CN X and CN XII?", a: "With a unilateral vagal (CN X) lesion, the uvula and palate deviate AWAY from the lesion (toward the normal side, which pulls up and over). With a hypoglossal (CN XII) lesion, the tongue deviates TOWARD the lesion on protrusion, because the weak genioglossus on that side cannot push the tongue across — often with wasting and fasciculation in a lower-motor-neuron lesion." },
+      { q: "Give the afferent and efferent limbs of the corneal, gag, and pupillary light reflexes.", a: "Corneal (blink) reflex: afferent CN V1 (ophthalmic trigeminal), efferent CN VII (facial, orbicularis oculi). Gag reflex: afferent CN IX (glossopharyngeal), efferent CN X (vagus). Pupillary light reflex: afferent CN II (optic), efferent CN III (oculomotor, parasympathetic pupil constriction)." },
+      { q: "Describe a complete third-nerve (oculomotor) palsy.", a: "A complete CN III palsy produces a 'down-and-out' eye (unopposed lateral rectus from CN VI and superior oblique from CN IV), ptosis (loss of levator palpebrae), and a dilated, poorly reactive 'blown' pupil (loss of parasympathetic constriction). A pupil-involving third-nerve palsy is a red flag for a compressive cause such as a posterior communicating artery aneurysm." },
+      { q: "How do you test CN VIII, and what do Weber and Rinne show?", a: "Test hearing with whispered voice or finger rub, and use tuning-fork tests: Weber (fork on the vertex) lateralizes to the affected ear in conductive loss and to the better ear in sensorineural loss; Rinne compares air to bone conduction — air > bone is normal or sensorineural loss, bone > air indicates conductive loss. Vestibular function is tested with the head-impulse test and Dix–Hallpike." },
+      { q: "Name the three classic skull-base cranial-nerve syndromes and the nerves involved.", a: "Cavernous sinus / superior orbital fissure syndrome: CN III, IV, V1 (±V2), and VI — a painful ophthalmoplegia. Cerebellopontine angle syndrome: CN VII and VIII (± V) — classically a vestibular schwannoma with unilateral sensorineural hearing loss, tinnitus, and imbalance. Jugular foramen (Vernet) syndrome: CN IX, X, and XI — dysphagia, hoarseness, and shoulder/trapezius weakness." },
+      { q: "Why test smell with coffee rather than ammonia, and which nerve does each stimulate?", a: "Smell (CN I, olfactory) should be tested with a non-irritating aromatic substance such as coffee or vanilla. Ammonia and other pungent irritants also stimulate the trigeminal nerve (CN V) nociceptive endings in the nasal mucosa, so a patient with no olfaction can still 'detect' ammonia via CN V, giving a falsely normal result." }
+    ],
+    quiz: [
+      { stem: "A patient has facial weakness. He cannot wrinkle the right side of his forehead and cannot close the right eye. This pattern indicates:",
+        options: ["An upper-motor-neuron (central) lesion", "A lower-motor-neuron (peripheral) CN VII lesion", "A CN V lesion", "A CN XII lesion"],
+        correct: 1, explanation: "Weakness of the whole half of the face including the forehead indicates a lower-motor-neuron CN VII lesion (e.g., Bell's palsy). An upper-motor-neuron lesion (option 0) spares the forehead. CN V (option 2) is sensation/mastication and CN XII (option 3) is the tongue." },
+      { stem: "On tongue protrusion, the tongue deviates to the left. The lesion is:",
+        options: ["Right CN XII", "Left CN XII", "Right CN X", "Left CN X"],
+        correct: 1, explanation: "The tongue deviates TOWARD the side of a hypoglossal (CN XII) lesion, because the weak genioglossus cannot push it across — so left deviation means a left CN XII lesion. CN X lesions (options 2,3) cause uvular deviation, not tongue deviation." },
+      { stem: "On saying 'ah', the uvula deviates to the right. The lesion is:",
+        options: ["Right CN X", "Left CN X", "Right CN XII", "Left CN XII"],
+        correct: 1, explanation: "The uvula deviates AWAY from a vagal (CN X) lesion, toward the intact side — so deviation to the right indicates a LEFT CN X lesion. CN XII (options 2,3) affects the tongue, not the uvula." },
+      { stem: "The afferent limb of the gag reflex and the efferent limb are, respectively:",
+        options: ["CN V and CN VII", "CN IX and CN X", "CN X and CN IX", "CN VII and CN IX"],
+        correct: 1, explanation: "The gag reflex afferent limb is CN IX (glossopharyngeal) and the efferent limb is CN X (vagus). Option 2 reverses them; option 0 is the corneal reflex; option 3 is incorrect." },
+      { stem: "A patient has unilateral sensorineural hearing loss, tinnitus, and imbalance, with early involvement of CN VII and V on the same side. The most likely localization is:",
+        options: ["Cavernous sinus", "Cerebellopontine angle", "Jugular foramen", "Superior orbital fissure"],
+        correct: 1, explanation: "The cerebellopontine angle carries CN VII and VIII (and nearby V); a vestibular schwannoma there causes unilateral SNHL, tinnitus, and imbalance. The cavernous sinus/SOF (options 0,3) carry III, IV, V1, VI; the jugular foramen (option 2) carries IX, X, XI." },
+      { stem: "A complete oculomotor (CN III) palsy produces which triad?",
+        options: ["Up-and-in eye, lid retraction, constricted pupil", "Down-and-out eye, ptosis, dilated pupil", "Medial deviation, normal lid, normal pupil", "Vertical diplopia with head tilt"],
+        correct: 1, explanation: "A complete CN III palsy gives a down-and-out eye (unopposed CN VI and IV), ptosis (levator loss), and a dilated 'blown' pupil (parasympathetic loss). Vertical diplopia with head tilt (option 3) is a CN IV palsy." }
+    ],
+    signs: [
+      { name: "Forehead sparing", category: "clinical", description: "Facial weakness that spares the ability to wrinkle the forehead/brow.", implication: "Upper-motor-neuron (central) CN VII lesion — think stroke, not Bell's palsy." },
+      { name: "Uvular deviation", category: "clinical", description: "Uvula pulls to one side on phonation ('ah').", implication: "Vagal (CN X) lesion on the OPPOSITE side to which the uvula points." },
+      { name: "Tongue deviation on protrusion", category: "clinical", description: "Protruded tongue points to one side, ± wasting/fasciculation.", implication: "Hypoglossal (CN XII) lesion on the SAME side as the deviation." },
+      { name: "Blown pupil with down-and-out eye", category: "clinical", description: "Fixed dilated pupil, ptosis, eye deviated down and out.", implication: "Complete CN III palsy — pupil involvement suggests a compressive cause (e.g., PComm aneurysm)." },
+      { name: "Absent corneal reflex", category: "clinical", description: "No blink to corneal stimulation.", implication: "Lesion of the afferent CN V1 or efferent CN VII — early sign in cerebellopontine-angle lesions." }
+    ],
+    podcastTitle: "Deep Dive · Cranial Nerves & Their Examination",
+    podcastDuration: "~18 min - deep dive",
+    podcastScript: [
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena, with Marcus, and this is a reference deep dive on the cranial nerves and how to examine them, with the ENT emphasis front and center. We'll name all twelve and their modalities, then walk the bedside exam nerve by nerve, nail the two localizing rules everyone mixes up, settle the upper- versus lower-motor-neuron facial palsy, and finish with the skull-base syndromes and a clinical case. Marcus, give us the roster." },
+      { speaker: "cohost", text: "Twelve nerves, in order: one, olfactory; two, optic; three, oculomotor; four, trochlear; five, trigeminal; six, abducens; seven, facial; eight, vestibulocochlear; nine, glossopharyngeal; ten, vagus; eleven, accessory; twelve, hypoglossal. And the modality mnemonic — whether each is sensory, motor, or both — is the classic 'Some Say Marry Money But My Brother Says Big Brains Matter Most.' So one and two are sensory, three and four motor, five is both, six motor, seven both, eight sensory, nine both, ten both, eleven motor, twelve motor. The big-picture grouping: three, four, and six move the eye; five, seven, nine, and ten are the great mixed nerves we care about in ENT; eight is hearing and balance; and eleven and twelve are pure motor — to the shoulder and neck, and to the tongue." },
+      { speaker: "host",   text: "Start the exam at the top — one and two." },
+      { speaker: "cohost", text: "One, the olfactory nerve — smell. Test each nostril separately with a non-irritating odor like coffee or vanilla, and here's the classic trap: do not use ammonia or other pungent irritants, because those also stimulate the trigeminal nerve, so a patient with no true sense of smell can still 'detect' ammonia and fool you into a falsely normal result. Two, the optic nerve — vision. You test visual acuity, the visual fields by confrontation, color vision, and the pupillary light reflex — remembering that the optic nerve is the afferent, the sensing, limb of that reflex, while the efferent limb is the third nerve." },
+      { speaker: "host",   text: "The eye movers — three, four, six." },
+      { speaker: "cohost", text: "Three, the oculomotor nerve, runs most of the extraocular muscles, lifts the lid via the levator, and carries the parasympathetics that constrict the pupil. So a complete third-nerve palsy has a memorable triad: the eye sits 'down and out' — because the only muscles still working are the lateral rectus from six and the superior oblique from four — there's ptosis, a droopy lid, and a dilated, unreactive 'blown' pupil. And a pupil-involving third-nerve palsy is a red flag for a compressive lesion like a posterior communicating artery aneurysm. Four, the trochlear, runs just the superior oblique, which depresses the adducted eye, so a fourth-nerve palsy gives vertical diplopia that's worse looking down — reading, going down stairs — with a compensatory head tilt away from the side of the lesion. Six, the abducens, runs the lateral rectus, so a sixth-nerve palsy means the eye can't abduct and you get horizontal diplopia." },
+      { speaker: "host",   text: "Now five and seven — the ENT workhorses. Start with trigeminal." },
+      { speaker: "cohost", text: "Five, the trigeminal, is both sensory and motor. Sensory in three divisions — V1 ophthalmic across the forehead and eye, V2 maxillary across the cheek, V3 mandibular across the jaw — and motor to the muscles of mastication. So you test light touch and pinprick in all three divisions on both sides, you test the corneal reflex — and remember the afferent limb of that blink is V1 — and you test the muscles of mastication: clench the jaw, feel the masseter, and open against resistance, where the jaw deviates toward the weak side because the pterygoid on that side can't push. Trigeminal is also the nerve of trigeminal neuralgia and the sensory nerve you worry about in skull-base and sinus disease." },
+      { speaker: "host",   text: "And the facial nerve — with the rule everyone needs cold." },
+      { speaker: "cohost", text: "Seven, the facial nerve, runs all the muscles of facial expression, and it also carries taste from the anterior two-thirds of the tongue, parasympathetics for tears and saliva, and the nerve to stapedius. You examine it by watching the face move: raise the eyebrows, close the eyes tight, smile, puff out the cheeks. And here is the single most important localizing rule in the whole exam. An upper-motor-neuron lesion — a lesion above the facial nucleus, like a stroke — spares the forehead. The patient can still wrinkle the brow, because the forehead gets bilateral input from both hemispheres. A lower-motor-neuron lesion — the nerve itself or the nucleus, like Bell's palsy — weakens the entire half of the face, forehead included, so they can't wrinkle the brow or close the eye on that side. Forehead spared, think central, think stroke. Whole half of the face, think peripheral, think Bell's. And you grade the severity with the House–Brackmann scale, one through six." },
+      { speaker: "host",   text: "Eight — hearing and balance." },
+      { speaker: "cohost", text: "Eight, the vestibulocochlear nerve, is hearing and balance, and it's pure sensory. For hearing, you screen with whispered voice or a finger rub at each ear, then use the tuning-fork tests — Weber, where you put the fork on the midline vertex and ask which side it's louder in, and Rinne, where you compare air conduction to bone conduction at each ear. In sensorineural loss, Weber lateralizes to the better ear and Rinne stays air-greater-than-bone; in conductive loss, Weber goes to the affected ear and Rinne flips to bone-greater-than-air on that side. For balance, you add the head-impulse test and the Dix–Hallpike maneuver. Eight is the nerve of the vestibular schwannoma, which brings us to the angle syndrome later." },
+      { speaker: "host",   text: "Nine and ten — the palate and the gag." },
+      { speaker: "cohost", text: "Nine, the glossopharyngeal, carries sensation and taste from the posterior third of the tongue, sensation from the pharynx, and it's the afferent limb of the gag reflex, plus motor to stylopharyngeus. Ten, the vagus, runs the palate, pharynx, and larynx, carries parasympathetics to the thorax and abdomen, and it's the efferent limb of the gag. So you test them together: look at the palate as the patient says 'ah' and watch it elevate symmetrically, test the gag — afferent nine, efferent ten — and listen to the voice, because the recurrent laryngeal nerve is a branch of the vagus, so a vagal lesion can give you hoarseness and a paralyzed vocal cord. And the palate gives you the first of our two cardinal rules." },
+      { speaker: "host",   text: "Give the rule precisely." },
+      { speaker: "cohost", text: "With a unilateral vagal — cranial nerve ten — lesion, the uvula deviates away from the side of the lesion. The intact side of the palate still elevates and pulls the uvula over toward itself, so the uvula points away from the bad side, toward the good side. Uvula away from the lesion. Hold that against the tongue rule, which is the opposite direction, and that contrast is exactly what gets tested." },
+      { speaker: "host",   text: "Eleven and twelve — and then that second rule." },
+      { speaker: "cohost", text: "Eleven, the accessory nerve, is pure motor to the sternocleidomastoid and the trapezius. You test the SCM by having the patient turn the head against your hand — and note the SCM turns the head to the opposite side, so the right SCM turns the head left — and you test trapezius with a shoulder shrug against resistance. It's the nerve at risk in posterior-triangle neck surgery. Twelve, the hypoglossal, is pure motor to the tongue. You have the patient stick the tongue straight out, and here's the second cardinal rule: the tongue deviates toward the side of the lesion. The weak genioglossus on the bad side can't push, so the strong side shoves the tongue across toward the weak side. And in a lower-motor-neuron twelfth-nerve lesion you'll also see wasting and fasciculations of that half of the tongue. So lock in the pair: uvula away, tongue toward." },
+      { speaker: "host",   text: "Before the case, give the reflex arcs and the skull-base syndromes." },
+      { speaker: "cohost", text: "Three reflex arcs to own: the pupillary light reflex is afferent two, efferent three; the corneal blink reflex is afferent five — the V1 division — efferent seven; and the gag reflex is afferent nine, efferent ten. Now the skull-base syndromes, which are just nerves grouped by where they exit the skull. The cavernous sinus and the superior orbital fissure carry three, four, V1 — sometimes V2 — and six, so a lesion there gives a painful ophthalmoplegia: the eye won't move and the forehead's numb. The cerebellopontine angle carries seven and eight, and nearby five, so a lesion there — classically a vestibular schwannoma — gives unilateral sensorineural hearing loss, tinnitus, imbalance, and as it grows, facial and trigeminal signs. And the jugular foramen carries nine, ten, and eleven, so Vernet syndrome there gives dysphagia, hoarseness, and shoulder weakness. One more aside: Horner syndrome — ptosis, miosis, and anhidrosis — is a sympathetic chain lesion, not a cranial-nerve palsy, but it travels with post-styloid neck disease, so keep it on the list." },
+      { speaker: "host",   text: "Let's consolidate with a case. A 55-year-old presents with sudden, complete right-sided facial weakness — he can't raise the right eyebrow, can't close the right eye, and the right corner of the mouth droops. No limb weakness, no other deficits. Localize and reason it out." },
+      { speaker: "cohost", text: "The key feature is that the forehead is involved — he can't raise the right eyebrow. That tells me this is a lower-motor-neuron seventh-nerve lesion, not a stroke, because an upper-motor-neuron lesion would spare the forehead. With an isolated complete peripheral facial palsy and no other deficits, the most common cause is Bell's palsy, an idiopathic lower-motor-neuron facial paralysis. But I examine deliberately to make sure it's truly isolated: I check the other cranial nerves, especially eight — any hearing loss or imbalance would push me toward a cerebellopontine-angle lesion — and I inspect the ear for vesicles, because vesicles in the ear canal with facial palsy is Ramsay Hunt syndrome, herpes zoster of the geniculate ganglion. I'd grade the weakness with House–Brackmann, check eye closure and corneal protection because he can't close that eye, and manage accordingly." },
+      { speaker: "host",   text: "Now flip it: a different patient has right facial weakness but CAN wrinkle the forehead normally, and also has right arm weakness. Localize." },
+      { speaker: "cohost", text: "Forehead spared plus a limb deficit flips the whole picture. Sparing of the forehead means an upper-motor-neuron facial lesion — above the facial nucleus — and the accompanying arm weakness tells me the problem is in the contralateral cerebral hemisphere, affecting the face and arm together. That's a central lesion, a stroke until proven otherwise, not Bell's palsy. So where Bell's is a peripheral-nerve problem I'd work up with ear exam and eye protection, this one is a brain problem that goes down the acute-stroke pathway — urgent imaging, time-critical. The single physical sign — can he wrinkle his forehead — is what separates a benign-looking facial droop from a stroke." },
+      { speaker: "host",   text: "One more, to drill the deviation rules: a patient has a right-sided skull-base mass. On 'ah' the uvula points to the left, and on tongue protrusion the tongue points to the right. Which nerves, which sides?" },
+      { speaker: "cohost", text: "Two rules, applied cleanly. The uvula points left, and the uvula deviates away from a vagal lesion — so the lesion is on the right tenth nerve, which fits the right-sided mass. The tongue points right, and the tongue deviates toward a hypoglossal lesion — so the lesion is on the right twelfth nerve, again fitting. So a single right skull-base mass is taking out the right tenth and twelfth nerves, and the uvula and the tongue point in opposite directions precisely because the rules run opposite ways — uvula away, tongue toward. If I also found a right eleventh-nerve deficit — weak shoulder shrug — I'd be thinking jugular foramen region, and the combination tells me exactly where to image." },
+      { speaker: "host",   text: "Give me the takeaways." },
+      { speaker: "cohost", text: "One: know the twelve nerves by order, by modality — 'Some Say Marry Money But My Brother Says Big Brains Matter Most' — and by core function, with three, four, and six moving the eye, five, seven, nine, and ten the mixed ENT nerves, eight hearing and balance, and eleven and twelve pure motor. Two: the facial-nerve rule — an upper-motor-neuron palsy spares the forehead and means central, a lower-motor-neuron palsy takes the whole half of the face and means peripheral like Bell's, and you grade it with House–Brackmann." },
+      { speaker: "host",   text: "And the rest." },
+      { speaker: "cohost", text: "Three: the two deviation rules that run opposite — the uvula deviates away from a vagal, tenth-nerve lesion, and the tongue deviates toward a hypoglossal, twelfth-nerve lesion — plus the reflex arcs: pupillary light afferent two efferent three, corneal afferent V1 efferent seven, gag afferent nine efferent ten. And four: the skull-base syndromes group nerves by their exit — the cavernous sinus and superior orbital fissure carry three, four, V1, and six for a painful ophthalmoplegia; the cerebellopontine angle carries seven and eight for the vestibular schwannoma; and the jugular foramen carries nine, ten, and eleven for Vernet syndrome — while Horner's marks the sympathetic chain, not a cranial nerve." },
+      { speaker: "host",   text: "Name the nerve, test it at the bedside, and let the deviation rules and the skull-base groupings read the anatomy straight out as the diagnosis." },
+      { speaker: "cohost", text: "That's the chapter." }
+    ]
+  },
   70: {
     objectives: [
       "Describe the cancer-immunity cycle and the three phases of immunoediting (elimination, equilibrium, escape).",
@@ -17389,29 +17718,37 @@ const CONTENT = {
     podcastTitle: "Deep Dive · Free Tissue Transfer",
     podcastDuration: "~19 min - deep dive",
     podcastScript: [
-      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena, here with Marcus. Head and neck reconstruction lives and dies on free tissue transfer, so today it's the free flaps — which to pick, how to plumb them, and how to catch a failing one. Marcus, define it." },
-      { speaker: "cohost", text: "A free flap is tissue — skin, fascia, muscle, bone, or a combination — harvested with its own artery and vein, its pedicle, completely detached, and then transferred to the defect where you re-anastomose those vessels under the microscope to recipient vessels in the neck. It's the workhorse of modern head and neck reconstruction, and in experienced hands success rates are above ninety-five percent. The art is matching the right tissue to the defect." },
-      { speaker: "host",   text: "Walk the workhorses, and tie each to a defect and a caveat." },
-      { speaker: "cohost", text: "Four to know cold. The radial forearm free flap — thin, pliable fasciocutaneous tissue on the radial artery with a long pedicle — is perfect for lining the oral cavity, the tongue, the pharynx. The caveat: do an Allen test first, because you're sacrificing the radial artery and you need to confirm the ulnar artery can perfuse the hand. The anterolateral thigh, the ALT — a versatile perforator flap on the descending branch of the lateral circumflex femoral — gives a big skin paddle you can leave bulky or thin out, with low donor morbidity, great for larger soft-tissue defects and, tubed, for the pharynx. The fibula free flap — osteocutaneous on the peroneal artery — is the first choice for the mandible, because it's a long piece of bone you can osteotomize to shape the jaw and it accepts dental implants. The caveat there: CT angiography of the legs first, to make sure you're not taking a peroneal artery the foot depends on." },
-      { speaker: "host",   text: "And the others?" },
-      { speaker: "cohost", text: "The subscapular system — scapular and parascapular flaps — gives you bone plus skin with independent components for complex composite defects. For the pharyngoesophagus, especially a circumferential defect, you use a jejunal free flap or a tubed ALT, or a gastro-omental flap. And for large-volume coverage you've got the latissimus dorsi and the rectus abdominis. But the big four — radial forearm, ALT, fibula, and jejunum for the pharynx — carry most of the exam and most of the practice." },
-      { speaker: "host",   text: "Where do you plug them in — recipient vessels?" },
-      { speaker: "cohost", text: "On the arterial side, branches of the external carotid — most commonly the facial and the superior thyroid arteries, and the transverse cervical artery as a backup in a depleted neck. On the venous side, the internal or external jugular system. You run a two-team approach — one team ablating, one harvesting — to save time, and you obsess over pedicle length and geometry so the anastomosis isn't kinked, under tension, or compressed when you inset the flap. A beautiful flap on a kinked pedicle still fails." },
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena, here with Marcus, and this is a deep dive on free tissue transfer — microvascular free flaps, the workhorse of modern head and neck reconstruction. We'll build what a free flap actually is, the handful of workhorse flaps and how to match each to a defect, the preoperative checks that keep you out of trouble, the recipient vessels and anastomosis, the special problem of the irradiated neck, and then flap monitoring and salvage — and we'll finish with a clinical case. Marcus, start with the definition, because it frames everything." },
+      { speaker: "cohost", text: "A free flap is a piece of tissue — it can be skin and fascia, muscle, bone, or a combination — that you detach completely from its original site along with its own feeding artery and draining vein, together called the pedicle, and then transfer to a distant defect. At the defect, you re-anastomose that artery and vein microsurgically, under the operating microscope, to recipient vessels in the neck. So unlike a local or pedicled flap that stays tethered to its original blood supply, a free flap is truly free — disconnected, moved, and re-plumbed. It's the workhorse of modern head and neck reconstruction because it brings reliable, well-vascularized tissue to rebuild lining, soft-tissue bulk, and bone, and in experienced hands the success rate exceeds ninety-five percent." },
+      { speaker: "host",   text: "Let's go through the workhorse flaps and match each to a defect. Start with the radial forearm." },
+      { speaker: "cohost", text: "The radial forearm free flap — the RFFF — is thin, pliable, fasciocutaneous tissue based on the radial artery, with a long pedicle. Because it's thin and foldable, it's the ideal flap for lining — the oral cavity, the oropharynx, the tongue, and the pharynx. When you need supple tissue to resurface a mucosal defect without bulk, the radial forearm is your flap. The critical preoperative check: you must do an Allen test first, because you're going to sacrifice the radial artery, and you need to confirm the ulnar artery and the palmar arch can perfuse the hand on their own. Skip the Allen test and you risk ischemia of the hand." },
+      { speaker: "host",   text: "And the anterolateral thigh?" },
+      { speaker: "cohost", text: "The anterolateral thigh flap — the ALT — is the versatile perforator flap, based on the descending branch of the lateral circumflex femoral artery. It gives you a large skin paddle that you can leave bulky or thin out depending on what the defect needs, and it has low donor-site morbidity because you're just taking tissue from the thigh. It's great for larger soft-tissue defects, and when you tube it — roll it into a cylinder — it reconstructs the pharynx. So the ALT is your go-to when you need volume, a big surface area, or a tubed reconstruction, and it spares the forearm." },
+      { speaker: "host",   text: "Now the bone flap — the fibula." },
+      { speaker: "cohost", text: "The fibula free flap is the osteocutaneous flap, based on the peroneal artery, and it is the first choice for mandibular reconstruction. The reason is the bone: the fibula gives you a long segment of vascularized bone — up to around twenty-five centimeters — that tolerates multiple osteotomies, so you can make closing-wedge cuts and fold it to recreate the curved shape of the mandible, including the sharp angle at the symphysis. And it has enough bone stock to accept dental implants later for functional rehabilitation, plus a skin paddle on peroneal perforators for lining. The mandatory preoperative check here is CT angiography of the legs, to confirm three-vessel runoff — you have to be sure the foot isn't dependent on the peroneal artery you're about to harvest, or you'll cause foot ischemia." },
+      { speaker: "host",   text: "What are the other flaps worth knowing?" },
+      { speaker: "cohost", text: "A few more. The scapular and parascapular flaps, from the subscapular system, give you bone and skin as independent components — useful for complex composite defects where you need to position the bone and the soft tissue separately. For circumferential pharyngoesophageal reconstruction, you use a jejunal free flap, a tubed ALT, or a gastro-omental flap. And for large-volume soft-tissue coverage, the latissimus dorsi and the rectus abdominis flaps. But the big three you'll use most — radial forearm, ALT, and fibula — carry most of head and neck reconstruction, with jejunum for the circumferential pharynx." },
+      { speaker: "host",   text: "Where do you plug these flaps in — the recipient vessels?" },
+      { speaker: "cohost", text: "On the arterial side, the common recipient vessels are branches of the external carotid — most often the facial artery and the superior thyroid artery, and the transverse cervical artery as a backup, especially in a depleted neck. On the venous side, you use the internal or external jugular system. The principles of the anastomosis matter as much as the vessel choice: you run a two-team approach, with one team doing the ablation — removing the tumor — while the other harvests the flap simultaneously, which saves enormous time. You ensure adequate pedicle length and good geometry so the vessels reach without stretching, and above all, you avoid kinking, tension, or compression of the anastomosis when you inset the flap. A perfect microanastomosis on a kinked pedicle still thromboses." },
       { speaker: "host",   text: "The irradiated, re-operated neck is a recurring nightmare. How do you handle it?" },
-      { speaker: "cohost", text: "That's the vessel-depleted neck — prior surgery and radiation have used up or scarred the usual recipient vessels, and the tissue is fibrotic and fragile. Your moves are to reach for the transverse cervical vessels, go to the contralateral neck, or interpose vein grafts to bridge to healthy inflow and outflow. You go in expecting higher rates of thrombosis and wound-healing trouble, and you plan your recipient vessels before you commit." },
-      { speaker: "host",   text: "Monitoring — the ward reality, and the same split from flap physiology." },
-      { speaker: "cohost", text: "You watch the flap most intensively in the first twenty-four to seventy-two hours, the highest-risk window, checking color, capillary refill, temperature, turgor, and the Doppler signal, with implantable Dopplers and tissue oximetry for buried flaps you can't see. And you distinguish the two failures. Venous congestion — the more common early one — the flap is blue and swollen, with brisk, fast capillary refill and dark blood on pinprick; that's an outflow problem. Arterial insufficiency — the flap is pale and cool, with sluggish or absent refill and no bleeding; that's inflow. Either one is an emergency and the answer is urgent re-exploration of the anastomosis. Leeches can buy time in venous congestion. Early recognition is the whole game in salvage." },
-      { speaker: "host",   text: "Let's do a case — essentially a reconstruction you'll scrub on. A patient needs a segmental mandibulectomy for cancer, and the surgeon asks what you'd reconstruct with and what you'd check first." },
-      { speaker: "cohost", text: "Segmental mandible defect means bone, and the first choice is a fibula free flap on the peroneal artery — a long vascularized bone I can osteotomize to recreate the mandibular contour and later place dental implants, with a skin paddle for lining if needed. Before harvest I get CT angiography of both legs to confirm three-vessel runoff, so I don't take a peroneal artery the foot relies on. In the neck I'd plan recipient vessels — facial or superior thyroid artery and a jugular vein — and run a two-team approach. Postop, intensive flap monitoring for the first three days, ready to re-explore for congestion or arterial failure." },
-      { speaker: "host",   text: "Change it: the defect is a thin through-and-through of the buccal mucosa and tongue, no bone. Reframe." },
-      { speaker: "cohost", text: "No bone, thin pliable lining needed — that's the radial forearm free flap's sweet spot: thin, foldable, long pedicle, perfect for intraoral lining and tongue. I'd do an Allen test first to confirm the hand's collateral circulation before sacrificing the radial artery. If I needed more bulk, say for a larger tongue defect, I'd consider an ALT instead." },
-      { speaker: "host",   text: "One more, quick: post-op day one the implantable Doppler goes silent and the flap looks pale and cool with no bleeding on pinprick. What is it and what do you do?" },
-      { speaker: "cohost", text: "Pale, cool, no refill, no bleeding, lost Doppler is arterial insufficiency — the inflow has failed, likely an arterial thrombosis or kink. That's an immediate return to the OR to re-explore and revise the arterial anastomosis. Speed matters; the longer the flap is ischemic the lower the salvage. Leeches wouldn't help here because the problem is inflow, not outflow." },
-      { speaker: "host",   text: "Give me the five to walk out with." },
-      { speaker: "cohost", text: "One: a free flap is tissue transferred on its own pedicle and re-anastomosed microsurgically — the workhorse of head and neck reconstruction. Two: fibula for the mandible, radial forearm for thin oral and tongue lining, ALT for large soft-tissue volume, jejunum or tubed ALT for the pharyngoesophagus. Three: Allen test before a radial forearm flap, CT angiography of the legs before a fibula." },
-      { speaker: "host",   text: "Four and five." },
-      { speaker: "cohost", text: "Four: recipient vessels are external carotid branches — facial and superior thyroid — and the jugular veins, and in a vessel-depleted irradiated neck use the transverse cervical vessels, the contralateral side, or vein grafts. Five: monitor intensively for the first seventy-two hours and distinguish venous congestion — blue, swollen, brisk refill, dark bleeding, the common early failure — from arterial insufficiency — pale, cool, no refill or bleeding — with either demanding urgent re-exploration and leeches temporizing congestion." },
-      { speaker: "host",   text: "Match the flap to the defect, protect the pedicle, and never miss a failing flap in the first three days." },
+      { speaker: "cohost", text: "That's the vessel-depleted neck. Prior surgery and radiation use up or scar the usual recipient vessels, and the tissue is fibrotic and fragile, so your normal targets — the facial, the superior thyroid — may be gone or unusable. Your solutions are to reach for the transverse cervical vessels, which are often spared; to cross over to the contralateral neck for healthy vessels; or to interpose vein grafts to bridge from the flap pedicle to healthy inflow and outflow further away. And you go in expecting trouble: irradiated recipient vessels and beds raise the risk of thrombosis and wound-healing problems, so you plan your vessels before you commit and you bring that well-vascularized free tissue precisely because the local irradiated bed can't heal on its own." },
+      { speaker: "host",   text: "Now the postoperative skill — monitoring and salvaging a flap. Walk through it." },
+      { speaker: "cohost", text: "You monitor a free flap intensively in the first twenty-four to seventy-two hours, which is the highest-risk window for thrombosis. You assess color, capillary refill, temperature, turgor, and the Doppler signal, using handheld or implantable Dopplers, and tissue oximetry for buried flaps you can't see directly. And the core skill is distinguishing the two failure modes, because they look different and both need action. Venous congestion — an outflow problem, and the more common early failure — the flap is blue or dusky, swollen, with brisk, fast capillary refill, and when you prick it, it bleeds dark blood quickly. Arterial insufficiency — an inflow problem — the flap is pale or mottled and cool, with sluggish or absent capillary refill, and no bleeding on pinprick." },
+      { speaker: "host",   text: "And what do you do when a flap is in trouble?" },
+      { speaker: "cohost", text: "Either failure mode is a surgical emergency that demands urgent re-exploration of the anastomosis — you take the patient straight back to the operating room to find and fix the problem, whether it's a venous or arterial thrombosis, a kink, or compression. The single most important factor in salvage is time: the earlier you recognize the compromise and re-explore, the higher the salvage rate, which is exactly why you monitor so intensively in those first days. One temporizing measure specific to venous congestion is medicinal leeches, which draw off the congested blood and buy you time while you arrange definitive re-exploration — but leeches only help the outflow problem; they do nothing for arterial insufficiency, where the issue is lack of inflow." },
+      { speaker: "host",   text: "Give us the quick flap-selection map before the case." },
+      { speaker: "cohost", text: "Clean and memorable: mandible, think fibula. Thin oral or tongue lining, think radial forearm. Large soft-tissue volume, think ALT — or latissimus or rectus for really big defects. Circumferential pharyngoesophageal defect, think jejunum or a tubed ALT. And then you factor in the specifics — donor-site morbidity, the pedicle length you need, and the patient's own vessels and comorbidities — and you optimize the host: stop the smoking, correct the nutrition, respect irradiated tissue, as in the flap-physiology chapter, because the healthiest flap still fails on a poorly optimized patient." },
+      { speaker: "host",   text: "Let's consolidate with a case — essentially a reconstruction you'll scrub on. A patient needs a segmental mandibulectomy for an oral cancer, and the surgeon asks what you'd reconstruct with and what you'd check first." },
+      { speaker: "cohost", text: "A segmental mandible defect means I need vascularized bone, and the first choice is a fibula free flap on the peroneal artery — a long segment of bone I can osteotomize to recreate the mandibular contour and later use for dental implants, with a skin paddle for intraoral lining if needed. Before harvest, the mandatory check is CT angiography of both legs to confirm three-vessel runoff, so I'm not taking a peroneal artery the foot relies on. In the neck, I'd plan my recipient vessels — a facial or superior thyroid artery and a jugular vein — and run a two-team approach with the ablative team to save time. I'd inset carefully to avoid any kink, tension, or compression on the pedicle. And postoperatively, intensive flap monitoring for the first seventy-two hours, ready to re-explore for congestion or arterial failure." },
+      { speaker: "host",   text: "Now change the defect: it's a thin through-and-through of the buccal mucosa and tongue, no bone. Reframe your choice." },
+      { speaker: "cohost", text: "No bone needed, and the requirement is thin, pliable lining — that's the radial forearm free flap's sweet spot: thin, foldable, long pedicle, perfect for resurfacing intraoral mucosa and the tongue. Before harvest I'd do an Allen test to confirm the hand's collateral circulation before sacrificing the radial artery. If the defect were larger and needed more bulk — say a bigger tongue reconstruction — I'd pivot to an ALT instead, thinned as needed. Same patient, different defect, completely different flap, driven by whether I need bone, thin lining, or volume." },
+      { speaker: "host",   text: "One more: post-op day one, the implantable Doppler on the fibula flap goes silent, and the skin paddle is pale and cool with no bleeding on pinprick. What is it and what do you do?" },
+      { speaker: "cohost", text: "Pale, cool, no capillary refill, no bleeding on pinprick, and a lost Doppler signal is arterial insufficiency — the inflow has failed, most likely an arterial thrombosis or a kinked or compressed arterial pedicle. That's an immediate return to the operating room to re-explore and revise the arterial anastomosis. Speed is everything, because the longer the flap is ischemic the lower the salvage. And I would not reach for leeches here, because leeches address venous congestion — an outflow problem — and this is a pure inflow failure. Reading the flap correctly, pale-and-bloodless versus blue-and-congested, tells me which vessel to suspect before I even open the neck." },
+      { speaker: "host",   text: "Give me the takeaways." },
+      { speaker: "cohost", text: "One: a free flap is tissue transferred on its own artery and vein and re-anastomosed microsurgically, the workhorse of head and neck reconstruction with success above ninety-five percent; and you match the flap to the defect — fibula for the mandible, radial forearm for thin oral and tongue lining, ALT for large soft-tissue volume, and jejunum or a tubed ALT for the circumferential pharynx. Two: do the preoperative checks — an Allen test before a radial forearm flap, and CT angiography of the legs before a fibula — and use external carotid branches like the facial and superior thyroid arteries and the jugular veins as recipients, with a two-team approach and no kinking, tension, or compression of the anastomosis." },
+      { speaker: "host",   text: "And the rest." },
+      { speaker: "cohost", text: "Three: in the vessel-depleted, irradiated neck use the transverse cervical vessels, the contralateral neck, or vein grafts, expecting higher thrombosis and healing risk. And four: monitor the flap intensively in the first twenty-four to seventy-two hours and distinguish venous congestion — blue, swollen, brisk refill, dark bleeding, the more common early failure — from arterial insufficiency — pale, cool, no refill or bleeding — with either demanding urgent re-exploration, and leeches temporizing only venous congestion; early recognition is what salvages the flap." },
+      { speaker: "host",   text: "Match the flap to the defect, do your preoperative checks, protect the pedicle, and never miss a failing flap in the first three days." },
       { speaker: "cohost", text: "That's the chapter." }
     ]
   },
@@ -17518,26 +17855,32 @@ const CONTENT = {
     podcastTitle: "Deep Dive · Integrating Palliative and Curative Care",
     podcastDuration: "~18 min - deep dive",
     podcastScript: [
-      { speaker: "host",   text: "Welcome back to ENT Academy — I'm Elena, with Marcus. This one isn't a procedure, but it may be the chapter that matters most to patients: integrating palliative care with curative care in head and neck cancer. Marcus, clear up the biggest misconception first." },
-      { speaker: "cohost", text: "The biggest misconception is that palliative care equals hospice equals giving up. It doesn't. Palliative care is specialized care focused on symptom relief and quality of life, and it's delivered at any stage of illness, alongside curative or life-prolonging treatment, starting right at diagnosis. Hospice is a specific subset — it's for patients near the end of life, generally a prognosis of six months or less, who've chosen comfort-focused care over disease-directed treatment. So all hospice is palliative, but most palliative care is not hospice. And the data matter: integrating palliative care early improves quality of life and mood, and in some cancers it's actually been associated with longer survival. It runs with cure, not against it." },
+      { speaker: "host",   text: "Welcome back to ENT Academy — Elena with Marcus. This one isn't a procedure, but it may be the chapter that matters most to patients: integrating palliative care with curative care in head and neck cancer. We'll clear up what palliative care actually is, why head and neck cancer suffers so uniquely, how to manage the major symptoms, how to run a goals-of-care conversation, the team and hospice, and how to manage the dying patient including carotid blowout — and we'll finish with a case. Marcus, clear up the biggest misconception first." },
+      { speaker: "cohost", text: "The biggest misconception is that palliative care equals hospice equals giving up. It doesn't. Palliative care is specialized care focused on symptom relief and quality of life, and it's delivered at any stage of illness, alongside curative or life-prolonging treatment, starting right at the time of diagnosis. Hospice is a specific subset of palliative care — it's for patients near the end of life, generally a prognosis of six months or less, who've chosen comfort-focused care over disease-directed treatment. So all hospice is palliative, but most palliative care is not hospice. And the data matter: integrating palliative care early improves quality of life, mood, and symptom control, and in some cancers it's actually been associated with longer survival. It runs alongside cure, not against it — it's complementary, not a surrender." },
       { speaker: "host",   text: "Why does head and neck cancer in particular demand this?" },
-      { speaker: "cohost", text: "Because of all cancers, head and neck attacks the functions that make us human on a daily basis. It takes away eating and swallowing — patients end up aspirating or dependent on a feeding tube. It threatens breathing — airway obstruction, tracheostomy. It takes speech and communication. And it disfigures the face, which drives profound social isolation. Layer on top severe pain that's often mixed — part nociceptive, part neuropathic — plus copious secretions, dry mouth, fistulae, the ever-present threat of carotid blowout, and a patient population with high rates of tobacco and alcohol use, depression, and thin social support. The symptom burden is among the very highest in all of oncology." },
+      { speaker: "cohost", text: "Because of all cancers, head and neck attacks the functions that make us human on a daily basis. It takes away eating and swallowing — patients end up aspirating or dependent on a feeding tube. It threatens breathing — airway obstruction, tracheostomy. It takes speech and communication. And it disfigures the face, which drives profound social isolation. Layer on top severe pain that's often mixed — part nociceptive, part neuropathic — plus copious secretions, dry mouth, fistulae, the ever-present threat of carotid blowout, and a patient population with high rates of tobacco and alcohol use, depression, and thin social support. The symptom burden is among the very highest in all of oncology, which is exactly why palliative integration is so important here." },
       { speaker: "host",   text: "Let's get practical on symptoms. Start with pain." },
-      { speaker: "cohost", text: "Pain follows the WHO analgesic ladder. You step up from non-opioids to weak to strong opioids as needed, and you do not under-treat — use opioids for moderate-to-severe cancer pain, and always pair them with a scheduled bowel regimen because opioid constipation is guaranteed. The key head-and-neck nuance is the neuropathic component — that burning, lancinating, electric pain from tumor or treatment hitting nerves. For that you add a neuropathic agent: a gabapentinoid like gabapentin or pregabalin, or a tricyclic. And you treat total pain — the psychological and spiritual distress that amplifies the physical." },
-      { speaker: "host",   text: "The other symptoms?" },
-      { speaker: "cohost", text: "Dyspnea — air hunger — is relieved with opioids, oxygen if they're hypoxic, positioning, a fan, reassurance. Secretions — a huge problem here — you dry up with antimuscarinics like glycopyrrolate or scopolamine, plus suction and repositioning. Nausea, you pick the antiemetic by mechanism. And then nutrition decisions, xerostomia, mucositis, mood — all of it gets shared out across the team. Which is the point: nobody manages this alone." },
+      { speaker: "cohost", text: "Pain follows the WHO analgesic ladder. You step up from non-opioids to weak to strong opioids as the pain demands, and you do not under-treat — you use opioids without fear for moderate-to-severe cancer pain, and you always pair them with a scheduled bowel regimen, because opioid-induced constipation is guaranteed. The key head-and-neck nuance is the neuropathic component — that burning, lancinating, electric pain from tumor or treatment invading nerves. For that you add a neuropathic agent: a gabapentinoid like gabapentin or pregabalin, or a tricyclic antidepressant. And you treat total pain — the psychological and spiritual distress that amplifies the physical pain is part of the picture." },
+      { speaker: "host",   text: "And the other symptoms?" },
+      { speaker: "cohost", text: "Dyspnea — air hunger — is relieved with opioids, oxygen if they're hypoxic, positioning, and treating any reversible cause. Secretions — a huge problem in these patients — you dry up with antimuscarinics like glycopyrrolate or scopolamine, plus suctioning and repositioning. Nausea, you pick the antiemetic by its mechanism — different receptors, different drugs. And then mucositis, xerostomia, nutrition decisions, mood, and spiritual distress are all shared out across the team. Which is the point: nobody manages this symptom burden alone." },
       { speaker: "host",   text: "Communication is a skill people assume they just have. Give us the framework." },
-      { speaker: "cohost", text: "Breaking bad news is a procedure with a technique, and the classic framework is SPIKES. S — Setting: privacy, sit down, turn off the pager, have the family there if the patient wants. P — Perception: ask what they already understand before you say anything. I — Invitation: ask how much they want to know. K — Knowledge: deliver it clearly, no jargon, and fire a warning shot first — 'I'm afraid I have some serious news.' E — Emotions: when they react, respond with empathy, not more data. S — Strategy and Summary: lay out the plan and next steps. Alongside that, use ask–tell–ask, and anchor everything to the patient's values and goals rather than reflexively defaulting to maximal intervention. Document an advance directive, identify the surrogate, and revisit goals as the disease changes." },
+      { speaker: "cohost", text: "Breaking bad news is a procedure with its own technique, and the classic framework is SPIKES. S — Setting: privacy, sit down, silence the pager, have the family present if the patient wants. P — Perception: ask what they already understand before you say anything. I — Invitation: ask how much they want to know. K — Knowledge: deliver the information clearly, no jargon, and fire a warning shot first — 'I'm afraid I have some serious news.' E — Emotions: when they react, respond with empathy, not more data. S — Strategy and Summary: lay out the plan and the next steps. Alongside SPIKES, use ask–tell–ask, and anchor everything to the patient's values and goals rather than reflexively defaulting to maximal intervention. Document an advance directive, identify the surrogate or health-care proxy, revisit the goals as the disease evolves, and prognosticate honestly, framed in ranges rather than false precision." },
+      { speaker: "host",   text: "Who's on the team, and where does hospice fit?" },
+      { speaker: "cohost", text: "Palliative care is a team sport. You've got the palliative medicine service coordinating symptom control and goals of care, speech-language pathology for swallowing and communication, nutrition for the PEG and feeding decisions, social work for resources, substance-use support, and caregiver support, chaplaincy for spiritual care, pain specialists, and nursing. And hospice is the structure for the end of life — enrollment for a prognosis of six months or less with comfort goals brings these services into the home or a facility, and crucially it supports the family through the death and into bereavement. So the team provides the breadth, and hospice provides the end-of-life structure." },
+      { speaker: "host",   text: "Now the dying patient — secretions, air hunger, and the big emergency." },
+      { speaker: "cohost", text: "At the very end of life, terminal secretions — the so-called death rattle — are managed with antimuscarinics and repositioning, not aggressive deep suctioning, which just distresses the patient and the family. Air hunger is relieved with opioids. And then the head-and-neck emergency that forces the palliative-versus-curative question in real time: carotid blowout — rupture of the carotid artery, usually in an irradiated, previously operated neck where tumor erosion or flap breakdown has exposed the vessel. It often announces itself with a sentinel, or herald, bleed — a transient, self-limited bleed from the wound, the stoma, or the mouth that stops on its own. That's your warning." },
+      { speaker: "host",   text: "And how does management of the blowout fork on goals?" },
+      { speaker: "cohost", text: "It forks completely. If the patient is still pursuing cure or disease control, a sentinel bleed is an emergency — you apply pressure, resuscitate, and get emergent endovascular intervention like carotid stenting or embolization, or surgical management, before the catastrophic rupture. But if the patient is actively dying and comfort-focused, a massive blowout is managed with comfort measures you've prepared in advance: rapid-acting sedation such as midazolam, opioids for distress, someone staying at the bedside, and dark-colored towels to mask the blood so the scene is less traumatic for the patient and the family. Knowing the patient's goals before it happens is exactly what lets you do the right thing in that terrifying moment." },
       { speaker: "host",   text: "Let's do a case. A patient with recurrent, incurable oropharyngeal cancer, previously radiated, is admitted with pain and weight loss. The attending asks how you'd approach them." },
-      { speaker: "cohost", text: "First, I'd reframe this as early, integrated palliative care — not an either/or. I'd do a structured goals-of-care conversation using SPIKES and ask–tell–ask to understand what he knows, what he wants, and what matters to him. On symptoms: optimize pain with the WHO ladder, opioids with a bowel regimen, and a gabapentinoid for the neuropathic tongue-base pain; address nutrition realistically — discuss whether a feeding tube serves his goals rather than reflexively placing one; dry secretions with glycopyrrolate; screen and treat depression. I'd bring in the full team — palliative medicine, speech, nutrition, social work, chaplaincy. And because he's radiated with recurrent disease, I'd have carotid blowout on my radar and know his goals in advance so I'm ready either way." },
-      { speaker: "host",   text: "Expand on that last point — carotid blowout. This is the head-and-neck emergency that forces the palliative-versus-curative question in real time." },
-      { speaker: "cohost", text: "Carotid blowout is rupture of the carotid artery — usually in an irradiated, previously dissected neck, where tumor erosion or flap breakdown exposes the vessel. It often announces itself with a sentinel or herald bleed: a transient, self-limited bleed from the wound, the stoma, or the mouth that stops on its own. That's your warning. Now the management forks on goals. If the patient is still pursuing cure or disease control, a sentinel bleed is an emergency — pressure, resuscitate, and get emergent angiography for endovascular stenting or embolization, or surgical management, before the catastrophic rupture. But if the patient is actively dying and comfort-focused, a massive blowout is managed with comfort measures you've prepared in advance: rapid-acting sedation like midazolam, opioids for distress, someone staying at the bedside, and dark-colored towels to mask the blood so the scene is less traumatic for everyone. Knowing the goals before it happens is what lets you do the right thing in the moment." },
-      { speaker: "host",   text: "And the dying patient more broadly — secretions and air hunger." },
-      { speaker: "cohost", text: "At the very end, terminal secretions — the so-called death rattle — are managed with antimuscarinics and repositioning, not aggressive deep suctioning, which just distresses the patient and the family. Air hunger is relieved with opioids. And a lot of the work is non-pharmacologic: presence, dignity, explaining to the family what's happening and that the sounds don't mean the patient is suffering. Hospice supports all of this at home or in a facility, and carries the family through bereavement." },
+      { speaker: "cohost", text: "First, I'd reframe this as early, integrated palliative care — not an either/or with cancer treatment. I'd do a structured goals-of-care conversation using SPIKES and ask–tell–ask to understand what he knows, what he wants to know, and what matters most to him. On symptoms: optimize pain with the WHO ladder, opioids with a scheduled bowel regimen, and a gabapentinoid for the neuropathic tongue-base pain; address nutrition realistically — discuss whether a feeding tube actually serves his goals rather than reflexively placing one; dry his secretions with glycopyrrolate; and screen and treat depression. I'd bring in the full team — palliative medicine, speech, nutrition, social work, and chaplaincy. And because he's radiated with recurrent disease, I'd have carotid blowout on my radar and I'd establish his goals in advance so I'm ready either way." },
+      { speaker: "host",   text: "Expand on that last point — the carotid blowout — since it's the emergency that tests this whole chapter." },
+      { speaker: "cohost", text: "In his irradiated, recurrent-disease neck, the carotid is at real risk. If he has a sentinel bleed and he's still pursuing control, I treat it as an emergency — pressure, resuscitate, and emergent angiography for stenting or embolization. But if, after our goals conversation, he's shifted to comfort-focused care, then a massive blowout is managed with pre-planned comfort measures: rapid sedation with midazolam, opioids, a person at the bedside, and dark towels to mask the blood. The entire point of having the goals conversation early is that this decision can't be made well in the chaos of a sudden hemorrhage — you decide the path in advance." },
+      { speaker: "host",   text: "And the dying patient more broadly — tie the secretions and air hunger back in." },
+      { speaker: "cohost", text: "At the very end, his terminal secretions — the death rattle — I'd manage with antimuscarinics like glycopyrrolate and repositioning, not aggressive suctioning that just distresses everyone. His air hunger I'd relieve with opioids. And a lot of the work is non-pharmacologic: presence, dignity, and explaining to the family what's happening — that the rattly breathing doesn't mean he's suffering. Hospice would support all of this at home or in a facility and carry the family through bereavement. Running palliative care alongside whatever cancer treatment he's having, from the start, is often the most important thing we do for a patient like him." },
       { speaker: "host",   text: "Give me the takeaways." },
-      { speaker: "cohost", text: "One: palliative care is symptom and quality-of-life care delivered alongside curative treatment at any stage from diagnosis — it is not hospice and it is not giving up; hospice is the end-of-life, comfort-focused, roughly six-months-or-less subset. Two: head and neck cancer carries one of the highest symptom burdens in oncology because it attacks swallowing, breathing, speech, and appearance — so manage pain with the WHO ladder plus opioids plus neuropathic agents, dry secretions with glycopyrrolate, and lean on the whole team." },
-      { speaker: "host",   text: "And three." },
-      { speaker: "cohost", text: "Three: communicate with structure — SPIKES for bad news, ask–tell–ask, align with the patient's values, document the advance directive and surrogate — and know that a sentinel bleed heralds carotid blowout, which you treat as an emergency if the patient is curative and with pre-planned comfort measures, including sedation and dark towels, if the patient is actively dying." },
+      { speaker: "cohost", text: "One: palliative care is symptom and quality-of-life care delivered alongside curative treatment at any stage from diagnosis — it is not hospice and it is not giving up; hospice is the end-of-life, comfort-focused, roughly-six-months-or-less subset, and early palliative integration improves quality of life and mood and sometimes survival. Two: head and neck cancer carries one of the highest symptom burdens in oncology because it attacks swallowing, breathing, speech, and appearance — so manage pain with the WHO ladder plus opioids with a bowel regimen plus neuropathic agents, dry secretions with glycopyrrolate, relieve dyspnea with opioids, and lean on the whole multidisciplinary team." },
+      { speaker: "host",   text: "And the rest." },
+      { speaker: "cohost", text: "Three: communicate with structure — SPIKES for bad news, ask–tell–ask, align with the patient's values, and document the advance directive and surrogate — and manage the dying patient's terminal secretions with antimuscarinics and air hunger with opioids. And four: know that a sentinel bleed heralds carotid blowout, which you treat as a pressure-resuscitation-and-emergent-endovascular emergency if the patient is still curative, and with pre-planned comfort measures — sedation, opioids, presence, and dark towels — if the patient is actively dying; deciding the path in advance, through the goals conversation, is what lets you respond well." },
       { speaker: "host",   text: "Running palliative care alongside cure from the first day isn't surrender — for head and neck patients it's often the most important thing we do." },
       { speaker: "cohost", text: "That's the chapter." }
     ]
@@ -17647,24 +17990,30 @@ const CONTENT = {
     podcastTitle: "Deep Dive · Cutaneous Head and Neck Melanoma",
     podcastDuration: "~17 min - deep dive",
     podcastScript: [
-      { speaker: "host",   text: "Welcome to ENT Academy — Elena with Marcus. We're moving through Part five in order, and we land on cutaneous melanoma of the head and neck. Marcus, why does it get its own chapter?" },
-      { speaker: "cohost", text: "Because location matters. About a fifth of all cutaneous melanomas occur on the head and neck, and they tend to do worse than melanomas on, say, the trunk or limbs. Two reasons: first, the lymphatic drainage up here is rich, complex, and frequently ambiguous — a scalp lesion can drain to multiple basins, even bilaterally — which makes nodal staging and control genuinely harder. Second, the face is cosmetically and functionally precious, so you can't always take the ideal margin around an eyelid or a nose. Risk factors are the usual melanoma ones — ultraviolet exposure, fair skin, lots of or dysplastic nevi, and a prior melanoma — and you screen pigmented lesions with ABCDE: asymmetry, border irregularity, color variation, diameter over six millimeters, and evolution." },
-      { speaker: "host",   text: "Subtypes worth knowing." },
-      { speaker: "cohost", text: "Superficial spreading is the commonest overall. Nodular is the aggressive one — it grows vertically early and carries the worst prognosis for its size. Lentigo maligna is the slow, irregular pigmented patch on the sun-damaged face of an older patient. And the head-and-neck special is desmoplastic melanoma — it's often amelanotic, so it looks like a bland scar or flesh-colored nodule and gets missed, and it's neurotropic, crawling along nerves perineurally with a nasty local recurrence rate. If you remember one subtype for this region, remember desmoplastic." },
+      { speaker: "host",   text: "Welcome to ENT Academy — Elena with Marcus. Today, cutaneous melanoma of the head and neck. We'll cover why location makes it its own problem, the subtypes, how to biopsy and stage it, the excision margins, the nodal basin including the parotid twist, and the modern systemic therapy that transformed the disease — and we'll finish with a case. Marcus, why does head and neck melanoma deserve its own chapter?" },
+      { speaker: "cohost", text: "Because location matters enormously. About twenty percent of all cutaneous melanomas occur on the head and neck, and they tend to behave worse than melanomas elsewhere on the body. Two reasons. First, the lymphatic drainage up here is rich, complex, and frequently ambiguous — a scalp lesion can drain to multiple basins, sometimes bilaterally — which makes nodal staging and control genuinely harder. Second, the face is cosmetically and functionally precious, so you can't always take the ideal wide margin around an eyelid, a nose, or an ear. The risk factors are the standard melanoma ones — ultraviolet exposure, fair skin, numerous or dysplastic nevi, and a prior melanoma — and you screen pigmented lesions with ABCDE: asymmetry, border irregularity, color variation, diameter over six millimeters, and evolution or change over time." },
+      { speaker: "host",   text: "Walk the subtypes." },
+      { speaker: "cohost", text: "Four to know. Superficial spreading is the commonest overall. Nodular is the aggressive one — it grows vertically early, so for its size it carries the worst prognosis. Lentigo maligna, and its invasive form lentigo maligna melanoma, is the slow, irregular pigmented patch on the sun-damaged face of an older patient. And the head-and-neck special is desmoplastic melanoma — it's often amelanotic, so it looks like a bland scar or a flesh-colored nodule and gets missed, and it's neurotropic, crawling along nerves perineurally with a nasty tendency to recur locally. One more: acral lentiginous melanoma is on the palms and soles, not the head and neck, so it's not really in this chapter — but if you remember one subtype for this region, remember desmoplastic." },
       { speaker: "host",   text: "Biopsy technique and what drives staging." },
-      { speaker: "cohost", text: "Biopsy full-thickness and excisional with a narrow margin whenever you can — not a shave — because the whole staging system hangs on depth, and a shave can transect the lesion and rob you of an accurate measurement. The dominant number is Breslow thickness, the depth in millimeters, along with whether there's ulceration and the mitotic rate. Clark level, the old anatomic-layer system, is now secondary. Then you stage by AJCC TNM." },
-      { speaker: "host",   text: "The margins — give the numbers, because they're testable." },
-      { speaker: "cohost", text: "Margins scale with Breslow depth. Melanoma in situ gets a half to one centimeter. Up to one millimeter gets one centimeter. One to two millimeters gets one to two centimeters. And over two millimeters gets two centimeters. Those are the targets, but on the head and neck you tailor them to anatomy — you're not taking two centimeters off a lower eyelid — and for lentigo maligna, staged excision or Mohs helps you clear the often ill-defined edges while sparing facial skin." },
-      { speaker: "host",   text: "Now the nodes — sentinel biopsy and the parotid twist." },
-      { speaker: "cohost", text: "Sentinel lymph node biopsy stages the regional basin and you offer it for a Breslow over about zero-point-eight millimeters or any ulceration. In the head and neck it's technically harder because the drainage is ambiguous and sometimes goes both ways, and the primary can sit right next to the basin, making the mapping messy. And here's the twist you must know: the parotid is a first-echelon nodal basin for melanomas of the anterior scalp, forehead, temple, lateral face, and ear. So a sentinel node can light up inside the parotid, and a positive parotid node means a superficial parotidectomy — carefully preserving the facial nerve — combined with the appropriate neck dissection. A clinically positive neck gets a therapeutic neck dissection; but for a positive sentinel node, modern practice, following the MSLT-two trial, often favors nodal surveillance plus adjuvant systemic therapy rather than a completion dissection." },
-      { speaker: "host",   text: "And systemic therapy — this is the part that's changed the most." },
-      { speaker: "cohost", text: "Completely transformed in the last decade. Immune checkpoint inhibitors are the headline — anti–PD-1 drugs like nivolumab and pembrolizumab, and the anti–CTLA-4 drug ipilimumab — used adjuvantly for high-risk, node-positive disease and for metastatic disease, with durable responses that didn't exist before. And if the tumor carries a BRAF V600E mutation, you have targeted therapy — a BRAF inhibitor paired with a MEK inhibitor, like dabrafenib and trametinib. Radiation still has a role, particularly for desmoplastic, neurotropic disease and in selected nodal situations. So melanoma went from a disease with almost nothing for advanced stages to one with multiple effective systemic options." },
-      { speaker: "host",   text: "Case: a 65-year-old with a 1.4-millimeter ulcerated melanoma on the left temple. Walk the plan." },
-      { speaker: "cohost", text: "Temple lesion, so I'm immediately thinking the parotid is in the drainage path. Breslow one-point-four with ulceration means wide local excision with a one-to-two-centimeter margin, tailored to the temple anatomy, and because it's over zero-point-eight and ulcerated, I offer sentinel lymph node biopsy with lymphoscintigraphy — and I warn that a sentinel node may map into the parotid. If the parotid sentinel is positive, I'd plan a superficial parotidectomy preserving the facial nerve plus a neck dissection, or follow MSLT-two logic with surveillance and adjuvant systemic therapy. I check BRAF status, and for high-risk or node-positive disease I involve medical oncology for adjuvant checkpoint inhibition, or BRAF/MEK therapy if it's V600E-mutant." },
-      { speaker: "host",   text: "Takeaways." },
-      { speaker: "cohost", text: "One: biopsy excisionally to get Breslow depth, because staging and prognosis ride on Breslow thickness plus ulceration and mitotic rate. Two: wide-excision margins scale with depth — one centimeter for up to a millimeter, up to two centimeters for over two millimeters — and you offer sentinel node biopsy for Breslow over zero-point-eight or any ulceration." },
-      { speaker: "host",   text: "And three." },
-      { speaker: "cohost", text: "Three: the parotid is a first-echelon basin for anterior scalp, face, and ear melanomas, so a positive parotid node means parotidectomy with facial-nerve preservation plus neck dissection; and treat advanced disease with checkpoint inhibitors, adding BRAF/MEK therapy for BRAF V600E tumors." },
+      { speaker: "cohost", text: "Biopsy full-thickness and excisional, with a narrow margin, whenever you can — not a superficial shave — because the entire staging system hangs on depth, and a shave biopsy can transect the lesion and rob you of an accurate depth measurement. The dominant prognostic and staging variable is Breslow thickness — the depth of invasion in millimeters — along with whether there's ulceration and the mitotic rate. Clark level, the old anatomic-layer system, is now of secondary importance. Then you stage by the AJCC TNM system. So: excisional biopsy to get an accurate Breslow depth, and remember depth plus ulceration plus mitotic rate drive the stage." },
+      { speaker: "host",   text: "Give the excision margins, because they're testable." },
+      { speaker: "cohost", text: "Margins scale with Breslow depth. Melanoma in situ gets a half to one centimeter. Up to one millimeter deep gets a one-centimeter margin. One to two millimeters gets one to two centimeters. And over two millimeters gets a two-centimeter margin. Those are the targets, but in the head and neck these ideal margins are often constrained by anatomy — you're not taking two centimeters off a lower eyelid — so you tailor them to the critical structures, and for lentigo maligna, which has notoriously ill-defined edges, staged excision or Mohs surgery helps you clear the margin while sparing facial skin." },
+      { speaker: "host",   text: "Now the nodal basin — sentinel biopsy and the parotid twist." },
+      { speaker: "cohost", text: "Sentinel lymph node biopsy stages the regional nodal basin, and you offer it for a Breslow thickness over about zero-point-eight millimeters or for any ulceration. In the head and neck it's technically harder because the drainage is ambiguous and sometimes bilateral, and the primary can sit right next to the basin, making the mapping messy. And here's the twist you must know: the parotid is a first-echelon nodal basin for melanomas of the anterior scalp, the face, and the ear. So a sentinel node can light up inside the parotid gland, and a positive parotid sentinel node may require a superficial parotidectomy — carefully preserving the facial nerve — combined with a neck dissection." },
+      { speaker: "host",   text: "And how do you manage the neck when nodes are involved?" },
+      { speaker: "cohost", text: "A clinically positive neck — palpable or imaging-positive nodes — gets a therapeutic neck dissection. But for a positive sentinel node found on biopsy, modern practice, following the MSLT-two trial, often favors nodal surveillance plus adjuvant systemic therapy rather than going straight to a completion dissection of the whole basin. So the paradigm has shifted: a positive sentinel node no longer automatically means taking out the rest of the nodes — you can often watch the basin closely and treat with systemic therapy instead." },
+      { speaker: "host",   text: "And the systemic therapy — the part that's changed the most." },
+      { speaker: "cohost", text: "Melanoma treatment has been completely transformed, and it's one of the great success stories in oncology. Immune checkpoint inhibitors are the headline — the anti–PD-1 drugs nivolumab and pembrolizumab, and the anti–CTLA-4 drug ipilimumab — which produce durable responses that simply didn't exist a decade ago. And for tumors that carry a BRAF V600E mutation, you have targeted therapy — a BRAF inhibitor paired with a MEK inhibitor, like dabrafenib plus trametinib. These are used adjuvantly for high-risk, node-positive disease and for metastatic disease. And radiation still has a role, particularly for desmoplastic, neurotropic disease and in selected nodal settings. So advanced melanoma went from a disease with almost nothing to offer to one with multiple genuinely effective systemic options." },
+      { speaker: "host",   text: "Let's consolidate with a case. A 65-year-old presents with a one-point-four-millimeter ulcerated melanoma on the left temple. Walk me through the plan." },
+      { speaker: "cohost", text: "A temple lesion, so I'm immediately thinking about the drainage — the parotid is in the path for anterior scalp and lateral facial melanomas. The lesion is Breslow one-point-four millimeters and ulcerated. So wide local excision with a one-to-two-centimeter margin, tailored to the temple anatomy. And because it's over zero-point-eight millimeters and ulcerated, I'd offer sentinel lymph node biopsy with lymphoscintigraphy to map the drainage — and I'd warn that a sentinel node may map into the parotid gland. If the parotid sentinel node is positive, I'd plan a superficial parotidectomy preserving the facial nerve plus a neck dissection, or I'd follow MSLT-two logic with nodal surveillance and adjuvant systemic therapy. I'd check the BRAF status, and for high-risk or node-positive disease I'd involve medical oncology for adjuvant checkpoint inhibition, or BRAF/MEK therapy if it's V600E-mutant." },
+      { speaker: "host",   text: "Change the lesion: instead it's a slowly enlarging, ill-defined flesh-colored firm nodule on the cheek of an older patient, and the initial shave reads as benign but it keeps growing. What are you worried about?" },
+      { speaker: "cohost", text: "That's the desmoplastic melanoma trap. Desmoplastic melanoma favors the head and neck, is frequently amelanotic — so it doesn't look like classic pigmented melanoma, it looks like a scar or a bland nodule — and it's neurotropic. A shallow shave can badly under-read it. So I'd re-biopsy properly with a full-thickness excisional technique to get an accurate depth and the real diagnosis, because staging hinges on Breslow thickness and the superficial sample can mislead. And because desmoplastic disease spreads perineurally and recurs locally, it often warrants wider excision margins and adjuvant radiation. The lesson is a high index of suspicion — an amelanotic, firm, growing facial nodule in an older patient is melanoma until proven otherwise." },
+      { speaker: "host",   text: "And how would a positive BRAF test change the systemic plan?" },
+      { speaker: "cohost", text: "If the tumor carries a BRAF V600E mutation, you unlock targeted therapy — a BRAF inhibitor combined with a MEK inhibitor, such as dabrafenib and trametinib — for high-risk, node-positive, or metastatic disease, alongside the option of checkpoint immunotherapy. If it's BRAF wild-type, you rely on the immune checkpoint inhibitors — anti–PD-1 drugs like nivolumab and pembrolizumab, with ipilimumab in some combinations. So testing BRAF status directly determines whether targeted therapy is on the table, which is why you check it in anyone headed for systemic treatment." },
+      { speaker: "host",   text: "Give me the takeaways." },
+      { speaker: "cohost", text: "One: head and neck melanoma is about twenty percent of cutaneous melanomas and behaves worse because of rich, ambiguous lymphatic drainage and anatomic constraints on excision; biopsy excisionally to get an accurate Breslow depth, because staging and prognosis ride on Breslow thickness plus ulceration and mitotic rate, with Clark level now secondary. Two: wide-excision margins scale with depth — half to one centimeter for in situ, one centimeter for up to a millimeter, one to two centimeters for one to two millimeters, and two centimeters for over two millimeters — tailored to facial anatomy, and you offer sentinel node biopsy for Breslow over zero-point-eight or any ulceration." },
+      { speaker: "host",   text: "And the rest." },
+      { speaker: "cohost", text: "Three: the parotid is a first-echelon nodal basin for anterior scalp, face, and ear melanomas, so a positive parotid sentinel node may mean a superficial parotidectomy with facial-nerve preservation plus neck dissection — while a clinically positive neck gets a therapeutic dissection, and a positive sentinel node often now means surveillance plus adjuvant systemic therapy per MSLT-two. And four: desmoplastic melanoma is the head-and-neck, amelanotic, neurotropic trap warranting wider margins and radiation, and advanced disease is treated with checkpoint inhibitors — anti–PD-1 and anti–CTLA-4 — adding BRAF/MEK targeted therapy for BRAF V600E tumors." },
       { speaker: "host",   text: "Depth drives the operation, the parotid hides the nodes, and immunotherapy changed the endgame." },
       { speaker: "cohost", text: "That's the chapter." }
     ]
@@ -26560,7 +26909,7 @@ function searchAnatomy(q, region) {
 /* ---------------- STATE ---------------- */
 /* Visible build stamp — bump on each release so you can CONFIRM on-device which version is live
    (shown in Settings and the sidebar footer). If it doesn't match, the PWA is serving a cached copy. */
-const APP_BUILD = 'Build 2026-11-22 · parathyroid + thyroid prep, podcast interruption fix';
+const APP_BUILD = 'Build 2026-12-01b · Podcast control bar rebuilt: big draggable scrubber + fixed ±30s';
 const STORE_KEY = 'ent-academy-state-v1';
 
 let state = {
@@ -28756,7 +29105,7 @@ function renderCurriculum() {
                             : hasC                 ? 'state-ready'
                             :                       'state-empty';
             const cls = ['week-card', cardState, held ? 'state-held' : '', isCurrent ? 'current' : '', w.isFoundations ? 'foundations' : '', w.missing ? 'missing-pdf' : ''].join(' ');
-            const numLabel = w.prep ? '⭐' : (w.isFoundations ? '1–4' : (w.chapter || w.week));
+            const numLabel = w.prep ? '⭐' : w.ref ? '📚' : (w.isFoundations ? '1–4' : (w.chapter || w.week));
             // Status badge with icon — clearer at-a-glance
             const statusBadge = cardState === 'state-done'  ? '<span class="week-status status-done">✓ Done</span>'
                               : cardState === 'state-ready' ? '<span class="week-status status-ready">📘 Ready</span>'
@@ -29383,6 +29732,13 @@ function renderWeekTeaching(w, c, focus) {
       <h2 class="pod-title">${escapeHTML(c.podcastTitle || w.title)}</h2>
       <p class="pod-meta">A two-host conversation in NotebookLM-style — Marchetti frames, Chen probes.</p>
       <div class="pod-controls">${playBtn} ${transport} ${stopBtn} ${videoBtn} ${liveDot}</div>
+      ${(status !== 'stopped') ? `
+      <div class="pod-scrub-row">
+        <div class="pod-scrub" data-action="pod-seek-bar" role="slider" aria-label="Scrub through the episode" tabindex="0">
+          <div class="pod-scrub-fill" style="width:${podcastOverallPct()}%"></div>
+        </div>
+        <div class="pod-scrub-label" id="pod-scrub-label">${(state.podcastTurn >= 0 ? state.podcastTurn + 1 : 1)} / ${c.podcastScript.length}</div>
+      </div>` : ''}
       <div style="margin-top:14px;">${speedHTML}</div>
     </div>
     <div class="card" style="margin-top:14px;">
@@ -32030,13 +32386,14 @@ async function _openaiSpeechPost(body) {
   for (let attempt = 0; attempt <= MAX; attempt++) {
     let resp;
     try {
-      resp = await fetch('https://api.openai.com/v1/audio/speech', {
+      resp = await __ttsFetch('https://api.openai.com/v1/audio/speech', {
         method: 'POST',
         headers: { 'authorization': 'Bearer ' + state.openaiKey, 'content-type': 'application/json' },
         body: JSON.stringify(body)
       });
     } catch (netErr) {
-      // network blip — back off and retry
+      // network blip OR hard timeout (AbortController) — back off and retry; on the last attempt
+      // return a clean failure so the gate releases and playback can fall back instead of hanging.
       if (attempt < MAX) { await new Promise(r => setTimeout(r, 500 * Math.pow(2, attempt))); continue; }
       return { ok: false, status: 0, body: String((netErr && netErr.message) || netErr), quota: false };
     }
@@ -32154,6 +32511,20 @@ function preprocessTtsText(text) {
   return t;
 }
 
+// fetch() with a HARD timeout. A hung connection (tunnel, cell/Wi-Fi handoff in the car) makes a
+// plain fetch() hang forever with no resolve AND no reject. Because the TTS gate runs a single
+// OpenAI slot, one hung request used to pin that slot permanently — every later clip queued and
+// never played, the podcast froze on "Generating…", and the browser-voice fallback never fired
+// because the promise never rejected. AbortController turns a stall into a clean rejection so the
+// gate releases, the retry/backoff runs, and playback recovers. This is the #1 stability fix.
+function __ttsFetch(url, opts, timeoutMs) {
+  timeoutMs = timeoutMs || 20000;
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var to = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, timeoutMs) : null;
+  var o = Object.assign({}, opts || {});
+  if (ctrl) o.signal = ctrl.signal;
+  return fetch(url, o).finally(function(){ if (to) clearTimeout(to); });
+}
 // Single call helper — used twice (once for v3, once for fallback)
 // NOTE: output_format defaults to mp3_44100_128. The higher mp3_44100_192 is gated to
 // ElevenLabs Creator tier and above — on the entry paid (Starter) tier it is rejected,
@@ -32161,7 +32532,7 @@ function preprocessTtsText(text) {
 // the Settings Preview (which already used 128) worked. 128 kbps @ 44.1 kHz is excellent for speech.
 async function _elevenLabsCall(voiceId, modelId, inputText, outputFormat) {
   outputFormat = outputFormat || 'mp3_44100_128';
-  return fetch('https://api.elevenlabs.io/v1/text-to-speech/' + voiceId + '?output_format=' + outputFormat, {
+  return __ttsFetch('https://api.elevenlabs.io/v1/text-to-speech/' + voiceId + '?output_format=' + outputFormat, {
     method: 'POST',
     headers: {
       'xi-api-key': state.elevenLabsKey,
@@ -32291,9 +32662,15 @@ function __ttsGate(fn){
   return new Promise(function(resolve, reject){
     function run(){
       __ttsActive++;
+      var done = false;
+      // Release the slot exactly once, no matter how the task settles — and even if it NEVER
+      // settles (safety valve below). Without this, one stuck request pinned the single OpenAI
+      // slot forever and silently froze every later clip.
+      function release(){ if (done) return; done = true; __ttsActive = Math.max(0, __ttsActive - 1); __ttsDrain(); }
+      var safety = setTimeout(function(){ if (!done) { release(); reject(new Error('TTS gate timeout')); } }, 30000);
       Promise.resolve().then(fn).then(
-        function(v){ __ttsActive--; __ttsDrain(); resolve(v); },
-        function(e){ __ttsActive--; __ttsDrain(); reject(e); }
+        function(v){ clearTimeout(safety); release(); resolve(v); },
+        function(e){ clearTimeout(safety); release(); reject(e); }
       );
     }
     if (__ttsActive < __ttsMax()) run(); else __ttsQueue.push(run);
@@ -32676,7 +33053,7 @@ const TTS = {
           let _lastErr;
           for (let _try = 0; _try < 3 && !url; _try++) {
             try { url = await bestTtsBlobUrl(turn.speaker, turn.text); }
-            catch (e) { _lastErr = e; if (state.podcastStatus !== 'playing') return; await new Promise(r => setTimeout(r, 700 * (_try + 1))); }
+            catch (e) { _lastErr = e; if (state.podcastStatus !== 'playing') { state.podcastLoading = false; updatePodcastDOM(); updateFloatingPlayer(); return; } await new Promise(r => setTimeout(r, 700 * (_try + 1))); }
           }
           state.podcastLoading = false;
           if (!url) throw (_lastErr || new Error('HD TTS failed'));
@@ -32783,7 +33160,22 @@ const TTS = {
     }
 
     // Path B: Browser SpeechSynthesis (fallback / default)
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) {
+      // No browser voice available AND the HD path failed → do NOT sit in a silent "playing" state
+      // forever. Pause on this exact turn, clear the loader, and tell the user once so they can retry
+      // (e.g. when the connection comes back). This was the "podcast looks like it's playing but is
+      // silent" bug on HD-only devices after a network drop.
+      if (state.podcastStatus === 'playing') {
+        state.podcastStatus = 'paused';
+        state.podcastLoading = false;
+        this._userPaused = false;   // a connection drop, not a deliberate pause — allow auto-resume
+        try { if (typeof appToast === 'function') appToast('⚠️ Couldn’t load the voice (no connection?). Paused here — press Play to resume.'); } catch(_){}
+        updatePodcastDOM();
+        updateFloatingPlayer();
+        try { if (typeof updateMediaSession === 'function') updateMediaSession(); } catch(_){}
+      }
+      return;
+    }
     const u = new SpeechSynthesisUtterance(ttsNormalize(turn.text));
     const voice = this.pickVoice(turn.speaker);
     if (voice) u.voice = voice;
@@ -32934,26 +33326,40 @@ const TTS = {
     const cur = (state.podcastTurn >= 0) ? state.podcastTurn : 0;
     this.jumpTo(Math.max(0, cur - 1));
   },
-  // Skip ±N seconds. Seeks within the current HD clip and crosses into the next/previous turn
-  // at the clip boundaries, so 30-second skips keep working across the whole episode.
+  // Skip ±N seconds across the WHOLE episode. Each turn is usually a short single-sentence clip,
+  // so the old code — which only seeked inside the current clip — just restarted the same sentence
+  // on "back 30s" (the "it sticks and resets" bug). Now: if the current clip is long enough to
+  // absorb the skip, seek inside it; otherwise move whole turns, estimating ~15 s per turn so ±30 s
+  // reliably jumps about two turns in the right direction.
   skip(sec) {
     if (state.podcastStatus === 'stopped') return;
-    // No seekable audio (browser voice) → move whole turns.
-    if (!this.audio || !isFinite(this.audio.duration) || !this.audio.duration) {
-      const cur0 = (state.podcastTurn >= 0) ? state.podcastTurn : 0;
-      this.jumpTo(Math.max(0, cur0 + (sec >= 0 ? 1 : -1)));
+    const c = CONTENT[state.podcastWeek];
+    const len = (c && c.podcastScript && c.podcastScript.length) || 0;
+    if (!len) return;
+    const cur = (state.podcastTurn >= 0) ? state.podcastTurn : 0;
+    const a = this.audio;
+    const haveClip = !!(a && isFinite(a.duration) && a.duration > 0);
+    // 1) Long clip that can absorb the whole skip within its own bounds → smooth in-clip seek.
+    if (haveClip) {
+      const nt = (a.currentTime || 0) + sec;
+      if (nt >= 1 && nt <= a.duration - 0.6) {
+        try { a.currentTime = nt; } catch(e){}
+        try { if (typeof updateFloatingPlayer === 'function') updateFloatingPlayer(); } catch(e){}
+        return;
+      }
+    }
+    // 2) Otherwise move whole turns. ~15 s per turn → 30 s ≈ 2 turns. Always at least one turn so
+    //    the button never feels dead, and clamp to the episode so it can't overshoot/stall.
+    const PER_TURN = 15;
+    const steps = Math.max(1, Math.round(Math.abs(sec) / PER_TURN));
+    let target = cur + (sec >= 0 ? steps : -steps);
+    target = Math.max(0, Math.min(len - 1, target));
+    if (target === cur) {
+      // Already at an edge: going back restarts this turn's clip; going forward does nothing.
+      if (sec < 0 && haveClip) { try { a.currentTime = 0; } catch(e){} try { updateFloatingPlayer(); } catch(e){} }
       return;
     }
-    const t = (this.audio.currentTime || 0) + sec;
-    if (t < 0) {
-      // going back past the clip start → previous turn (unless we're mid-clip, then to clip start)
-      if ((this.audio.currentTime || 0) > 3.5) { try { this.audio.currentTime = 0; } catch(e){} }
-      else { const cur1 = (state.podcastTurn >= 0) ? state.podcastTurn : 0; this.jumpTo(Math.max(0, cur1 - 1)); }
-      return;
-    }
-    if (t >= this.audio.duration) { this.next(); return; }
-    try { this.audio.currentTime = t; } catch(e){}
-    try { if (typeof updateFloatingPlayer === 'function') updateFloatingPlayer(); } catch(e){}
+    this.jumpTo(target);
   },
   jumpTo(idx) {
     // Pause the current clip but KEEP the audio element — nulling it here was the bug: speakTurn then
@@ -32970,6 +33376,18 @@ const TTS = {
 
 /* ---------- Surgical DOM updates (no full render) ---------- */
 function updatePodcastDOM() {
+  // Keep the in-chapter scrubber fill + turn label in sync on every turn change — this covers
+  // browser-voice playback (which fires no audio 'timeupdate') and mid-episode jumps.
+  try {
+    const c0 = (state.podcastWeek != null) ? CONTENT[state.podcastWeek] : null;
+    const total0 = c0 && c0.podcastScript ? c0.podcastScript.length : 0;
+    if (total0) {
+      const psFill = document.querySelector('.pod-scrub-fill');
+      if (psFill) psFill.style.width = podcastOverallPct() + '%';
+      const psLabel = document.getElementById('pod-scrub-label');
+      if (psLabel) psLabel.textContent = (state.podcastTurn >= 0 ? state.podcastTurn + 1 : 1) + ' / ' + total0;
+    }
+  } catch(e){}
   // Highlight the active turn in the script wrap
   try {
     const turns = document.querySelectorAll('.script-wrap .turn');
@@ -33168,6 +33586,8 @@ function updateFloatingPlayer() {
         if (fill) fill.style.width = p + '%';
         const lmFill = document.querySelector('#listen-mode .lm-progress-fill');
         if (lmFill) lmFill.style.width = p + '%';
+        const psFill = document.querySelector('.pod-scrub-fill');
+        if (psFill) psFill.style.width = p + '%';
       } catch(e){}
     });
   }
@@ -33251,6 +33671,7 @@ function seekBarPreview(barEl, ev) {
     const w = (pct * 100) + '%';
     const fpFill = document.querySelector('#floating-player .fp-progress-fill'); if (fpFill) fpFill.style.width = w;
     const lmFill = document.querySelector('#listen-mode .lm-progress-fill'); if (lmFill) lmFill.style.width = w;
+    const psFill = document.querySelector('.pod-scrub-fill'); if (psFill) psFill.style.width = w;
     return Math.max(0, Math.min(total - 1, Math.floor(pct * total)));
   } catch(e) { return null; }
 }
@@ -33265,7 +33686,7 @@ function seekToClick(barEl, ev) {
   if (window.__fpListenerAttached) return;
   document.addEventListener('click', e => {
     // Progress bar click — seek
-    const seekBar = e.target.closest('[data-action="fp-seek-bar"], [data-action="lm-seek-bar"]');
+    const seekBar = e.target.closest('[data-action="fp-seek-bar"], [data-action="lm-seek-bar"], [data-action="pod-seek-bar"]');
     if (seekBar) {
       e.stopPropagation();
       // Pointer events already committed the seek on release — don't seek twice.
@@ -33300,7 +33721,7 @@ function seekToClick(barEl, ev) {
   // so scrubbing doesn't re-trigger playback on every pixel of movement.
   let _seekBar = null, _seekTarget = null, _seeked = 0;
   const _startDrag = (e) => {
-    const bar = e.target.closest('[data-action="fp-seek-bar"], [data-action="lm-seek-bar"]');
+    const bar = e.target.closest('[data-action="fp-seek-bar"], [data-action="lm-seek-bar"], [data-action="pod-seek-bar"]');
     if (!bar) return;
     _seekBar = bar;
     try { e.preventDefault(); } catch(_){}
@@ -35275,7 +35696,12 @@ function ppodStop() {
 }
 // Prime voices list (some browsers populate asynchronously)
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = function() { PPOD.voices = ppodPickVoices(); };
+  // Chain BOTH consumers — this assignment previously clobbered the TTS engine's own
+  // onvoiceschanged handler (set earlier), so the chapter-podcast voices never refreshed.
+  window.speechSynthesis.onvoiceschanged = function() {
+    try { PPOD.voices = ppodPickVoices(); } catch(_){}
+    try { if (typeof TTS !== 'undefined' && TTS.ensureVoices) TTS.ensureVoices(); } catch(_){}
+  };
 }
 
 /* ---------- READ-ALOUD ----------
@@ -39256,7 +39682,7 @@ function attachListeners() {
           }
           break;
         }
-        case 'pod-play':  TTS.play();  break;
+        case 'pod-play':  TTS.play(); try { setState({}); } catch(_){} break;
         case 'pod-replay-line': {
           // Re-speak the current line from its start — the easiest "let me hear that again".
           const cur = (state.podcastTurn >= 0) ? state.podcastTurn : 0;
