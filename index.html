@@ -3815,35 +3815,47 @@
     .chapnav-fab { right: 12px; bottom: 76px; padding: 11px 16px; font-size: 13px; }
     .chapnav-panel { margin: 0 8px 96px 0; width: 94vw; }
   }
-  /* Persistent section rail — fixed to the LEFT edge so any section (esp. H&N/Neck) is one tap,
-     no scrolling or menus. Left side keeps it clear of the bottom-right player + Chapters FAB. */
-  .section-rail {
-    position: fixed; left: 8px; top: 50%; transform: translateY(-50%);
-    z-index: 4000; display: flex; flex-direction: column; gap: 6px;
-    max-height: 86vh; overflow-y: auto; padding: 6px 4px;
-    background: rgba(255,255,255,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 6px 22px rgba(11,30,54,.14); scrollbar-width: none;
+  /* Collapsible section rail — a small handle docked at the LEFT edge. Collapsed by default so it
+     never covers chapter numbers; tap it to open the list, tap a section to jump and auto-close. */
+  .section-rail { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 4000; }
+  .section-rail-toggle {
+    display: flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); border-left: none;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: var(--navy-900); cursor: pointer;
+    padding: 10px 10px 10px 7px; border-radius: 0 14px 14px 0;
+    box-shadow: 2px 3px 14px rgba(11,30,54,.16); font-weight: 750; font-size: 12px;
+    writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: .5px;
   }
-  .section-rail::-webkit-scrollbar { display: none; }
+  .section-rail-toggle:active { transform: scale(.96); }
+  .section-rail-list {
+    display: none; flex-direction: column; gap: 6px;
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    max-height: 86vh; overflow-y: auto; padding: 8px 6px;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-left: none; border-radius: 0 16px 16px 0;
+    box-shadow: 4px 6px 26px rgba(11,30,54,.22); scrollbar-width: none;
+  }
+  .section-rail-list::-webkit-scrollbar { display: none; }
+  .section-rail.open .section-rail-list { display: flex; }
+  .section-rail.open .section-rail-toggle { display: none; }
   .section-rail-btn {
-    display: flex; align-items: center; gap: 7px; width: 100%;
+    display: flex; align-items: center; gap: 8px; width: 100%;
     border: none; background: transparent; cursor: pointer;
-    padding: 7px 9px 7px 7px; border-radius: 10px; text-align: left;
-    transition: background .12s;
+    padding: 9px 14px 9px 8px; border-radius: 10px; text-align: left; transition: background .12s;
   }
   .section-rail-btn:hover { background: var(--bg-mute); }
   .section-rail-btn:active { transform: scale(.97); }
-  .section-rail-dot { width: 6px; height: 22px; border-radius: 4px; flex-shrink: 0; }
-  .section-rail-label { font-size: 12.5px; font-weight: 750; color: var(--navy-900); white-space: nowrap; line-height: 1; }
-  /* The Head & Neck entry is emphasized — it's the user's main rotation. */
+  .section-rail-dot { width: 7px; height: 24px; border-radius: 4px; flex-shrink: 0; }
+  .section-rail-label { font-size: 13px; font-weight: 750; color: var(--navy-900); white-space: nowrap; line-height: 1; }
   .section-rail-btn.rail-hn .section-rail-label { color: #be123c; }
   .section-rail-btn.rail-hn { background: rgba(244,63,94,.08); }
+  .section-rail-close { align-self: flex-end; border: none; background: var(--bg-mute); color: var(--text-soft);
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 13px; margin: 0 2px 2px 0; flex-shrink: 0; }
   @media (max-width: 720px) {
-    .section-rail { left: 4px; gap: 4px; padding: 5px 3px; max-height: 74vh; }
-    .section-rail-btn { padding: 8px 7px; }
-    .section-rail-label { font-size: 11px; }
-    .section-rail-dot { height: 18px; }
+    .section-rail-toggle { padding: 8px 8px 8px 5px; font-size: 11px; }
+    .section-rail-list { gap: 4px; padding: 6px 5px; max-height: 76vh; }
+    .section-rail-btn { padding: 9px 13px 9px 7px; }
   }
 </style>
 <style id="loader-v2-css">
@@ -4143,7 +4155,8 @@ const SURGERY_PREP = [
 /* Reference / learning units (not Cummings chapters) — foundational anatomy & exam. */
 const REFERENCE = [
   { week: 910, section: 'reference', chapter: 910, ref: true, title: 'Neck Anatomy — Fascial Layers, Spaces & Triangles', chapters: 'Reference · Neck anatomy' },
-  { week: 911, section: 'reference', chapter: 911, ref: true, title: 'Cranial Nerves & Their Examination', chapters: 'Reference · Cranial nerves' }
+  { week: 911, section: 'reference', chapter: 911, ref: true, title: 'Cranial Nerves & Their Examination', chapters: 'Reference · Cranial nerves' },
+  { week: 912, section: 'reference', chapter: 912, ref: true, title: 'CSF Leak — Diagnosis, Localization & Repair', chapters: 'Reference · Skull base' }
 ];
 /* Foundations (chs 1-4) = research / statistics / disparities / COVID — summarized as one unit.
    All remaining chapters (5-215) are individual units in chapter order. */
@@ -17695,6 +17708,145 @@ const CONTENT = {
       { speaker: "cohost", text: "That's the prep." }
     ]
   },
+  912: {
+    objectives: [
+      "Define a CSF leak and explain why the overriding concern is ascending meningitis.",
+      "Classify CSF leaks (traumatic — accidental vs iatrogenic; nontraumatic — spontaneous/high-pressure, tumor, congenital).",
+      "Confirm CSF with beta-2 transferrin (and beta-trace protein) and localize the defect with HRCT, MR cisternography, and CT cisternography.",
+      "Link spontaneous CSF leaks to idiopathic intracranial hypertension and explain why ICP must be treated or repair fails.",
+      "Outline conservative management and endoscopic repair, including the vascularized nasoseptal flap for large/high-flow defects."
+    ],
+    summary: `
+      <h4>1. What it is and why it matters</h4>
+      <p>A CSF leak is an abnormal communication between the <strong>subarachnoid space</strong> and an extracranial space — the nose (<strong>CSF rhinorrhea</strong>) or the ear (<strong>CSF otorrhea</strong>). The overriding concern is <strong>ascending bacterial meningitis</strong>; other risks are <strong>pneumocephalus</strong> (tension pneumocephalus is an emergency) and the symptoms of leaking fluid. The defect must breach <strong>bone and dura</strong>.</p>
+      <h4>2. Classification / etiology</h4>
+      <p><strong>Traumatic (most common overall):</strong> <em>accidental</em> — anterior skull-base fracture → rhinorrhea; temporal-bone fracture → otorrhea; and <em>iatrogenic</em> — endoscopic sinus surgery, skull-base/pituitary surgery, and otologic/mastoid surgery. <strong>Nontraumatic:</strong> <em>spontaneous (high-pressure)</em> — the key association is <strong>idiopathic intracranial hypertension (IIH)</strong>, classically an <strong>obese middle-aged woman</strong>, with an <strong>empty sella</strong> and often a <strong>meningoencephalocele</strong>; these have a <strong>high recurrence</strong> unless the pressure is addressed. Also <em>tumor/erosive</em> and <em>congenital</em>.</p>
+      <h4>3. Where they leak</h4>
+      <p><strong>Rhinorrhea sites:</strong> the <strong>cribriform plate</strong> (the thin <strong>lateral lamella</strong> is the weakest point and the commonest spontaneous site — the <strong>Keros classification</strong> grades olfactory-fossa depth, with a deeper fossa at higher surgical risk), the <strong>fovea ethmoidalis (ethmoid roof)</strong>, the <strong>sphenoid sinus</strong> (the <strong>lateral recess</strong> is a classic spontaneous/IIH site), and the <strong>posterior table of the frontal sinus</strong>. <strong>Otorrhea sites:</strong> the <strong>tegmen tympani/mastoideum</strong> and the posterior fossa plate. A temporal-bone leak with an <strong>intact eardrum</strong> can run down the <strong>Eustachian tube</strong> and present as <strong>rhinorrhea</strong> (otorhinorrhea) — so an "ear" leak can masquerade as a "nose" leak.</p>
+      <h4>4. Diagnosis — confirm, then localize</h4>
+      <p><strong>Clinically:</strong> clear, watery, usually <strong>unilateral</strong> rhinorrhea, <strong>positional</strong> (worse leaning forward or on Valsalva), a <strong>salty/metallic taste</strong>, and a <strong>reservoir sign</strong>. The "halo/ring sign" and bedside glucose are <strong>unreliable</strong>. <strong>Confirm it is CSF:</strong> <strong>beta-2 transferrin</strong> is the test of choice — highly sensitive and specific, found in CSF (and perilymph/aqueous) but not in nasal mucus; <strong>beta-trace protein</strong> is an alternative. <strong>Localize:</strong> <strong>high-resolution CT</strong> of the sinuses/skull base shows the bony defect; <strong>MRI/MR cisternography</strong> shows the dural defect, an encephalocele or meningocele, and the fluid column; <strong>CT cisternography</strong> (intrathecal contrast) helps when the site is unclear during an active leak. <strong>Intrathecal fluorescein</strong> is used intra-operatively to pinpoint the leak and confirm the repair (low dose; watch for seizures).</p>
+      <h4>5. Management</h4>
+      <p><strong>Conservative first</strong> for most <strong>accidental traumatic</strong> leaks — <strong>bed rest, head-of-bed elevation, stool softeners, no nose-blowing/straining/Valsalva</strong>, with a <strong>lumbar drain</strong> in selected cases; a large fraction close within about a week. <strong>Antibiotic prophylaxis is controversial</strong> — meta-analyses do not support routine prophylactic antibiotics; <strong>pneumococcal vaccination</strong> is advised for persistent/recurrent leaks. <strong>Surgical repair</strong> is indicated for leaks that <strong>persist beyond ~7–10 days</strong>, <strong>spontaneous/high-flow</strong> leaks, large defects, meningoencephalocele, and <strong>recurrent meningitis</strong>. <strong>Endoscopic endonasal repair</strong> is the workhorse for the anterior skull base, with <strong>>90% success</strong>; techniques include multilayer <strong>underlay/overlay</strong> grafts (free mucosa, fascia lata, fat "bath-plug," cartilage/bone for large defects) and the <strong>vascularized nasoseptal (Hadad–Bassagasteguy) flap</strong> for large or high-flow defects. For <strong>spontaneous leaks, treat the ICP</strong> — <strong>acetazolamide, weight loss, and CSF diversion or venous-sinus stenting</strong> — or the repair recurs.</p>
+    `,
+    keyPoints: [
+      { category: "Concept & risk", items: [
+        "CSF leak = subarachnoid-to-extracranial communication: rhinorrhea (nose) or otorrhea (ear); must breach bone + dura.",
+        "Overriding danger = ascending meningitis; also pneumocephalus (tension = emergency)."
+      ]},
+      { category: "Etiology", items: [
+        "Traumatic (commonest): accidental (anterior skull base→rhinorrhea; temporal bone→otorrhea) + iatrogenic (FESS, skull base/pituitary, otologic).",
+        "Spontaneous = high-pressure, tied to IIH (obese middle-aged woman, empty sella, meningoencephalocele) → high recurrence unless ICP treated. Also tumor, congenital."
+      ]},
+      { category: "Sites & diagnosis", items: [
+        "Rhinorrhea: cribriform/lateral lamella (Keros), fovea ethmoidalis, sphenoid lateral recess (spontaneous), frontal posterior table. Otorrhea: tegmen. Intact TM leak can drain via Eustachian tube → rhinorrhea.",
+        "Confirm CSF: beta-2 transferrin (test of choice; beta-trace alternative) — glucose/halo sign unreliable. Localize: HRCT (bone) + MR cisternography (dura/encephalocele) ± CT cisternography; intrathecal fluorescein intraop."
+      ]},
+      { category: "Management", items: [
+        "Accidental traumatic: conservative first (bed rest, HOB up, stool softeners, no Valsalva ± lumbar drain) — many close in ~7 days. Routine antibiotic prophylaxis NOT supported; vaccinate.",
+        "Repair for persistent (>7–10d), spontaneous/high-flow, large defect, encephalocele, recurrent meningitis. Endoscopic multilayer repair >90%; nasoseptal flap for large/high-flow. Spontaneous: treat ICP (acetazolamide, weight loss, CSF diversion/stent) or it recurs."
+      ]}
+    ],
+    slides: [
+      { title: "CSF Leak — Diagnosis, Localization & Repair", subtitle: "📚 Reference · Skull base · exam-ready", body: "<p style='font-size:18px;line-height:1.55;'>Confirm it's CSF, localize the defect, and repair it — while never losing sight of meningitis and, in spontaneous leaks, the intracranial pressure.</p>" },
+      { title: "What it is / why it matters", body: "<ul><li>Abnormal subarachnoid ↔ extracranial communication.</li><li>Rhinorrhea (nose) or otorrhea (ear); breaches bone + dura.</li><li>Main danger: ascending meningitis. Also pneumocephalus.</li></ul>" },
+      { title: "Classification", body: "<ul><li>Traumatic (commonest): accidental + iatrogenic.</li><li>Nontraumatic: spontaneous (high-pressure), tumor, congenital.</li></ul>" },
+      { title: "Traumatic leaks", body: "<ul><li>Accidental: anterior skull-base fracture → rhinorrhea; temporal-bone fracture → otorrhea.</li><li>Iatrogenic: endoscopic sinus surgery, skull-base/pituitary surgery, otologic/mastoid surgery.</li></ul>" },
+      { title: "Spontaneous leaks = high pressure", body: "<ul><li>Tied to idiopathic intracranial hypertension (IIH).</li><li>Classic: obese middle-aged woman, empty sella, meningoencephalocele.</li><li>HIGH recurrence unless ICP is treated.</li></ul>" },
+      { title: "Where they leak — nose", body: "<ul><li>Cribriform plate / lateral lamella (weakest; Keros grades fossa depth).</li><li>Fovea ethmoidalis (ethmoid roof).</li><li>Sphenoid lateral recess — classic spontaneous/IIH site.</li><li>Frontal sinus posterior table.</li></ul>" },
+      { title: "Where they leak — ear", body: "<ul><li>Tegmen tympani / tegmen mastoideum; posterior fossa plate.</li><li>Intact eardrum → CSF runs down the Eustachian tube → presents as rhinorrhea (otorhinorrhea).</li></ul>" },
+      { title: "Clinical clues", body: "<ul><li>Clear, watery, unilateral rhinorrhea.</li><li>Positional — worse leaning forward / Valsalva.</li><li>Salty/metallic taste; reservoir sign.</li><li>Halo sign & bedside glucose = unreliable.</li></ul>" },
+      { title: "Confirm it IS CSF", body: "<ul><li><strong>Beta-2 transferrin</strong> — test of choice (sensitive + specific; in CSF/perilymph, not mucus).</li><li>Beta-trace protein — alternative.</li><li>Do NOT rely on glucose or the halo sign.</li></ul>" },
+      { title: "Localize the defect", body: "<ul><li>High-resolution CT — the bony defect.</li><li>MRI / MR cisternography — dural defect, encephalocele/meningocele.</li><li>CT cisternography (intrathecal contrast) — active leak, unclear site.</li><li>Intrathecal fluorescein — intra-operative localization.</li></ul>" },
+      { title: "Conservative management", body: "<ul><li>First-line for accidental traumatic leaks.</li><li>Bed rest, head-of-bed elevation, stool softeners, no nose-blowing/Valsalva, ± lumbar drain.</li><li>Many close in ~7 days.</li><li>Routine antibiotic prophylaxis NOT supported; vaccinate for persistent/recurrent.</li></ul>" },
+      { title: "Surgical repair", body: "<ul><li>Indications: persistent (>7–10d), spontaneous/high-flow, large defect, encephalocele, recurrent meningitis.</li><li>Endoscopic multilayer repair — >90% success.</li><li>Grafts: free mucosa, fascia lata, fat, bone/cartilage.</li><li>Nasoseptal (Hadad) flap for large/high-flow defects.</li></ul>" },
+      { title: "Don't forget the pressure", body: "<ul><li>Spontaneous leaks are high-pressure (IIH).</li><li>Treat ICP: acetazolamide, weight loss, CSF diversion / venous-sinus stenting.</li><li>Fail to lower pressure → the repair leaks again.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>A CSF leak threatens ascending meningitis; confirm the fluid is CSF with beta-2 transferrin (not glucose or the halo sign), then localize with HRCT plus MR cisternography.</li><li>Traumatic accidental leaks are managed conservatively first and many close in a week; repair the persistent, high-flow, large, encephalocele-associated, or recurrent-meningitis cases — endoscopically, with a nasoseptal flap for big defects.</li><li>Spontaneous leaks mean raised intracranial pressure (IIH) — you must lower the pressure (acetazolamide, weight loss, CSF diversion/stent) or the repair will recur.</li></ol>" }
+    ],
+    anatomy: [
+      { title: "Anterior skull base — thin spots", body: "<ul><li>The lateral lamella of the cribriform plate is the thinnest bone of the anterior skull base and the commonest spontaneous rhinorrhea site; the Keros classification (types I–III) describes the depth of the olfactory fossa, a deeper fossa (Keros III) carrying higher iatrogenic risk during ethmoid surgery.</li><li>The sphenoid lateral recess (well-pneumatized sphenoid) is a classic spontaneous/IIH leak site, often with a meningoencephalocele.</li></ul>" },
+      { title: "Temporal bone routes", body: "<ul><li>The tegmen tympani and tegmen mastoideum separate the middle ear/mastoid from the middle cranial fossa; a defect here leaks into the ear.</li><li>With an intact tympanic membrane, CSF tracks down the Eustachian tube to the nasopharynx and presents as rhinorrhea — so a 'nasal' leak can have an otologic source, which changes the surgical approach (middle fossa/transmastoid rather than endonasal)." }
+    ],
+    pearls: [
+      "A CSF leak is a communication between the subarachnoid space and the nose (rhinorrhea) or ear (otorrhea), and the overriding concern is ascending bacterial meningitis.",
+      "Traumatic leaks are the most common overall (accidental skull-base fractures and iatrogenic surgical injury), while spontaneous leaks are high-pressure leaks tied to idiopathic intracranial hypertension — classically an obese middle-aged woman with an empty sella and often a meningoencephalocele.",
+      "Beta-2 transferrin is the confirmatory test of choice for CSF; beta-trace protein is an alternative, and bedside glucose and the halo/ring sign are unreliable.",
+      "Localize the defect with high-resolution CT for the bone and MR cisternography for the dura and any encephalocele, adding CT cisternography when the site is unclear and intrathecal fluorescein to pinpoint it intra-operatively.",
+      "The lateral lamella of the cribriform plate is the thinnest, most common spontaneous rhinorrhea site (graded by the Keros classification), and the sphenoid lateral recess is the classic spontaneous/IIH site.",
+      "Most accidental traumatic leaks are managed conservatively first — bed rest, head elevation, stool softeners, avoiding Valsalva, and sometimes a lumbar drain — and many close within about a week; routine prophylactic antibiotics are not supported by the evidence.",
+      "Endoscopic endonasal multilayer repair achieves over 90% success, with a vascularized nasoseptal (Hadad–Bassagasteguy) flap for large or high-flow defects, and spontaneous leaks additionally require lowering the intracranial pressure (acetazolamide, weight loss, CSF diversion or venous-sinus stenting) to prevent recurrence.",
+      "A temporal-bone leak with an intact eardrum can drain down the Eustachian tube and present as rhinorrhea, so an apparent nasal leak may have an otologic source."
+    ],
+    flashcards: [
+      { q: "What is a CSF leak and what is the main danger?", a: "A CSF leak is an abnormal communication between the subarachnoid space and an extracranial space — the nose (CSF rhinorrhea) or the ear (CSF otorrhea) — requiring a defect in both bone and dura. The overriding danger is ascending bacterial meningitis; other risks include pneumocephalus (tension pneumocephalus being an emergency)." },
+      { q: "How are CSF leaks classified by etiology?", a: "Traumatic leaks are most common: accidental (anterior skull-base fracture causing rhinorrhea, temporal-bone fracture causing otorrhea) and iatrogenic (endoscopic sinus surgery, skull-base/pituitary surgery, otologic surgery). Nontraumatic leaks include spontaneous high-pressure leaks (tied to idiopathic intracranial hypertension), tumor/erosive leaks, and congenital defects." },
+      { q: "What is the test of choice to confirm that fluid is CSF, and which bedside tests are unreliable?", a: "Beta-2 transferrin is the confirmatory test of choice — highly sensitive and specific, present in CSF (and perilymph and aqueous humor) but not in nasal mucus. Beta-trace protein is an alternative. Bedside glucose testing and the halo/ring sign are unreliable and should not be relied upon." },
+      { q: "Which imaging studies localize a CSF leak, and what does each add?", a: "High-resolution CT of the sinuses/skull base shows the bony defect; MRI/MR cisternography shows the dural defect and any meningocele or encephalocele and the CSF column; CT cisternography (intrathecal contrast) helps localize an active leak when the site is unclear; and intrathecal fluorescein is used intra-operatively to pinpoint the leak and confirm the repair." },
+      { q: "Why are spontaneous CSF leaks associated with idiopathic intracranial hypertension, and what is the management implication?", a: "Spontaneous CSF leaks are high-pressure leaks: the chronically raised intracranial pressure of IIH (classically in an obese middle-aged woman, with an empty sella and often a meningoencephalocele) erodes thin skull-base bone and dura. The implication is that repairing the defect alone has a high recurrence rate unless the pressure is lowered with acetazolamide, weight loss, and CSF diversion or venous-sinus stenting." },
+      { q: "What are the commonest sites of spontaneous CSF rhinorrhea?", a: "The lateral lamella of the cribriform plate (the thinnest anterior skull-base bone, graded by the Keros classification) and the lateral recess of a well-pneumatized sphenoid sinus are the classic spontaneous sites; the fovea ethmoidalis and the posterior table of the frontal sinus are other anterior skull-base sites." },
+      { q: "Outline the conservative management of a traumatic CSF leak.", a: "Most accidental traumatic leaks are managed conservatively first: bed rest with head-of-bed elevation, stool softeners, and avoidance of nose-blowing, straining, and Valsalva, with a lumbar drain in selected cases. A large fraction close within about a week. Routine prophylactic antibiotics are not supported by meta-analyses; pneumococcal vaccination is advised for persistent or recurrent leaks." },
+      { q: "When is surgery indicated and what is the workhorse repair?", a: "Surgery is indicated for leaks that persist beyond about 7–10 days, spontaneous/high-flow leaks, large defects, meningoencephalocele, and recurrent meningitis. The workhorse is endoscopic endonasal multilayer repair (over 90% success), using free mucosal grafts, fascia lata, fat, and bone/cartilage for larger defects, with a vascularized nasoseptal (Hadad–Bassagasteguy) flap for large or high-flow defects." }
+    ],
+    quiz: [
+      { stem: "The single most important immediate concern in a patient with a CSF leak is:",
+        options: ["Anosmia", "Ascending bacterial meningitis", "Epistaxis", "Dry eye"],
+        correct: 1, explanation: "The overriding danger of a CSF leak is ascending bacterial meningitis (and pneumocephalus). Anosmia (option 0) can accompany anterior skull-base pathology but is not the main danger; epistaxis and dry eye (options 2,3) are unrelated." },
+      { stem: "Which test best confirms that clear nasal fluid is CSF?",
+        options: ["Bedside glucose strip", "The halo/ring sign on gauze", "Beta-2 transferrin", "Nasal cytology"],
+        correct: 2, explanation: "Beta-2 transferrin is the sensitive, specific confirmatory test. Glucose strips and the halo sign (options 0,1) are unreliable; nasal cytology (option 3) does not confirm CSF." },
+      { stem: "A spontaneous CSF rhinorrhea is most strongly associated with:",
+        options: ["Idiopathic intracranial hypertension", "Hypothyroidism", "Diabetes insipidus", "Allergic rhinitis"],
+        correct: 0, explanation: "Spontaneous (high-pressure) CSF leaks are associated with IIH — classically an obese middle-aged woman with an empty sella. The other conditions (options 1,2,3) are not causes of spontaneous CSF leak." },
+      { stem: "After endoscopic repair of a SPONTANEOUS leak, what additional step reduces recurrence?",
+        options: ["A course of antibiotics", "Lowering intracranial pressure (acetazolamide, weight loss, CSF diversion)", "Daily nasal saline only", "Avoiding all imaging"],
+        correct: 1, explanation: "Spontaneous leaks are high-pressure, so the raised ICP must be treated — acetazolamide, weight loss, and CSF diversion or venous-sinus stenting — or the repair recurs. Antibiotics and saline (options 0,2) do not address the pressure." },
+      { stem: "The commonest site of a spontaneous CSF rhinorrhea along the anterior skull base is:",
+        options: ["The frontal sinus floor", "The lateral lamella of the cribriform plate", "The nasal septum", "The inferior turbinate"],
+        correct: 1, explanation: "The lateral lamella of the cribriform plate is the thinnest anterior skull-base bone and the commonest spontaneous site (the sphenoid lateral recess is the other classic site). The septum and turbinate (options 2,3) are not skull-base leak sites." },
+      { stem: "A patient has clear rhinorrhea after head trauma, with an intact tympanic membrane, but CT suggests a temporal-bone defect. The explanation is:",
+        options: ["The CT is wrong — it must be nasal", "CSF from the temporal bone drains down the Eustachian tube and presents as rhinorrhea", "It is allergic rhinitis", "The fluid is tears"],
+        correct: 1, explanation: "With an intact eardrum, a temporal-bone (tegmen) leak tracks down the Eustachian tube to the nasopharynx and presents as rhinorrhea (otorhinorrhea) — so a nasal leak can have an otologic source, changing the repair approach. The other options (0,2,3) are incorrect." }
+    ],
+    signs: [
+      { name: "Reservoir sign", category: "clinical", description: "A gush of clear fluid from the nose when the patient leans forward after lying flat.", implication: "Pooled CSF draining — supports CSF rhinorrhea; confirm with beta-2 transferrin." },
+      { name: "Positional clear rhinorrhea + salty taste", category: "clinical", description: "Unilateral watery drainage worse on bending/Valsalva, with a salty/metallic post-nasal taste.", implication: "Classic CSF rhinorrhea presentation." },
+      { name: "Empty sella + meningoencephalocele on MRI", category: "imaging", description: "Empty sella turcica with a skull-base encephalocele in an obese patient.", implication: "Spontaneous high-pressure leak from IIH — plan ICP management with repair." },
+      { name: "Bony skull-base defect on HRCT", category: "imaging", description: "Focal dehiscence of the cribriform/fovea/sphenoid/tegmen on thin-cut CT.", implication: "Localizes the leak for surgical planning (with MR cisternography)." }
+    ],
+    podcastTitle: "Deep Dive · CSF Leak — Diagnosis & Repair",
+    podcastDuration: "~17 min - exam prep",
+    podcastScript: [
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena with Marcus, and this is an exam-focused deep dive on CSF leaks — cerebrospinal fluid rhinorrhea and otorrhea. This is a high-yield topic, so we'll build it cleanly: what a CSF leak is and why it's dangerous, how to classify it, how you confirm the fluid is actually CSF and then localize the defect, the crucial link between spontaneous leaks and intracranial pressure, and how you manage and repair them. Then clinical cases. Marcus, start with the definition and the one thing that matters most." },
+      { speaker: "cohost", text: "A CSF leak is an abnormal communication between the subarachnoid space inside the skull and an extracranial space — either the nose, which gives you CSF rhinorrhea, or the ear, CSF otorrhea. For fluid to leak, you need a defect through both bone and dura. And the single most important thing to carry through the whole topic is why we care: the danger is ascending bacterial meningitis. That open channel lets organisms track up into the subarachnoid space. There's also a risk of pneumocephalus — air entering the skull — and tension pneumocephalus is a surgical emergency. So every decision we make is ultimately about preventing meningitis." },
+      { speaker: "host",   text: "Classify them for us." },
+      { speaker: "cohost", text: "Two big buckets. Traumatic leaks are the most common overall, and they split into accidental and iatrogenic. Accidental: a fracture of the anterior skull base gives you rhinorrhea, and a temporal-bone fracture gives you otorrhea. Iatrogenic: we cause them — endoscopic sinus surgery, skull-base and pituitary surgery, and otologic or mastoid surgery are the classic settings. Then the nontraumatic bucket. The headline here is the spontaneous leak, which is a high-pressure leak — and we'll come back to why that phrase matters — associated with idiopathic intracranial hypertension. The classic patient is an obese middle-aged woman, with an empty sella on imaging, and often a meningoencephalocele at the leak site. Nontraumatic also includes tumors eroding the skull base and congenital defects." },
+      { speaker: "host",   text: "Where, anatomically, do these leak?" },
+      { speaker: "cohost", text: "For rhinorrhea, know the anterior skull-base sites. The cribriform plate — and specifically its lateral lamella, which is the thinnest bone of the anterior skull base and the commonest spontaneous site; the Keros classification grades how deep the olfactory fossa is, and a deeper fossa, Keros type three, is at higher risk of injury during ethmoid surgery. Then the fovea ethmoidalis, the ethmoid roof. The sphenoid sinus, particularly the lateral recess of a well-pneumatized sphenoid — that's a classic spontaneous, IIH-related site, often with an encephalocele. And the posterior table of the frontal sinus. For otorrhea, the leak is through the tegmen — the tegmen tympani or tegmen mastoideum — the thin plate between the middle ear or mastoid and the middle cranial fossa. And here's a favorite exam trick: if the eardrum is intact, CSF from a temporal-bone defect can't come out of the ear, so it runs down the Eustachian tube to the nasopharynx and presents as rhinorrhea. So an apparent nasal leak can actually have an ear source — which completely changes the surgical approach." },
+      { speaker: "host",   text: "Now the clinical picture, then diagnosis." },
+      { speaker: "cohost", text: "Clinically: clear, watery, usually unilateral rhinorrhea that's positional — worse when the patient leans forward or does a Valsalva — a salty or metallic taste as it drips down the throat, and the reservoir sign, a gush of fluid on sitting up after lying down because pooled CSF drains out. Classic traps: the halo or ring sign on tissue, and bedside glucose testing, are both unreliable — don't hang your diagnosis on them. Now the diagnosis has two steps you must keep separate: first confirm the fluid is CSF, then localize where it's leaking from." },
+      { speaker: "host",   text: "Step one — confirm." },
+      { speaker: "cohost", text: "To confirm it's CSF, the test of choice is beta-2 transferrin. It's highly sensitive and specific — beta-2 transferrin is found in CSF, and also perilymph and aqueous humor, but not in normal nasal secretions, so a positive test on nasal fluid essentially nails it as CSF. You collect the fluid and send it. The alternative is beta-trace protein, also called prostaglandin D synthase. What you do not rely on is the glucose strip or the halo sign. So: beta-2 transferrin confirms CSF." },
+      { speaker: "host",   text: "Step two — localize." },
+      { speaker: "cohost", text: "Once you know it's CSF, you find the hole. High-resolution CT of the sinuses and skull base is first — it shows the bony defect, the dehiscence in the cribriform, fovea, sphenoid, or tegmen. MRI, especially MR cisternography, shows the soft tissue — the dural defect and crucially any meningocele or encephalocele herniating through, and the CSF column. When the site is still unclear and the patient is actively leaking, CT cisternography — putting contrast into the subarachnoid space via a lumbar puncture — can show where it escapes. And then there's intrathecal fluorescein, which we inject before surgery: it dyes the CSF fluorescent green so we can see exactly where it's leaking under the endoscope and confirm the repair is watertight at the end. Fluorescein is low-dose and off-label, and you watch for seizures. So: HRCT for bone, MR cisternography for dura and encephalocele, CT cisternography if unclear, fluorescein intra-op." },
+      { speaker: "host",   text: "Management — start with the conservative side." },
+      { speaker: "cohost", text: "For most accidental traumatic leaks, you start conservatively, because many of them close on their own. The measures all reduce CSF pressure and pulsatile flow against the defect: bed rest, elevating the head of the bed, stool softeners to avoid straining, and strict avoidance of nose-blowing, sneezing against a closed nose, and Valsalva. In selected cases you place a lumbar drain to divert CSF and lower the pressure at the leak. A large fraction of traumatic leaks seal within about a week with this. Now the antibiotic question, which is classically tested: routine prophylactic antibiotics are not supported by the evidence — meta-analyses haven't shown benefit — so you don't reflexively give them. You do advise pneumococcal vaccination for persistent or recurrent leaks, since pneumococcus is the big meningitis organism." },
+      { speaker: "host",   text: "When do you operate, and how?" },
+      { speaker: "cohost", text: "You repair when the leak persists beyond roughly seven to ten days of conservative management, and up front for leaks that won't close on their own: spontaneous and high-flow leaks, large defects, a meningoencephalocele that needs reduction, and anyone with recurrent meningitis. The workhorse for the anterior skull base is endoscopic endonasal repair, with success rates over ninety percent in good hands. The principle is a multilayer, watertight closure — you can use an underlay graft inside the defect and an overlay on top, with free mucosal grafts, fascia lata, fat as a 'bath-plug' for small defects, and bone or cartilage to support larger ones. For large or high-flow defects, the vascularized nasoseptal flap — the Hadad–Bassagasteguy flap — brings in a robust, blood-supplied mucosal flap that dramatically improved closure rates for big skull-base defects. For otogenic leaks through the tegmen, you repair via a middle fossa or transmastoid approach instead of endonasally." },
+      { speaker: "host",   text: "And the pressure point you keep flagging." },
+      { speaker: "cohost", text: "This is the highest-yield concept for spontaneous leaks. A spontaneous CSF leak is a high-pressure leak — the chronically elevated intracranial pressure of idiopathic intracranial hypertension is what eroded the thin skull-base bone and dura in the first place. So if you just patch the hole and ignore the pressure, the same pressure blows out the repair or opens a new leak elsewhere — recurrence rates are high. The management therefore pairs the repair with lowering the ICP: acetazolamide to reduce CSF production, weight loss, and in refractory cases CSF diversion with a shunt or venous-sinus stenting for the venous stenosis that drives many IIH cases. Treat the pressure, or the repair fails. That pairing — repair plus pressure control — is the thing to remember for the exam." },
+      { speaker: "host",   text: "Let's consolidate with a case. A 42-year-old obese woman has months of clear, watery, unilateral nasal drainage, worse when she bends forward, with a salty taste. No trauma. Walk me through it." },
+      { speaker: "cohost", text: "Clear, positional, unilateral rhinorrhea with a salty taste and no trauma, in an obese middle-aged woman — this is a spontaneous CSF leak until proven otherwise, and I'm immediately thinking idiopathic intracranial hypertension. Step one, confirm: collect the fluid and send beta-2 transferrin. Step two, localize: high-resolution CT for the bony defect — I'd look hard at the cribriform lateral lamella and the sphenoid lateral recess — plus MR cisternography to look for a meningoencephalocele and the dural defect; an empty sella would support IIH. Then management: because this is spontaneous and high-pressure, I plan endoscopic multilayer repair — a nasoseptal flap if the defect is large — but critically I also address the intracranial pressure: acetazolamide, weight loss, and consideration of CSF diversion or venous-sinus stenting, because repairing without controlling the pressure means it comes back." },
+      { speaker: "host",   text: "Now change it to trauma: a young man has clear rhinorrhea two days after a facial fracture, with an anterior skull-base fracture on CT. How does your plan differ?" },
+      { speaker: "cohost", text: "This is an accidental traumatic leak, and the key difference is that these often close on their own, so I start conservatively. I'd confirm it's CSF with beta-2 transferrin, and I already have the localizing CT showing the anterior skull-base fracture. Then conservative measures: bed rest, head-of-bed elevation, stool softeners, strict no nose-blowing or Valsalva, and a lumbar drain if needed. I would not give routine prophylactic antibiotics. I'd watch closely for meningitis. If the leak hasn't stopped after about a week to ten days of this, then I move to surgical repair — endoscopically for an anterior skull-base defect. So trauma gets a conservative trial first; spontaneous and high-flow leaks go to repair plus pressure control. Same confirm-then-localize workup, different management pathway." },
+      { speaker: "host",   text: "And one quick curveball: clear rhinorrhea but the CT points to a temporal-bone defect, intact eardrum. What's going on?" },
+      { speaker: "cohost", text: "That's the otorhinorrhea trap. The leak is actually through the tegmen in the temporal bone, but because the eardrum is intact, the CSF can't exit the ear, so it runs down the Eustachian tube into the nasopharynx and comes out of the nose as rhinorrhea. So it looks like a nasal leak but it's an otologic one — and that matters because you'd repair it through a middle fossa or transmastoid approach, not endonasally. Always consider an ear source for a 'nasal' leak when the anterior skull base looks intact and the temporal bone doesn't." },
+      { speaker: "host",   text: "Give me the exam takeaways." },
+      { speaker: "cohost", text: "One: a CSF leak is a subarachnoid-to-nose or -ear communication whose overriding danger is ascending meningitis; it's traumatic most commonly — accidental or iatrogenic — or nontraumatic, where the spontaneous leak is a high-pressure leak tied to IIH in an obese middle-aged woman with an empty sella and often an encephalocele. Two: confirm the fluid is CSF with beta-2 transferrin — not glucose or the halo sign — then localize with high-resolution CT for bone and MR cisternography for the dura and encephalocele, adding CT cisternography if unclear and intrathecal fluorescein intra-operatively." },
+      { speaker: "host",   text: "And management." },
+      { speaker: "cohost", text: "Three: accidental traumatic leaks are managed conservatively first — bed rest, head elevation, stool softeners, no Valsalva, sometimes a lumbar drain — and many close within a week, with routine prophylactic antibiotics not supported. And four: operate for persistent, spontaneous, high-flow, large, encephalocele, or recurrent-meningitis leaks, using endoscopic multilayer repair over ninety percent successful with a nasoseptal flap for big defects — and for spontaneous leaks you must lower the intracranial pressure with acetazolamide, weight loss, and CSF diversion or venous-sinus stenting, or the repair will recur." },
+      { speaker: "host",   text: "Confirm it's CSF, find the hole, fix it watertight — and in a spontaneous leak, never forget the pressure." },
+      { speaker: "cohost", text: "That's the chapter — good luck on the quiz." }
+    ]
+  },
   70: {
     objectives: [
       "Describe the cancer-immunity cycle and the three phases of immunoediting (elimination, equilibrium, escape).",
@@ -27916,7 +28068,7 @@ function searchAnatomy(q, region) {
 /* ---------------- STATE ---------------- */
 /* Visible build stamp — bump on each release so you can CONFIRM on-device which version is live
    (shown in Settings and the sidebar footer). If it doesn't match, the PWA is serving a cached copy. */
-const APP_BUILD = 'Build 2026-12-13 · Player: driving-safe controls + rewind voice fix; new salivary/oral-cancer podcasts; side section rail';
+const APP_BUILD = 'Build 2026-12-15b · CSF Leak exam chapter + collapsible section rail (no longer hides chapter numbers)';
 const STORE_KEY = 'ent-academy-state-v1';
 
 let state = {
@@ -29942,6 +30094,14 @@ window.__jumpToSection = function(id){
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch(_){}
 };
+// Collapsible section rail: open/close the list, and jump+auto-close on a selection.
+window.__toggleSectionRail = function(){
+  try { var r = document.getElementById('section-rail'); if (r) r.classList.toggle('open'); } catch(_){}
+};
+window.__railGo = function(id){
+  try { var r = document.getElementById('section-rail'); if (r) r.classList.remove('open'); } catch(_){}
+  try { window.__jumpToSection(id); } catch(_){}
+};
 /* Side-rail quick scroll: glide the curriculum list to (the nearest card at or after) a chapter
    number — e.g. 50/100/150/200 — so reaching the middle of the book is one tap, no hunting.
    This SCROLLS the list (keeps you in the curriculum); it does not open the chapter. */
@@ -30050,19 +30210,26 @@ function renderCurriculum() {
 
     ${searching ? smartResultsHTML(sq) : `
     ${(() => {
-      // Persistent left-edge section rail — tap any section (H&N is one tap) with no scrolling.
+      // Collapsible left-edge section rail — collapsed to a small handle so it never covers chapter
+      // numbers; tap to open, tap a section to jump and auto-close.
       const RAIL = { surgprep:'Prep', reference:'Ref', foundations:'Fnd', part1:'Gen', part2:'FPRS', part3:'Rhin', part4:'Lar', part5:'H&N', part6:'Oto', part7:'Peds' };
       const railBtns = SECTIONS.map(sec => {
         const weeks = CURRICULUM.filter(w => w.section === sec.id);
         if (!weeks.length) return '';
         const lbl = RAIL[sec.id] || sec.id;
         const hn = sec.id === 'part5' ? ' rail-hn' : '';
-        return `<button class="section-rail-btn${hn}" title="${escapeAttr(sec.name)}" onclick="window.__jumpToSection('${sec.id}')">
+        return `<button class="section-rail-btn${hn}" title="${escapeAttr(sec.name)}" onclick="window.__railGo('${sec.id}')">
           <span class="section-rail-dot" style="background:${sec.color};"></span>
           <span class="section-rail-label">${lbl}</span>
         </button>`;
       }).join('');
-      return `<nav class="section-rail" aria-label="Jump to a section">${railBtns}</nav>`;
+      return `<nav class="section-rail" id="section-rail" aria-label="Jump to a section">
+        <button class="section-rail-toggle" onclick="window.__toggleSectionRail()" aria-label="Open section menu">☰ Sections</button>
+        <div class="section-rail-list">
+          <button class="section-rail-close" onclick="window.__toggleSectionRail()" aria-label="Close">✕</button>
+          ${railBtns}
+        </div>
+      </nav>`;
     })()}
     ${(() => {
       // Floating "Chapters" button + pop-up navigator organized by book Part (chapter headings).
