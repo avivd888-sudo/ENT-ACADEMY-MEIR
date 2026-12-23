@@ -4157,7 +4157,8 @@ const SURGERY_PREP = [
 const REFERENCE = [
   { week: 910, section: 'reference', chapter: 910, ref: true, title: 'Neck Anatomy — Fascial Layers, Spaces & Triangles', chapters: 'Reference · Neck anatomy' },
   { week: 911, section: 'reference', chapter: 911, ref: true, title: 'Cranial Nerves & Their Examination', chapters: 'Reference · Cranial nerves' },
-  { week: 912, section: 'reference', chapter: 912, ref: true, title: 'CSF Leak — Diagnosis, Localization & Repair', chapters: 'Reference · Skull base' }
+  { week: 912, section: 'reference', chapter: 912, ref: true, title: 'CSF Leak — Diagnosis, Localization & Repair', chapters: 'Reference · Skull base' },
+  { week: 913, section: 'reference', chapter: 913, ref: true, title: 'Skull Base — Foramina, Contents & Clinical Significance', chapters: 'Reference · Skull base' }
 ];
 /* Foundations (chs 1-4) = research / statistics / disparities / COVID — summarized as one unit.
    All remaining chapters (5-215) are individual units in chapter order. */
@@ -17707,6 +17708,249 @@ const CONTENT = {
       { speaker: "cohost", text: "Three: know the tracheo-innominate artery fistula — a sentinel herald bleed one to six weeks out warns of massive hemorrhage, temporized by overinflating the cuff and the Utley manoeuvre, compressing the artery against the sternum, on the way to the OR; other complications run from early bleeding, false passage, and pneumothorax to late granulation, stenosis, and tracheocutaneous fistula. And four: for care, humidify and suction, delay the first tube change to about five to seven days so the tract matures, decannulate only after the patient tolerates capping with a good cough and swallow, and for a dislodged tube ventilate from above and never force a tube blindly, confirming placement with capnography." },
       { speaker: "host",   text: "Stay midline, enter between rings two and three, respect the innominate, and run the aftercare as tightly as the operation." },
       { speaker: "cohost", text: "That's the prep." }
+    ]
+  },
+  913: {
+    objectives: [
+      "Describe the three cranial fossae and the bones that form each floor.",
+      "Name the key foramina, fissures and canals of the skull base and what passes through each.",
+      "Use bony landmarks (GSPN, facial hiatus, vidian canal, lateral pterygoid plate, sphenoid spine, asterion, digastric ridge) to locate nerves and the ICA in surgery.",
+      "Link each opening to the ENT problem that travels through it: CSF leak, temporal bone fracture, nasopharyngeal carcinoma, JNA, perineural spread, petrous apicitis and jugular foramen syndromes.",
+      "Choose CT versus MRI for the skull-base question you are asking."
+    ],
+    summary: `
+      <p style='font-size:13px;color:#64748b;'>Every fact in this unit is tagged with its source: Cummings Otolaryngology 8th ed. (chapter, page) or a PubMed-indexed paper (PMID). Main chapters: 171 (Surgical Anatomy of the Lateral Skull Base), 172 (Surgery of the Anterior and Middle Cranial Base), 173 (Transnasal Endoscopic Surgery of the Anterior Skull Base), with clinical correlation from chapters 47, 95, 134, 140, 146 and 174.</p>
+
+      <h4>1. Orientation — three fossae</h4>
+      <p>The cranial base is divided into <strong>anterior, middle and posterior</strong> regions, named for the overlying cranial fossae. The anterior and middle regions form the <strong>craniofacial junction</strong> and relate to the orbits and sinonasal cavity, so they share pathology and approaches. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2630]</span></p>
+      <ul>
+        <li><strong>Anterior fossa floor:</strong> orbital part of the frontal bone anteriorly, the <strong>cribriform plate</strong> of the ethmoid centrally, the lesser wing and body of the sphenoid posteriorly. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span></li>
+        <li><strong>Middle fossa floor:</strong> from the posterior edge of the lesser sphenoid wing to the petrous ridge; formed by the greater wing and body of the sphenoid and the petrous and squamous temporal bone. It is the roof of the infratemporal fossa, middle ear, mastoid and condylar fossa, and the lateral wall of the sphenoid sinus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2632]</span></li>
+        <li><strong>Posterior fossa:</strong> the posteromedial face of the petrous pyramid forms most of its lateral wall; it contains the cerebellopontine angle, IAC, jugular foramen and hypoglossal canal. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></li>
+      </ul>
+
+      <h4>2. Anterior cranial fossa — openings</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Opening</th><th style='text-align:left;padding:5px;'>Contents</th><th style='text-align:left;padding:5px;'>Why the ENT surgeon cares</th></tr>
+        <tr><td style='padding:5px;'><strong>Foramen cecum</strong></td><td style='padding:5px;'>Emissary vein to the superior sagittal sinus <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span></td><td style='padding:5px;'>Midline landmark between crista galli and frontal crest</td></tr>
+        <tr><td style='padding:5px;'><strong>Cribriform plate</strong></td><td style='padding:5px;'>15–20 foramina for the olfactory nerves <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span></td><td style='padding:5px;'>Lowest point of the anterior skull base; lateral lamella is thin and vulnerable in ESS <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 763]</span>; defect → hyposmia/anosmia <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 766]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Anterior &amp; posterior ethmoidal foramina</strong></td><td style='padding:5px;'>Anterior/posterior ethmoidal arteries and nerves (ophthalmic artery branches) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2663]</span></td><td style='padding:5px;'>Mark the frontoethmoidal suture = level of the dura at the ethmoid roof; optic canal lies 4–7 mm behind the posterior ethmoidal foramen <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2632]</span>; PEA absent in ~30% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2663]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Planum sphenoidale</strong></td><td style='padding:5px;'>(Bone, no opening) roof of posterior ethmoid and anterior sphenoid <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span></td><td style='padding:5px;'>Borders the optic canals posterolaterally <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span></td></tr>
+      </table>
+      <p><strong>Keros</strong> grades the height of the lateral lamella (cribriform depth below the fovea ethmoidalis): type 1 = 1–3 mm, type 2 = 4–7 mm, type 3 = 8–16 mm <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span>; reported incidence 23%, 76% and 1%, and right–left asymmetry is common <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2632]</span>. A plane that is safe along the ethmoid roof can enter dura if carried medially onto the cribriform area. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span></p>
+
+      <h4>3. Middle cranial fossa — openings (anterior → posterior)</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Opening</th><th style='text-align:left;padding:5px;'>Contents</th><th style='text-align:left;padding:5px;'>Clinical pearl</th></tr>
+        <tr><td style='padding:5px;'><strong>Optic canal</strong></td><td style='padding:5px;'>Optic nerve + ophthalmic artery <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span></td><td style='padding:5px;'>Bulges into the sphenoid in 57%, dehiscent in 6% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span>; lateral opticocarotid recess = optic strut — optic nerve above, ICA below <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2630]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Superior orbital fissure</strong></td><td style='padding:5px;'>CN III, IV, V1, VI + ophthalmic vein <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span></td><td style='padding:5px;'>With the optic canal involved = orbital apex syndrome (optic neuropathy + ophthalmoplegia) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 15523194]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Foramen rotundum</strong></td><td style='padding:5px;'>V2 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span> → pterygopalatine fossa <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span></td><td style='padding:5px;'>V2 prominent in the sphenoid in 48%, dehiscent in 5% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2665]</span>; route for perineural spread to Meckel cave <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Foramen ovale</strong></td><td style='padding:5px;'>V3 → infratemporal fossa <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span></td><td style='padding:5px;'>Root of the lateral pterygoid plate sits just behind rotundum and in front of ovale — an index to V2 and V3 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Foramen spinosum</strong></td><td style='padding:5px;'>Middle meningeal artery <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span></td><td style='padding:5px;'>Posterolateral to ovale <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span>; GSPN lies medial to the MMA <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Foramen lacerum</strong></td><td style='padding:5px;'>Fibrocartilage; ICA passes over (dorsal to) it from the petrous bone to the cavernous sinus <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span></td><td style='padding:5px;'>GSPN can be followed medially to the distal petrous ICA <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2632]</span>; NPC spreading upward through lacerum → isolated CN VI palsy <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1426]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Pterygoid (vidian) canal</strong></td><td style='padding:5px;'>Vidian nerve → pterygopalatine ganglion <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span></td><td style='padding:5px;'>Points to the anterior genu of the petrous ICA, which lies superomedial to the canal (44/44 CT scans) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17572642]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 18173330]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Facial hiatus</strong></td><td style='padding:5px;'>GSPN from the geniculate ganglion <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span></td><td style='padding:5px;'>~10–15 mm medial to spinosum <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span>; key middle-fossa landmark <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span></td></tr>
+      </table>
+      <p><strong>Middle-fossa floor relationships (Ch. 171):</strong> GSPN, tensor tympani and Eustachian tube run in the same parasagittal plane, superior to inferior <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span>. The horizontal petrous ICA runs just inferior and medial to the GSPN <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span>. GSPN, geniculate ganglion and labyrinthine CN VII form a ~120° angle with the cochlea in the bone between its arms <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2627]</span>. The tegmen tympani and tegmen mastoideum form the roof of the middle ear and mastoid <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2627]</span>. <strong>Kawase triangle</strong> (anterior petrosectomy): GSPN and ICA anterolaterally, CN V anteromedially, arcuate eminence posterolaterally, superior petrosal sinus medially <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2627]</span>.</p>
+
+      <h4>4. Posterior cranial fossa — openings</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Opening</th><th style='text-align:left;padding:5px;'>Contents</th><th style='text-align:left;padding:5px;'>Clinical pearl</th></tr>
+        <tr><td style='padding:5px;'><strong>Internal acoustic meatus</strong></td><td style='padding:5px;'>CN VII + nervus intermedius, cochlear, superior and inferior vestibular nerves <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></td><td style='padding:5px;'>1.2–1.4 cm long; transverse (falciform) crest and Bill bar divide the fundus: VII anterosuperior, superior vestibular posterosuperior, cochlear anteroinferior, inferior vestibular posteroinferior <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Jugular foramen</strong></td><td style='padding:5px;'>Sigmoid sinus/jugular bulb, superior and inferior petrosal sinuses, CN IX, X, XI and ganglia, meningeal branches of ascending pharyngeal and occipital arteries, cochlear aqueduct opening <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></td><td style='padding:5px;'>Three compartments: sigmoid (posterior), petrous (anterior, inferior petrosal sinus), neural intrajugular (between) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Hypoglossal canal</strong></td><td style='padding:5px;'>CN XII <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2625]</span></td><td style='padding:5px;'>Just inferior to the anterior jugular compartment — explains combined IX–XII palsies <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2625]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Stylomastoid foramen</strong></td><td style='padding:5px;'>CN VII exits <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span></td><td style='padding:5px;'>Posteromedial to the styloid; the anterior end of the digastric ridge leads to it <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Foramen magnum</strong></td><td style='padding:5px;'>Region of the medulla, upper cervical cord, lower cranial nerves and vertebral artery <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 24289120]</span></td><td style='padding:5px;'>Otic capsule–disrupting fractures typically run from here across the petrous pyramid <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span></td></tr>
+      </table>
+      <p>Small but tested: <strong>Jacobson nerve</strong> (branch of IX) ascends across the promontory; <strong>Arnold nerve</strong> (auricular branch of X) exits at the tympanomastoid fissure and supplies the posterior EAC wall <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span>. The <strong>asterion</strong> approximates the transverse–sigmoid junction for a retrosigmoid craniotomy <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span>. The <strong>singular foramen</strong> carries the posterior ampullary nerve <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span>.</p>
+
+      <h4>5. The spaces under the skull base</h4>
+      <p>The <strong>infratemporal fossa</strong> opens to the orbit through the inferior orbital fissure, to the middle fossa through foramina ovale and spinosum, to the pterygopalatine fossa through the pterygomaxillary fissure, and to the temporal fossa between zygomatic arch and cranium <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span>. Its pterygoid venous plexus connects to the cavernous sinus and ophthalmic veins, so infection can spread to the orbit and intracranially <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span>. The <strong>pterygopalatine fossa</strong> lies behind the maxillary sinus, in front of the pterygoid plates and lateral to the sphenopalatine foramen; it holds V2, the vidian nerve, the palatine nerves and the internal maxillary artery <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2706]</span>. The posterior lateral nasal and septal arteries enter the nose through the <strong>sphenopalatine foramen</strong> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span> — the pedicle of the nasoseptal flap <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2668]</span>.</p>
+
+      <h4>6. Clinical significance for the otolaryngologist</h4>
+      <ul>
+        <li><strong>CSF leak:</strong> &gt;50% of accidental traumatic fistulas are at the anterior cranial base, mostly the cribriform plate <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 763]</span>. Spontaneous (high-pressure) leaks favor the ethmoid roof/anterior cribriform plate and the <strong>lateral recess of the sphenoid</strong>; a third have multiple defects <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 763]</span>. Sternberg canal, if present, lies medial to foramen rotundum, so lateral-recess leaks are often wrongly attributed to it <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 765]</span>.</li>
+        <li><strong>Temporal bone fracture:</strong> classify by otic capsule — sparing vs disrupting; disrupting fractures are only 2.5–5.8% but carry a 4–5× higher risk of facial paralysis and 2–4× higher risk of CSF fistula <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>. Otic capsule–sparing fractures typically cross the tegmen near the facial hiatus <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>. Facial paralysis complicates ~7%; immediate-onset complete paralysis is the key poor-prognosis factor <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>. CSF fistula occurs in 17% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>.</li>
+        <li><strong>Nasopharyngeal carcinoma:</strong> cranial nerve palsies in ~10%, in descending order V, VI, IX, X, XII; an isolated CN VI palsy from extension through the foramen lacerum should prompt nasopharynx examination and skull-base imaging <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1426]</span>. Skull-base bone = T3; intracranial or cranial nerve involvement = T4 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1428]</span>. MRI defines invasion of skull-base foramina better than PET/CT <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1427]</span>.</li>
+        <li><strong>JNA:</strong> thought to arise near the sphenopalatine foramen at the root of the pterygoid process and to grow laterally via the pterygopalatine fossa into the infratemporal fossa <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1422]</span>.</li>
+        <li><strong>Perineural spread:</strong> SCC and adenoid cystic carcinoma are the commonest culprits, and CN V and VII the commonest nerves <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 27123384]</span>. Facial numbness reflects spread along V2/V3 to Meckel cave <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683]</span>. CT shows widening and erosion of foramina; MRI shows nerve enhancement and enlargement, best on post-contrast fat-saturated T1 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2684]</span>.</li>
+        <li><strong>Jugular foramen syndromes:</strong> Vernet = IX, X, XI; Collet–Sicard adds XII <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 8338200]</span>. On HRCT, a paraganglioma erodes the foramen in a permeative, destructive way (salt-and-pepper on MRI), while a schwannoma enlarges it smoothly with a thin sclerotic rim <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 134, p. 2112–2113]</span>.</li>
+        <li><strong>Petrous apex:</strong> Gradenigo triad = retro-orbital pain, CN VI palsy, otorrhea; CN VI is vulnerable where it passes through Dorello canal from the pontine cistern to the cavernous sinus <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 140, p. 2196]</span>.</li>
+        <li><strong>Endoscopic surgery:</strong> the vidian canal leads to the petrous ICA <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17572642]</span>; the ICAs are only 13.9 mm apart just below the tuberculum sellae <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2665]</span>. The Hadad–Bassagasteguy nasoseptal flap (nasoseptal artery, branch of the posterior septal artery) reduced post-operative CSF leak after endonasal skull base surgery <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17003708]</span>; use it to cover an exposed carotid, especially before radiation <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2670]</span>.</li>
+      </ul>
+
+      <h4>Sources</h4>
+      <ul style='font-size:12.5px;'>
+        <li>Cummings Otolaryngology–Head and Neck Surgery, 8th ed.: Ch. 47 CSF Rhinorrhea (pp. 762–); Ch. 95 Tumors of the Nasopharynx (pp. 1421–); Ch. 134 Neuroradiology of the Temporal Bone and Skull Base (pp. 2094–); Ch. 140 Complications of Temporal Bone Infections (pp. 2186–); Ch. 146 Temporal Bone Trauma (pp. 2263–); Ch. 171 Surgical Anatomy of the Lateral Skull Base (pp. 2621–2630); Ch. 172 Surgery of the Anterior and Middle Cranial Base (pp. 2630–); Ch. 173 Transnasal Endoscopic Surgery of the Anterior Skull Base (pp. 2662–); Ch. 174 Malignancies of the Paranasal Sinus (pp. 2679–).</li>
+        <li>PMID 8338200 — Schweinfurth JM et al. Am J Otolaryngol 1993 (jugular foramen / Collet–Sicard).</li>
+        <li>PMID 15523194 — Yeh S, Foroozan R. Curr Opin Ophthalmol 2004 (orbital apex syndrome).</li>
+        <li>PMID 17572642 — Vescan AD et al. Laryngoscope 2007 (vidian canal and petrous ICA).</li>
+        <li>PMID 18173330 — Kassam AB et al. J Neurosurg 2008 (vidian canal as landmark to the petrous ICA).</li>
+        <li>PMID 17003708 — Hadad G et al. Laryngoscope 2006 (vascular pedicle nasoseptal flap).</li>
+        <li>PMID 27123384 — Amit M et al. J Neurol Surg B 2016 (perineural spread).</li>
+        <li>PMID 24289120 — Flores BC et al. Neurosurg Focus 2013 (foramen magnum region).</li>
+      </ul>
+    `,
+    keyPoints: [
+      { category: "Anterior fossa", items: [
+        "Floor = frontal (orbital roofs) + cribriform plate + lesser wing/body of sphenoid. Cribriform = 15–20 olfactory foramina, the lowest point of the anterior skull base.",
+        "Keros 1/2/3 = 1–3 / 4–7 / 8–16 mm (23% / 76% / 1%). Ethmoidal foramina mark the dura level; optic canal 4–7 mm behind the posterior ethmoidal foramen."
+      ]},
+      { category: "Middle fossa", items: [
+        "Optic canal: II + ophthalmic a. SOF: III, IV, V1, VI + ophthalmic v. Rotundum: V2. Ovale: V3. Spinosum: MMA.",
+        "Lacerum = fibrocartilage, ICA passes over it to the cavernous sinus. Vidian canal points to the petrous ICA genu (superomedial).",
+        "GSPN, tensor tympani, ET in one plane; horizontal ICA just inferomedial to GSPN; GSPN–geniculate–labyrinthine VII ≈120° with the cochlea inside."
+      ]},
+      { category: "Posterior fossa", items: [
+        "IAC fundus: VII anterosuperior, SVN posterosuperior, cochlear anteroinferior, IVN posteroinferior (transverse crest + Bill bar).",
+        "Jugular foramen: IX, X, XI, sigmoid/jugular bulb, petrosal sinuses, cochlear aqueduct; hypoglossal canal (XII) just below. Stylomastoid foramen: VII."
+      ]},
+      { category: "Clinical", items: [
+        "CSF leak: cribriform/ethmoid roof and sphenoid lateral recess. Temporal bone fracture: otic capsule–disrupting = 4–5× facial palsy, 2–4× CSF fistula.",
+        "NPC: CN palsy ~10% (V > VI > IX > X > XII); isolated VI via foramen lacerum. Vernet IX–XI; Collet–Sicard IX–XII. Gradenigo: pain, VI, otorrhea."
+      ]}
+    ],
+    slides: [
+      { title: "Skull Base — Foramina & Clinical Significance", subtitle: "📚 Reference · Skull base · Cummings 8e Ch. 171–173", body: "<p style='font-size:18px;line-height:1.55;'>Know the hole, know what passes through it, and know which ENT disease uses it as a road.</p>" },
+      { title: "Three fossae", body: "<ul><li>Anterior: frontal + cribriform plate + lesser wing/body of sphenoid.</li><li>Middle: greater wing/body of sphenoid + petrous and squamous temporal.</li><li>Posterior: posterior face of the petrous pyramid, CPA, IAC, jugular foramen.</li></ul>" },
+      { title: "Anterior fossa", body: "<ul><li>Foramen cecum — emissary vein to the SSS.</li><li>Cribriform plate — olfactory nerves; lateral lamella thin (Keros).</li><li>Ethmoidal foramina — AEA/PEA; mark the dura level.</li><li>Optic canal 4–7 mm behind the posterior ethmoidal foramen.</li></ul>" },
+      { title: "Middle fossa — front to back", body: "<ul><li>Optic canal: II + ophthalmic artery.</li><li>SOF: III, IV, V1, VI + ophthalmic vein.</li><li>Rotundum: V2 → PPF.</li><li>Ovale: V3 → ITF.</li><li>Spinosum: middle meningeal artery.</li><li>Lacerum: cartilage; ICA passes over it.</li></ul>" },
+      { title: "Middle-fossa landmarks", body: "<ul><li>GSPN leaves the facial hiatus, medial to the MMA.</li><li>GSPN, tensor tympani, ET — one plane.</li><li>Horizontal petrous ICA just inferomedial to the GSPN.</li><li>~120° GSPN–geniculate–labyrinthine VII angle; cochlea inside it.</li></ul>" },
+      { title: "Endoscopic landmarks", body: "<ul><li>Lateral opticocarotid recess = optic strut.</li><li>Vidian canal → anterior genu of petrous ICA (superomedial).</li><li>ICAs 13.9 mm apart below the tuberculum.</li><li>Sphenopalatine foramen = nasoseptal flap pedicle.</li></ul>" },
+      { title: "IAC fundus", body: "<ul><li>Transverse crest + Bill bar → four quadrants.</li><li>VII anterosuperior · SVN posterosuperior.</li><li>Cochlear anteroinferior · IVN posteroinferior.</li></ul>" },
+      { title: "Jugular foramen & neighbors", body: "<ul><li>IX, X, XI; sigmoid sinus/jugular bulb; petrosal sinuses; cochlear aqueduct.</li><li>Hypoglossal canal (XII) just below.</li><li>Vernet = IX–XI · Collet–Sicard = IX–XII.</li></ul>" },
+      { title: "CSF leak & fractures", body: "<ul><li>Traumatic leaks: >50% anterior base, mostly cribriform.</li><li>Spontaneous: ethmoid roof/cribriform + sphenoid lateral recess.</li><li>Otic capsule–disrupting fracture: 4–5× facial palsy, 2–4× CSF fistula.</li></ul>" },
+      { title: "Tumors that travel through holes", body: "<ul><li>NPC: isolated VI palsy via lacerum; V, VI, IX, X, XII.</li><li>JNA: sphenopalatine foramen → PPF → ITF.</li><li>Perineural: ACC/SCC along V2 (rotundum), V3 (ovale) to Meckel cave.</li></ul>" },
+      { title: "Imaging", body: "<ul><li>CT: bony foramina — widening, erosion, defects.</li><li>MRI (post-contrast fat-sat T1): nerve enhancement/enlargement, foramina invasion.</li><li>Paraganglioma = permeative erosion; schwannoma = smooth enlargement.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Learn each foramen as a triad: location, contents, the disease that uses it.</li><li>Use fixed landmarks — GSPN, vidian canal, lateral pterygoid plate, sphenoid spine — to find nerves and the ICA.</li><li>A cranial nerve palsy is a map: VI → lacerum/petrous apex; IX–XI ± XII → jugular foramen/hypoglossal canal; V2/V3 numbness → perineural spread.</li></ol>" }
+    ],
+    anatomy: [
+      { title: "Lateral pterygoid plate and sphenoid spine", body: "<ul><li>The root of the lateral pterygoid plate lies immediately behind foramen rotundum and in front of foramen ovale, so it indexes V2 and V3. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span></li><li>Foramen spinosum is just posterolateral to ovale, and the sphenoid spine lies just lateral to the carotid canal — a guide to the highest cervical ICA from a lateral approach. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span></li></ul>" },
+      { title: "Infratemporal and pterygopalatine fossae", body: "<ul><li>ITF ↔ orbit (inferior orbital fissure), ↔ middle fossa (ovale, spinosum), ↔ PPF (pterygomaxillary fissure), ↔ temporal fossa. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span></li><li>ITF contents: pterygoid muscles, V3, chorda tympani, otic ganglion, lesser petrosal nerve, maxillary artery, pterygoid venous plexus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span></li><li>PPF: V2, vidian nerve, palatine nerves, internal maxillary artery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2706]</span></li></ul>" },
+      { title: "Cerebellopontine angle", body: "<ul><li>Contains CN V, VII, VIII, IX, X, XI and the AICA segments. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></li><li>At the brainstem CN VII lies 1–2 mm anteroinferior to CN VIII. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span></li></ul>" }
+    ],
+    images: {
+      anatomy: [
+        { svg: "skullBaseForamina", caption: "Internal cranial base — schematic map of the main foramina by fossa (not to scale)", credit: "Diagram · ENT Academy (content from Cummings 8e Ch. 171–173)" }
+      ]
+    },
+    pearls: [
+      "The anterior skull base is lowest at the cribriform plate, so an ethmoid-roof dissection plane carried medially can enter dura; Keros grades how deep the cribriform sits (type 3 = 8–16 mm), and the thin lateral lamella is especially vulnerable.",
+      "The ethmoidal foramina sit at the frontoethmoidal suture and mark the level of the dura at the ethmoid roof; the optic canal is 4–7 mm behind the posterior ethmoidal foramen.",
+      "V1 exits through the superior orbital fissure, V2 through foramen rotundum and V3 through foramen ovale; the middle meningeal artery enters through foramen spinosum.",
+      "The ICA passes over the cartilage of foramen lacerum on its way to the cavernous sinus, and the vidian canal points to the anterior genu of the petrous ICA, which lies superomedial to it.",
+      "In NPC, an isolated CN VI palsy reflects spread through foramen lacerum and should prompt nasopharynx examination and skull-base imaging.",
+      "IX, X and XI share the jugular foramen and XII leaves just below it, so a lesion there gives Vernet (IX–XI) or Collet–Sicard (IX–XII) syndrome.",
+      "Otic capsule–disrupting temporal bone fractures are uncommon (2.5–5.8%) but carry a 4–5× higher risk of facial paralysis and a 2–4× higher risk of CSF fistula.",
+      "Facial numbness in a sinonasal or salivary malignancy means perineural spread along V2/V3 toward Meckel cave until proven otherwise; look on post-contrast fat-saturated T1 MRI."
+    ],
+    flashcards: [
+      { q: "Which bones form the floor of the anterior cranial fossa?", a: "The orbital part of the frontal bone anteriorly, the cribriform plate of the ethmoid centrally, and the lesser wing and body of the sphenoid posteriorly. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span>" },
+      { q: "What passes through the foramen cecum?", a: "An emissary vein to the superior sagittal sinus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span>" },
+      { q: "How many foramina does the cribriform plate have, and what passes through them?", a: "15 to 20 small foramina transmitting the olfactory nerves from the superior nasal mucosa to the olfactory bulb. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2662]</span>" },
+      { q: "State the Keros classification and the incidence of each type.", a: "Height of the lateral lamella: type 1 = 1–3 mm, type 2 = 4–7 mm, type 3 = 8–16 mm; reported incidence 23%, 76% and 1%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631–2632]</span>" },
+      { q: "Why are the anterior and posterior ethmoidal foramina useful landmarks?", a: "They lie at the frontoethmoidal suture and mark the level of the dura at the ethmoid roof; the optic canal lies 4–7 mm behind the posterior ethmoidal foramen. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2632]</span>" },
+      { q: "What passes through the optic canal?", a: "The optic nerve and the ophthalmic artery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span>" },
+      { q: "What passes through the superior orbital fissure?", a: "CN III, IV, V1 and VI and the ophthalmic vein. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631]</span>" },
+      { q: "Name the openings for V1, V2 and V3.", a: "V1 — superior orbital fissure; V2 — foramen rotundum; V3 — foramen ovale. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span>" },
+      { q: "What enters the skull through foramen spinosum, and where is it relative to ovale?", a: "The middle meningeal artery; spinosum lies posterolateral to foramen ovale. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span>" },
+      { q: "What is the relationship of the ICA to foramen lacerum?", a: "Lacerum is filled with fibrocartilage; the ICA passes dorsal to (over) it from the petrous bone to the cavernous sinus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span>" },
+      { q: "What runs in the pterygoid (vidian) canal, and why does it matter endoscopically?", a: "The vidian nerve, which joins the pterygopalatine ganglion. The canal points to the anterior genu of the petrous ICA, found superomedial to it in all 44 CT scans studied. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17572642]</span>" },
+      { q: "Which landmark lies between foramen rotundum and foramen ovale?", a: "The root of the lateral pterygoid plate — immediately posterior to rotundum and anterior to ovale. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2633]</span>" },
+      { q: "Which three structures run in the same parasagittal plane on the middle-fossa floor?", a: "From superior to inferior: the greater superficial petrosal nerve, the tensor tympani muscle and the Eustachian tube. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span>" },
+      { q: "What are the boundaries of Kawase triangle?", a: "GSPN and carotid anterolaterally, trigeminal nerve anteromedially, arcuate eminence posterolaterally, superior petrosal sinus medially. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2627]</span>" },
+      { q: "Describe the nerve layout at the IAC fundus.", a: "Transverse (falciform) crest and Bill bar make four quadrants: facial nerve anterosuperior, superior vestibular posterosuperior, cochlear anteroinferior, inferior vestibular posteroinferior. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span>" },
+      { q: "List the contents of the jugular foramen.", a: "Sigmoid sinus and jugular bulb, superior and inferior petrosal sinuses, CN IX, X and XI with their ganglia, meningeal branches of the ascending pharyngeal and occipital arteries, and the opening of the cochlear aqueduct. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628–2629]</span>" },
+      { q: "What are the three compartments of the jugular foramen?", a: "Sigmoid (posterior, sigmoid sinus), petrous (anterior, inferior petrosal sinus) and neural intrajugular (between them, nerves and arteries). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span>" },
+      { q: "Where do the Jacobson and Arnold nerves run?", a: "Jacobson (branch of IX) ascends across the promontory; Arnold (auricular branch of X) exits at the tympanomastoid fissure to supply the posterior EAC wall. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2629]</span>" },
+      { q: "Vernet versus Collet–Sicard syndrome?", a: "Vernet (jugular foramen) = IX, X, XI; Collet–Sicard adds XII. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 8338200]</span>" },
+      { q: "Where does CN VII exit the skull base and which landmark leads to it?", a: "The stylomastoid foramen, posteromedial to the styloid process; the anterior end of the digastric ridge leads to it. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span>" },
+      { q: "Which structures surround the foramen magnum region?", a: "The medulla oblongata, upper cervical cord, lower cranial nerves and vertebral artery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 24289120]</span>" },
+      { q: "Where are spontaneous CSF leaks most often found?", a: "The ethmoid roof/anterior cribriform plate and the lateral recess of the sphenoid sinus; up to a third have multiple defects. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 763]</span>" },
+      { q: "How does an otic capsule–disrupting fracture differ in risk?", a: "4–5× higher risk of facial paralysis and 2–4× higher risk of CSF fistula than otic capsule–sparing fractures; they are only 2.5–5.8% of fractures. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>" },
+      { q: "Which cranial nerves are most often affected in NPC?", a: "Palsies occur in about 10%; in descending order V, VI, IX, X and XII. Isolated VI palsy reflects spread through foramen lacerum. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1426]</span>" },
+      { q: "What is the Gradenigo triad and why is CN VI involved?", a: "Retro-orbital pain, CN VI palsy and otorrhea; CN VI passes through Dorello canal, which abuts the petrous apex, on its way to the cavernous sinus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 140, p. 2196]</span>" },
+      { q: "How do paraganglioma and schwannoma of the jugular foramen differ on HRCT?", a: "Paraganglioma erodes the foramen in a permeative, destructive pattern; schwannoma enlarges it smoothly with a thin sclerotic rim. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 134, p. 2112–2113]</span>" }
+    ],
+    quiz: [
+      { stem: "A patient with a sinonasal adenoid cystic carcinoma develops cheek numbness. Spread along which nerve and through which opening is most likely?",
+        options: ["V1 through the superior orbital fissure", "V2 through foramen rotundum", "CN VII through the stylomastoid foramen", "CN IX through the jugular foramen"],
+        correct: 1, explanation: "Cheek numbness is V2 territory; V2 leaves the middle fossa through foramen rotundum, and perineural spread along V2/V3 reaches Meckel cave. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683]</span> V1 (option 0) supplies the forehead; VII and IX (options 2, 3) are not sensory to the cheek." },
+      { stem: "Endoscopically, which canal is followed to find the anterior genu of the petrous ICA?",
+        options: ["Optic canal", "Vidian (pterygoid) canal", "Hypoglossal canal", "Greater palatine canal"],
+        correct: 1, explanation: "The anterior genu of the petrous ICA lay superomedial to the vidian canal in all 44 CT scans studied. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17572642]</span> The other canals do not lead to the petrous ICA." },
+      { stem: "Hoarseness, dysphagia, shoulder weakness and tongue deviation on one side best localize to:",
+        options: ["Cavernous sinus", "Superior orbital fissure", "Jugular foramen plus hypoglossal canal", "Internal acoustic meatus"],
+        correct: 2, explanation: "IX–XI pass through the jugular foramen and XII through the hypoglossal canal just below it — Collet–Sicard syndrome. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2625]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 8338200]</span>" },
+      { stem: "During ethmoidectomy, which landmark marks the level of the dura at the ethmoid roof?",
+        options: ["The basal lamella", "The anterior and posterior ethmoidal foramina (frontoethmoidal suture)", "The uncinate process", "The maxillary sinus ostium"],
+        correct: 1, explanation: "The ethmoidal foramina lie at the frontoethmoidal suture, which marks the level of the dura at the ethmoid roof; the optic canal is 4–7 mm behind the posterior ethmoidal foramen. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 172, p. 2631–2632]</span>" },
+      { stem: "An adult from an endemic region presents with an isolated CN VI palsy. The next step is to:",
+        options: ["Observe for 3 months", "Examine the nasopharynx and image the skull base", "Start steroids for presumed microvascular palsy", "Order an audiogram only"],
+        correct: 1, explanation: "In endemic regions, isolated VI palsy from extension through foramen lacerum is an indication to examine the nasopharynx and image the skull base for NPC. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1426]</span>" },
+      { stem: "Compared with otic capsule–sparing fractures, otic capsule–disrupting temporal bone fractures have:",
+        options: ["Lower facial palsy risk", "About 4–5× higher facial paralysis risk and 2–4× higher CSF fistula risk", "Equal risk of all complications", "No risk of CSF fistula"],
+        correct: 1, explanation: "Cummings gives a fourfold to fivefold higher risk of facial paralysis and twofold to fourfold higher risk of CSF fistula. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 146, p. 2263]</span>" },
+      { stem: "The middle meningeal artery enters the skull through:",
+        options: ["Foramen ovale", "Foramen spinosum", "Foramen lacerum", "Foramen rotundum"],
+        correct: 1, explanation: "The MMA enters through foramen spinosum, posterolateral to ovale. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2626]</span> Ovale carries V3, rotundum V2; lacerum is cartilage-filled. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2623]</span>" },
+      { stem: "The commonest site of a spontaneous (high-pressure) sphenoid CSF leak is:",
+        options: ["Planum sphenoidale", "Lateral recess of the sphenoid sinus", "Sella floor", "Sphenoid rostrum"],
+        correct: 1, explanation: "Spontaneous leaks favor the ethmoid roof/anterior cribriform and the lateral recess of the sphenoid. Sternberg canal, if present, lies medial to foramen rotundum. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 763]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 47, p. 765]</span>" },
+      { stem: "Retro-orbital pain, CN VI palsy and otorrhea point to disease of the:",
+        options: ["Jugular foramen", "Petrous apex", "Cribriform plate", "Foramen magnum"],
+        correct: 1, explanation: "This is the Gradenigo triad of petrous apicitis; CN VI is affected in Dorello canal, which abuts the petrous apex. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 140, p. 2196]</span>" },
+      { stem: "At the IAC fundus, the facial nerve sits:",
+        options: ["Anterosuperior, in front of Bill bar", "Posterosuperior, behind Bill bar", "Anteroinferior, below the transverse crest", "Posteroinferior"],
+        correct: 0, explanation: "VII is anterosuperior; the superior vestibular nerve is posterosuperior, cochlear anteroinferior, inferior vestibular posteroinferior. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 171, p. 2628]</span>" },
+      { stem: "The vascular nasoseptal flap is pedicled on vessels that enter the nose through the:",
+        options: ["Incisive canal", "Sphenopalatine foramen", "Anterior ethmoidal foramen", "Greater palatine foramen"],
+        correct: 1, explanation: "The posterior lateral nasal and septal arteries enter through the sphenopalatine foramen, and the septal flap is based on this pedicle. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2664]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 173, p. 2668]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 17003708]</span>" },
+      { stem: "On HRCT, smooth enlargement of the jugular foramen with a thin sclerotic rim most suggests:",
+        options: ["Paraganglioma", "Schwannoma", "Metastasis", "Normal high jugular bulb"],
+        correct: 1, explanation: "Schwannoma enlarges the foramen smoothly with a sclerotic rim, whereas paraganglioma erodes it permeatively. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 134, p. 2112–2113]</span>" }
+    ],
+    signs: [
+      { name: "Isolated CN VI palsy", category: "clinical", description: "Lateral rectus palsy without other deficits in an adult.", implication: "Think foramen lacerum/petrous apex: NPC in endemic regions, Gradenigo with otorrhea. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1426]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 140, p. 2196]</span>" },
+      { name: "IX–XI ± XII palsy", category: "clinical", description: "Dysphagia, hoarseness and other IX–XI deficits, ± tongue (XII) weakness.", implication: "Jugular foramen (Vernet) ± hypoglossal canal (Collet–Sicard). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 8338200]</span>" },
+      { name: "V2/V3 numbness with a known primary", category: "clinical", description: "Cheek or chin numbness in a patient with sinonasal, salivary or cutaneous cancer.", implication: "Perineural spread toward Meckel cave; post-contrast fat-sat T1 MRI. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683–2684]</span>" },
+      { name: "Foraminal widening on CT", category: "imaging", description: "Widened or eroded skull-base foramina or fissures.", implication: "Suggests perineural tumor spread. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 174, p. 2683]</span>" },
+      { name: "Widened sphenopalatine foramen + Holman–Miller sign", category: "imaging", description: "Anterior bowing of the posterior maxillary wall in an adolescent male.", implication: "Juvenile nasopharyngeal angiofibroma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 95, p. 1422]</span>" }
+    ],
+    podcastTitle: "Deep Dive · Skull Base Foramina for the ENT Surgeon",
+    podcastDuration: "~15 min - exam prep",
+    podcastScript: [
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena with Marcus. Today we walk the skull base hole by hole: what passes through each opening, and which ENT problem uses it as a road." },
+      { speaker: "cohost", text: "The trick is to learn each foramen as three facts: where it is, what goes through it, and what disease travels through it. If you can do that, a cranial nerve exam becomes a map." },
+      { speaker: "host",   text: "Start at the front. What makes up the anterior fossa floor?" },
+      { speaker: "cohost", text: "The orbital roofs from the frontal bone, the cribriform plate of the ethmoid in the middle, and the lesser wing and body of the sphenoid behind. The cribriform has fifteen to twenty little holes for the olfactory nerves, and in front of the crista galli is the foramen cecum, which carries an emissary vein to the superior sagittal sinus." },
+      { speaker: "host",   text: "And why does the cribriform matter so much in sinus surgery?" },
+      { speaker: "cohost", text: "Because it is the lowest point of the anterior skull base. Keros describes the depth: type one is one to three millimeters, type two four to seven, type three eight to sixteen. A plane that is safe on the ethmoid roof can go straight into dura if you carry it medially onto a deep cribriform." },
+      { speaker: "host",   text: "Give me a landmark for the dura level." },
+      { speaker: "cohost", text: "The ethmoidal foramina. They sit at the frontoethmoidal suture, which marks the level of the dura at the ethmoid roof. And the optic canal is about four to seven millimeters behind the posterior ethmoidal foramen." },
+      { speaker: "host",   text: "Now the middle fossa, front to back." },
+      { speaker: "cohost", text: "Optic canal with the optic nerve and ophthalmic artery. Superior orbital fissure with three, four, V one, six, and the ophthalmic vein. Foramen rotundum with V two going to the pterygopalatine fossa. Foramen ovale with V three going to the infratemporal fossa. Then foramen spinosum, posterolateral to ovale, with the middle meningeal artery." },
+      { speaker: "host",   text: "And foramen lacerum — the one people get wrong." },
+      { speaker: "cohost", text: "It is filled with fibrocartilage. The internal carotid does not go through it vertically; it passes over it, from the petrous bone toward the cavernous sinus. Clinically, nasopharyngeal carcinoma can climb through it, and an isolated sixth nerve palsy in an endemic region should send you to look at the nasopharynx and image the skull base." },
+      { speaker: "host",   text: "How do endoscopic surgeons find the petrous carotid?" },
+      { speaker: "cohost", text: "They follow the vidian canal. In a CT study of forty-four patients, the anterior genu of the petrous carotid sat superomedial to the vidian canal every time. Another fixed point is the lateral opticocarotid recess, which corresponds to the optic strut — optic nerve above, carotid below." },
+      { speaker: "host",   text: "And from above, in a middle fossa approach?" },
+      { speaker: "cohost", text: "The greater superficial petrosal nerve. It leaves the facial hiatus, lies medial to the middle meningeal artery, and runs in the same plane as the tensor tympani and the Eustachian tube. The horizontal petrous carotid lies just under and medial to it. And the angle between the GSPN, the geniculate ganglion and the labyrinthine facial nerve is about one hundred twenty degrees, with the cochlea tucked inside it." },
+      { speaker: "host",   text: "Posterior fossa. Start with the internal auditory canal." },
+      { speaker: "cohost", text: "It is about one point two to one point four centimeters long. At the fundus, the transverse crest and Bill's bar make four quadrants: facial nerve anterosuperior, superior vestibular posterosuperior, cochlear anteroinferior, inferior vestibular posteroinferior." },
+      { speaker: "host",   text: "Now the jugular foramen." },
+      { speaker: "cohost", text: "It carries nine, ten and eleven, the sigmoid sinus and jugular bulb, the petrosal sinuses, small meningeal arteries and the opening of the cochlear aqueduct. The hypoglossal canal is right below it. So a lesion here gives Vernet syndrome — nine, ten, eleven — and if twelve is added, Collet–Sicard." },
+      { speaker: "host",   text: "How do you tell the two classic jugular foramen tumors apart on CT?" },
+      { speaker: "cohost", text: "A paraganglioma erodes the foramen in a permeative, destructive way, with salt and pepper on MRI. A schwannoma enlarges it smoothly with a thin sclerotic rim." },
+      { speaker: "host",   text: "Trauma. What should a resident say about temporal bone fractures?" },
+      { speaker: "cohost", text: "Classify by the otic capsule. Capsule-disrupting fractures are only a few percent, but they carry four to five times the risk of facial paralysis and two to four times the risk of CSF fistula. And for the facial nerve, the key question is whether the paralysis was immediate or delayed." },
+      { speaker: "host",   text: "And spontaneous CSF leaks?" },
+      { speaker: "cohost", text: "They favor the ethmoid roof and cribriform, and the lateral recess of the sphenoid. Up to a third have more than one defect, so look at the whole skull base." },
+      { speaker: "host",   text: "Last: perineural spread." },
+      { speaker: "cohost", text: "Squamous cell carcinoma and adenoid cystic carcinoma are the usual culprits, along the trigeminal and facial nerves. Cheek or chin numbness means V two or V three, heading for Meckel's cave. CT may show a widened foramen; MRI with fat-saturated post-contrast T1 shows the enhancing, enlarged nerve." },
+      { speaker: "host",   text: "Three takeaways." },
+      { speaker: "cohost", text: "One: learn each hole as location, contents and disease. Two: use fixed landmarks — GSPN, vidian canal, lateral pterygoid plate, sphenoid spine — to find nerves and the carotid. Three: a cranial nerve palsy is a map — six points to lacerum or the petrous apex, nine to twelve to the jugular foramen and hypoglossal canal, V two and V three numbness to perineural spread." },
+      { speaker: "host",   text: "Know the hole, know the road. That's the skull base." }
     ]
   },
   912: {
@@ -35092,6 +35336,69 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
    anatomically accurate teaching schematics. */
 window.__atlasPick=function(el){try{var s=el.closest&&el.closest('svg');if(!s)return;var g=s.querySelectorAll('.atlas-q');g.forEach(function(x){var on=(x===el);x.style.opacity=on?'1':'0.32';var r=x.querySelector('rect,circle,ellipse');if(r)r.setAttribute('stroke-width',on?'3':'1.2');});}catch(e){}};
 const ANATOMY_SVG = {
+  skullBaseForamina: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 580" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
+    <text x="320" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Internal cranial base — main foramina (schematic, not to scale)</text>
+    <text x="320" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Viewed from above · anterior at top · labels on the right side only</text>
+    <ellipse cx="320" cy="305" rx="250" ry="250" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- anterior fossa -->
+    <path d="M110,215 Q130,95 320,58 Q510,95 530,215 Q430,180 335,212 L305,212 Q210,180 110,215 Z" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+    <!-- middle fossa (butterfly) -->
+    <path d="M110,215 Q210,180 305,212 L335,212 Q430,180 530,215 Q560,300 505,380 L345,292 L295,292 L135,380 Q80,300 110,215 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <!-- posterior fossa -->
+    <path d="M135,380 L295,292 L345,292 L505,380 Q470,520 320,555 Q170,520 135,380 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+    <text x="175" y="130" font-size="12" font-weight="700" fill="#1d4ed8">ANTERIOR</text>
+    <text x="150" y="285" font-size="12" font-weight="700" fill="#b45309">MIDDLE</text>
+    <text x="170" y="470" font-size="12" font-weight="700" fill="#15803d">POSTERIOR</text>
+    <!-- cribriform + crista -->
+    <rect x="306" y="110" width="28" height="78" rx="10" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+    <line x1="320" y1="112" x2="320" y2="186" stroke="#1d4ed8" stroke-width="2"/>
+    <g fill="#1e3a8a"><circle cx="312" cy="125" r="1.6"/><circle cx="312" cy="140" r="1.6"/><circle cx="312" cy="155" r="1.6"/><circle cx="312" cy="170" r="1.6"/><circle cx="328" cy="125" r="1.6"/><circle cx="328" cy="140" r="1.6"/><circle cx="328" cy="155" r="1.6"/><circle cx="328" cy="170" r="1.6"/></g>
+    <circle cx="320" cy="100" r="4" fill="#1d4ed8"/>
+    <!-- sella / clivus -->
+    <rect x="302" y="232" width="36" height="34" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+    <text x="320" y="253" text-anchor="middle" font-size="9" fill="#78350f">sella</text>
+    <rect x="308" y="300" width="24" height="70" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="0.8"/>
+    <text x="320" y="340" text-anchor="middle" font-size="8.5" fill="#14532d" transform="rotate(-90 320 338)">clivus</text>
+    <!-- petrous ridges -->
+    <line x1="298" y1="292" x2="138" y2="378" stroke="#7c2d12" stroke-width="3"/>
+    <line x1="342" y1="292" x2="502" y2="378" stroke="#7c2d12" stroke-width="3"/>
+    <!-- foramina, both sides -->
+    <g fill="#0f172a">
+      <circle cx="298" cy="222" r="5"/><circle cx="342" cy="222" r="5"/>
+      <ellipse cx="262" cy="222" rx="16" ry="4" transform="rotate(-12 262 222)"/><ellipse cx="378" cy="222" rx="16" ry="4" transform="rotate(12 378 222)"/>
+      <circle cx="262" cy="246" r="4"/><circle cx="378" cy="246" r="4"/>
+      <ellipse cx="250" cy="270" rx="7" ry="4.5"/><ellipse cx="390" cy="270" rx="7" ry="4.5"/>
+      <circle cx="232" cy="285" r="2.8"/><circle cx="408" cy="285" r="2.8"/>
+      <ellipse cx="290" cy="280" rx="6" ry="5" fill="#64748b"/><ellipse cx="350" cy="280" rx="6" ry="5" fill="#64748b"/>
+      <ellipse cx="250" cy="342" rx="7" ry="5"/><ellipse cx="390" cy="342" rx="7" ry="5"/>
+      <ellipse cx="270" cy="392" rx="11" ry="6"/><ellipse cx="370" cy="392" rx="11" ry="6"/>
+      <circle cx="292" cy="424" r="3.5"/><circle cx="348" cy="424" r="3.5"/>
+    </g>
+    <ellipse cx="320" cy="455" rx="32" ry="38" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="320" y="459" text-anchor="middle" font-size="9" fill="#14532d">foramen</text>
+    <text x="320" y="470" text-anchor="middle" font-size="9" fill="#14532d">magnum</text>
+    <!-- leader lines + labels (right side) -->
+    <g stroke="#94a3b8" stroke-width="0.8" fill="none">
+      <path d="M324,100 L560,72"/><path d="M334,150 L560,100"/><path d="M347,222 L560,170"/><path d="M394,224 L560,198"/>
+      <path d="M382,246 L560,226"/><path d="M397,270 L560,254"/><path d="M411,285 L560,282"/><path d="M356,280 L560,310"/>
+      <path d="M397,342 L560,350"/><path d="M381,392 L560,392"/><path d="M351,424 L560,430"/><path d="M352,462 L560,470"/>
+    </g>
+    <g font-size="10.5" fill="#0f172a">
+      <text x="563" y="69"><tspan font-weight="700">Foramen cecum</tspan></text><text x="563" y="81" fill="#475569" font-size="9.5">emissary v. → SSS</text>
+      <text x="563" y="97"><tspan font-weight="700">Cribriform plate</tspan></text><text x="563" y="109" fill="#475569" font-size="9.5">CN I (olfactory)</text>
+      <text x="563" y="167"><tspan font-weight="700">Optic canal</tspan></text><text x="563" y="179" fill="#475569" font-size="9.5">CN II + ophthalmic a.</text>
+      <text x="563" y="195"><tspan font-weight="700">Sup. orbital fissure</tspan></text><text x="563" y="207" fill="#475569" font-size="9.5">III, IV, V1, VI, oph. v.</text>
+      <text x="563" y="223"><tspan font-weight="700">F. rotundum</tspan></text><text x="563" y="235" fill="#475569" font-size="9.5">V2 → PPF</text>
+      <text x="563" y="251"><tspan font-weight="700">F. ovale</tspan></text><text x="563" y="263" fill="#475569" font-size="9.5">V3 → ITF</text>
+      <text x="563" y="279"><tspan font-weight="700">F. spinosum</tspan></text><text x="563" y="291" fill="#475569" font-size="9.5">middle meningeal a.</text>
+      <text x="563" y="307"><tspan font-weight="700">F. lacerum</tspan></text><text x="563" y="319" fill="#475569" font-size="9.5">cartilage; ICA passes over</text>
+      <text x="563" y="347"><tspan font-weight="700">Int. acoustic meatus</tspan></text><text x="563" y="359" fill="#475569" font-size="9.5">VII, VIII</text>
+      <text x="563" y="389"><tspan font-weight="700">Jugular foramen</tspan></text><text x="563" y="401" fill="#475569" font-size="9.5">IX, X, XI, jugular bulb</text>
+      <text x="563" y="427"><tspan font-weight="700">Hypoglossal canal</tspan></text><text x="563" y="439" fill="#475569" font-size="9.5">XII</text>
+      <text x="563" y="467"><tspan font-weight="700">Foramen magnum</tspan></text><text x="563" y="479" fill="#475569" font-size="9.5">medulla, vertebral aa.</text>
+    </g>
+    <text x="320" y="572" text-anchor="middle" font-size="10" fill="#64748b">Seen only from below: stylomastoid foramen (VII), carotid canal (ICA), pterygoid/vidian canal (vidian n.). Source: Cummings 8e Ch. 171–173.</text>
+  </svg>`,
   translabCorridor: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
     <text x="320" y="24" text-anchor="middle" font-size="12" fill="#64748b">Right temporal bone — translabyrinthine corridor (lateral → medial)</text>
     <rect x="50" y="52" width="540" height="30" rx="6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/><text x="320" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Tegmen · middle-fossa dura (roof)</text>
