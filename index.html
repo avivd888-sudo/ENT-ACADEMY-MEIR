@@ -25502,127 +25502,294 @@ const CONTENT = {
   },
   109: {
     objectives: [
-      "State the physical basis and practical advantages of neck ultrasound and its limitations.",
-      "Apply sonographic risk features of thyroid nodules (TI-RADS logic) to decide on FNA.",
-      "Distinguish benign from malignant lymph nodes on ultrasound.",
-      "Describe ultrasound-guided FNA and the use of needle-washout markers (thyroglobulin, PTH).",
-      "Recognize the sonographic appearance of parathyroid adenomas and salivary pathology."
+      "Explain how frequency, echogenicity and Doppler shape the neck ultrasound image, and what ultrasound cannot see.",
+      "Perform a systematic, reproducible scan of neck levels I to VI with standard probe orientation.",
+      "Risk-stratify a thyroid nodule by its sonographic pattern and decide when it needs FNA.",
+      "Recognize the sonographic signs of a metastatic lymph node and of a parathyroid adenoma, and place an adenoma as superior or inferior.",
+      "Use ultrasound for salivary stones, masses, Sjögren syndrome and abscess, and perform an ultrasound-guided FNA safely."
     ],
     summary: `
-      <h4>1. Why ultrasound owns the neck</h4>
-      <p>The superficial structures of the neck are ideal for <strong>high-frequency ultrasound (7–15 MHz linear probe)</strong>: it is <strong>real-time, radiation-free, inexpensive, office-based, and dynamic</strong> (you can watch a mass move with swallowing) and it <strong>guides FNA</strong> precisely. It is the <strong>first-line imaging for the thyroid and for superficial nodes</strong>, and the workhorse for guiding needles.</p>
-      <h4>2. Thyroid nodules — the TI-RADS risk features</h4>
-      <p>Malignancy risk rises with: <strong>solid composition</strong> (purely cystic and spongiform nodules are almost always benign), <strong>marked hypoechogenicity</strong>, a <strong>taller-than-wide shape</strong> (anteroposterior greater than transverse), <strong>irregular/lobulated/infiltrative margins</strong> or extrathyroidal extension, and <strong>punctate echogenic foci (microcalcifications)</strong>. Reassuring findings include <strong>comet-tail artifact</strong> (colloid) and a spongiform pattern. The more suspicious the features, the <strong>lower the size threshold to aspirate</strong>; very-low-suspicion nodules may just be followed.</p>
-      <h4>3. Lymph nodes — benign vs malignant sonography</h4>
-      <p><strong>Benign node:</strong> oval/flat (<strong>long-to-short-axis ratio &gt; 2</strong>), a preserved <strong>echogenic fatty hilum</strong>, and <strong>hilar vascularity</strong>. <strong>Malignant node:</strong> <strong>round</strong> (ratio &lt; 2), <strong>loss of the hilum</strong>, <strong>peripheral or chaotic vascularity</strong>, <strong>cystic/necrotic change</strong>, <strong>microcalcifications</strong> (classic for papillary thyroid metastases), and <strong>matting</strong>. These features direct which node to sample.</p>
-      <h4>4. Ultrasound-guided FNA and washout markers</h4>
-      <p>US lets the needle be watched entering the target in real time — the standard of care for sampling thyroid nodules and suspicious nodes. Beyond cytology, the <strong>needle washout</strong> can be assayed: <strong>thyroglobulin</strong> in a node confirms <strong>metastatic thyroid carcinoma</strong>, and <strong>PTH</strong> from a lesion confirms <strong>parathyroid tissue</strong>. These add diagnostic power when cytology is equivocal.</p>
-      <h4>5. Parathyroid and salivary ultrasound</h4>
-      <p>A <strong>parathyroid adenoma</strong> is a <strong>hypoechoic ovoid nodule posterior to the thyroid</strong>, often with a <strong>polar feeding vessel</strong>; ultrasound combines with <strong>sestamibi</strong> and/or <strong>4D-CT</strong> to localize before minimally invasive parathyroidectomy. In the <strong>salivary glands</strong>, ultrasound shows <strong>sialolithiasis</strong> (an echogenic focus with posterior acoustic shadow), characterizes Warthin and pleomorphic tumors, and demonstrates the heterogeneous glands of <strong>Sjögren syndrome</strong>.</p>
-      <h4>6. Limitations</h4>
-      <p>Ultrasound is <strong>operator-dependent</strong> and <strong>cannot see through bone or air</strong> — it is blind to the <strong>retropharynx, deep tongue base, structures behind the mandible or sternum, and the mediastinum</strong>. For deep/retrosternal extension, perineural or skull-base involvement, or staging, <strong>CT or MRI</strong> is required. Ultrasound answers "what is this superficial lump and can I sample it," not "how deep and how far does it go."</p>
+      <p style='font-size:13px;color:#64748b;'>Every fact in this unit is tagged with its source: Cummings Otolaryngology 8th ed. (chapter, page) or a PubMed-indexed paper (PMID). Main chapter: 112 (Ultrasound Imaging of the Neck, pp. 1742–1759), with the 2015 ATA thyroid nodule guideline and the ACR TI-RADS white paper as the named risk systems.</p>
+
+      <h4>1. Why office ultrasound</h4>
+      <ul>
+        <li>Most normal head and neck structures lie within 5 cm of the skin, so high-frequency ultrasound assesses most extracranial neoplasms accurately; its main uses are thyroid, parathyroid, salivary glands and the central and lateral nodal basins. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+        <li>CT and MRI give no clear advantage for size, margin or malignant potential of these lesions, but they are superior for <strong>mucosal disease</strong>. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+        <li>Inexpensive, portable, harmless, no ionizing radiation and no IV contrast; diagnosis and image-guided FNA in the same visit. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+        <li>A clinician who scans removes reliance on a separate reporter and improves real-time localization, site-specific nodal assessment, follow-up documentation and FNA accuracy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+      </ul>
+
+      <h4>2. Physics and vocabulary</h4>
+      <ul>
+        <li>Piezoelectric crystals in the transducer turn electrical energy into an ultrasonic wave and read the returning echo; stronger echoes come from denser tissue and from interfaces between different materials. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+        <li>Higher frequency = better resolution but less penetration; neck ultrasound uses <strong>7–15 MHz</strong>. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+        <li>B-mode is gray-scale; Doppler shows flow, color-coded by direction. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></li>
+      </ul>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Term</th><th style='text-align:left;padding:5px;'>Meaning</th></tr>
+        <tr><td style='padding:5px;'><strong>Anechoic</strong></td><td style='padding:5px;'>No returning signal; uniformly black (fluid) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Isoechoic</strong></td><td style='padding:5px;'>Same as the reference; normal thyroid and salivary glands are the referent isoechoic structures <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Hypoechoic</strong></td><td style='padding:5px;'>Darker than the reference <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Hyperechoic</strong></td><td style='padding:5px;'>Brighter than the reference; may appear white <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></td></tr>
+      </table>
+
+      <h4>3. Limits — know what ultrasound misses</h4>
+      <p>It cannot penetrate bone or cartilage, assess deep visceral or bony invasion, perineural spread or the skull base, or reliably see parapharyngeal, retropharyngeal or lower mediastinal nodes; large body habitus attenuates the signal, and the study is operator dependent. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span> It cannot detect aerodigestive mucosal tumors, where CT and MRI are better. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span></p>
+
+      <h4>4. Technique — a systematic scan</h4>
+      <ul>
+        <li>Transverse images are viewed from a caudal perspective, like CT and MRI; on sagittal images cephalad is on the left. The probe indicator points to the patient's right (transverse) or cephalad (sagittal). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742–1743]</span></li>
+        <li>Gel for coupling, constant skin contact, mild steady pressure; move side to side ("ski") or up and down ("paint"); adjust focal point, gain, depth, Doppler and panoramic mode. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span></li>
+        <li>Scan levels I–VI and the submandibular glands the same way every time, mainly in the transverse plane. A light touch avoids compressing the jugular vein; aim the probe centrally as you move laterally on the convex neck. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span></li>
+        <li><strong>Landmarks:</strong> central level VI runs from the innominate artery to the hyoid; the omohyoid separates level III from IV and the carotid bifurcation separates II from III. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span></li>
+        <li>Longitudinal imaging is mostly for confirmation and cranio-caudal sizing; capture with "freeze", label, measure and save a cineloop. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span></li>
+      </ul>
+
+      <h4>5. Thyroid — patterns and risk</h4>
+      <p>Ultrasound is the modality of choice for thyroid disease and the most sensitive imaging for thyroid carcinoma (about 80% in experienced hands), and the most accurate for measuring nodules. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744–1745]</span> Document lobe size in three dimensions, number, location and size of nodules, and each nodule's composition, echogenicity, borders, calcifications and vascularity. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span></p>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Pattern (ATA)</th><th style='text-align:left;padding:5px;'>Risk of malignancy</th><th style='text-align:left;padding:5px;'>FNA when</th></tr>
+        <tr><td style='padding:5px;'><strong>High:</strong> solid hypoechoic with ≥1 of microcalcifications, irregular or microlobulated margins, taller than wide, extrathyroidal extension</td><td style='padding:5px;'>70–90% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745–1746]</span></td><td style='padding:5px;'>≥1 cm <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Intermediate:</strong> solid hypoechoic, smooth margins, no other suspicious feature</td><td style='padding:5px;'>10–20% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></td><td style='padding:5px;'>≥1 cm <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Low:</strong> solid isoechoic or hyperechoic</td><td style='padding:5px;'>5–10% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></td><td style='padding:5px;'>≥1.5 cm <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Very low:</strong> spongiform or mixed cystic–solid without suspicious features</td><td style='padding:5px;'>&lt;3% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></td><td style='padding:5px;'>≥2 cm, or observe <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Benign:</strong> purely cystic</td><td style='padding:5px;'>&lt;1% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></td><td style='padding:5px;'>Not required <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></td></tr>
+      </table>
+      <ul>
+        <li>A cystic component in a solid nodule does not exclude carcinoma (cystic papillary, about 5%). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></li>
+        <li>Comet-tail (ring-down) artifact behind echogenic foci = inspissated colloid, not microcalcification, and is not a risk factor. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></li>
+        <li>In a multinodular goiter, judge each nodule; biopsying only the largest is not enough unless all look very low risk. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span></li>
+        <li>Purely cystic nodules show posterior through-transmission; hyperfunctioning nodules are iso- or mildly hyperechoic with peripheral vascularity; follicular lesions are solid, isoechoic and homogeneous. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span></li>
+        <li><strong>Graves:</strong> homogeneous gland with marked diffuse hypervascularity. <strong>Hashimoto:</strong> heterogeneous with splotchy hypoechoic micronodular areas, later atrophy and lobulation that can mimic nodules, with reactive perithyroidal nodes often below the gland. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span></li>
+        <li>Risk systems: TI-RADS (since 2009; ACR version) and the 2015 ATA guideline. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 28372962]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 26462967]</span></li>
+      </ul>
+
+      <h4>6. Lymph nodes</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Normal node</th><th style='text-align:left;padding:5px;'>Suspicious node</th></tr>
+        <tr><td style='padding:5px;'>Ovoid, hypoechoic, echogenic fatty hilum; short axis usually ≤5–6 mm <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></td><td style='padding:5px;'>Round shape, loss of echogenic hilum, microcalcifications, cystic change, irregular borders, extranodal extension <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span></td></tr>
+        <tr><td style='padding:5px;'>Jugulodigastric (Küttner) node, behind the submandibular gland: rounder, prominent hilum, up to 15 mm short axis and still normal <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></td><td style='padding:5px;'>Also absent planes and sharp borders, and edema or invasion of adjacent soft tissue <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span></td></tr>
+        <tr><td style='padding:5px;'>Small intraparotid nodes in the superficial lobe, from late parotid encapsulation <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></td><td style='padding:5px;'>Suspicious nodes should generally undergo FNA <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></td></tr>
+      </table>
+      <ul>
+        <li>Thyroid cancer spreads mainly to levels III, IV and VI, but also to level II (superior thyroid pedicle), level V (transverse cervical vessels), behind the carotid along the inferior thyroid artery, and to the thoracic inlet and superior mediastinum. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></li>
+        <li>Preoperative central and lateral neck ultrasound is mandatory in thyroid carcinoma and changes surgery in 40% of patients. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span></li>
+        <li>After treatment, neck ultrasound plus thyroglobulin or calcitonin is the most sensitive follow-up; disease-free means negative ultrasound and undetectable marker. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></li>
+        <li>In mucosal head and neck cancer, ultrasound detects, localizes and follows nodes, can find metastases under 1 cm missed by CT or MRI, and its role in observing the N0 neck remains controversial. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span></li>
+      </ul>
+      <p style='font-size:13px;color:#64748b;'>Source note: Ch. 112 calls suspicious nodes hypoechoic on p. 1748 but lists hyperechogenicity among malignant features on p. 1756. Echogenicity varies, so this unit leans on shape, hilum, calcifications, cystic change and borders, which both pages agree on.</p>
+
+      <h4>7. Parathyroid</h4>
+      <ul>
+        <li>Hyperfunctioning adenomas cause 90–95% of primary hyperparathyroidism; an experienced sonographer localizes a solitary adenoma to side and pole in 80–90%, better than sestamibi for small glands, with more anatomic detail and less cost and radiation than SPECT/CT or 4D CT. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span></li>
+        <li>Concomitant thyroid disease is found in 30–51%; normal glands (&lt;40 mg) are not usually seen. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749]</span></li>
+        <li>Adenoma: hypoechoic to thyroid, homogeneous, well defined, peripheral vascularity often with a <strong>polar feeding artery</strong>; atypical adenomas can be isoechoic from fibrosis; carcinoma may be irregular or calcified. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749]</span></li>
+        <li><strong>Superior or inferior?</strong> Inferior glands (third pouch) lie anterior to the plane of the recurrent laryngeal nerve, usually below or behind the lower pole; superior glands (fourth pouch) lie posterior to it, behind the mid-thyroid and deeper. An adenoma entirely deep to the back of the inferior thyroid artery or common carotid is usually superior, even if it sits low. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749–1750]</span></li>
+        <li>Ectopic superior glands lie behind a line from the hyoid to the posterior mediastinum (paraesophageal, paratracheal, retroesophageal, retropharyngeal, carotid sheath, intrathyroidal); ectopic inferior glands lie in front of it, mostly in or near the thymus. Ultrasound cannot see the posterior mediastinum. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span></li>
+        <li>Intrathyroidal adenoma: FNA with a 1–2 mL saline wash for PTH discriminates parathyroid from thyroid. Avoid FNA of a typical adenoma, because the inflammation makes dissection harder. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span></li>
+        <li>False positives: reactive nodes in lymphocytic thyroiditis (hyperechoic hilum, hilar flow) and colloid or cystic thyroid nodules. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span></li>
+        <li>Four-gland hyperplasia (sporadic, MEN1) is hard to see; secondary and tertiary hyperplasia is nodular and easier; multiple adenomas are more common in MEN2A. Negative ultrasound and sestamibi raise hyperplasia, though a small single adenoma is still found in about half. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750–1751]</span></li>
+      </ul>
+
+      <h4>8. Salivary glands</h4>
+      <ul>
+        <li>Salivary neoplasms are under 3% of head and neck tumors; the mandible blocks reliable views of the parapharyngeal space. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1752]</span></li>
+        <li>Ultrasound separates neoplastic from inflammatory disease, but not benign from malignant without FNA; elastosonography may improve accuracy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1752]</span></li>
+        <li>Normal glands are more echogenic than muscle and similar to thyroid; chronic sialadenitis gives a heterogeneous hypoechoic gland with dilated ducts; germinal centers suggest Sjögren syndrome. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1753–1754]</span></li>
+        <li><strong>Stones:</strong> hyperechoic with posterior acoustic shadowing; small stones may not shadow but dilated ducts betray the obstruction; sialogogues before imaging help. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></li>
+        <li>Masses are usually hypoechoic; features separate malignant from benign up to 80% of the time (irregular shape, heterogeneous echo, extracapsular extension, hypervascularity, nodal metastases), but tumors under 2 cm and low-grade cancers may look bland; so FNA, with CT or MRI as complements. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></li>
+        <li><strong>Sjögren:</strong> heterogeneous gland with scattered oval hypo- or anechoic areas or a reticulated pattern; a discrete mass is worrisome for MALT lymphoma; incisional biopsy is most accurate when suspicion is high. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754–1755]</span></li>
+        <li>Simple cysts: anechoic, sharp margins, posterior enhancement, no flow; any cyst with a solid component needs biopsy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1755]</span></li>
+        <li>Acute infection needs no imaging, but ultrasound helps with duct obstruction or abscess, which may not fluctuate because of the thick capsule: ill-defined hypoechoic avascular focus with a thick hyperechoic rim and posterior enhancement. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1755]</span></li>
+      </ul>
+
+      <h4>9. Ultrasound-guided FNA</h4>
+      <ol>
+        <li>Agree specimen handling with the cytopathologist (air-dried or fixed, slides or cell block) and label carefully. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756–1757]</span></li>
+        <li>Local anesthetic with epinephrine via a 25- or 27-gauge needle; keep the needle in line with the long axis of the probe so the whole shaft is visible. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1757]</span></li>
+        <li>Enter next to the midpoint of the probe's long axis at about 45°, bevel toward the transducer to brighten the tip; the imaging plane is only about 1 mm wide. Use a 22–25 gauge 1.5-inch needle. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1757]</span></li>
+        <li>Capillary (non-aspiration) pass first: less pain, better architecture, less blood, ideal for smears; fix slides immediately. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1757–1758]</span></li>
+        <li>Then 2–3 aspiration passes: 3 mL syringe with 1 mL of air, about 1 mL of negative pressure, release before withdrawal; a new needle after each fixative rinse. In cystic lesions sample the solid part. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span></li>
+        <li><strong>Needle washes:</strong> thyroglobulin (often &gt;100 ng/mL in a metastatic node, with a paired serum level), calcitonin for medullary carcinoma, PTH for intrathyroidal parathyroid. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span></li>
+      </ol>
+      <p>Compared with palpation, ultrasound guidance reduces sampling error and false negatives, improves adequacy and reaches nonpalpable lesions. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span> Thyroid FNA is nondiagnostic in 5–20%, more often in cystic lesions; after a second nondiagnostic result, diagnostic hemithyroidectomy is generally supported for a solid nodule; on-site adequacy assessment raises yield. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span></p>
+
+      <h4>Sources</h4>
+      <ul style='font-size:13px;'>
+        <li>Cummings Otolaryngology 8e, Ch. 112 Ultrasound Imaging of the Neck (Tang, Steward), pp. 1742–1759, including Boxes 112.1–112.5 and Figs. 112.8–112.9.</li>
+        <li>PMID 26462967 — Haugen BR et al. 2015 American Thyroid Association management guidelines for adult patients with thyroid nodules and differentiated thyroid cancer. Thyroid, 2016. Named risk-stratification system.</li>
+        <li>PMID 28372962 — Tessler FN et al. ACR Thyroid Imaging, Reporting and Data System (TI-RADS): white paper of the ACR TI-RADS Committee. J Am Coll Radiol, 2017. Named risk-stratification system.</li>
+      </ul>
     `,
     keyPoints: [
-      { category: "Strengths", items: [
-        "High-frequency linear probe (7–15 MHz): real-time, no radiation, cheap, dynamic, office-based, guides FNA.",
-        "First-line for thyroid and superficial nodes."
+      { category: "Basics and limits", items: [
+        "7–15 MHz: higher frequency = sharper but shallower. Normal thyroid and salivary glands are the isoechoic reference.",
+        "Blind to bone, cartilage, mucosa, perineural spread, skull base and parapharyngeal, retropharyngeal or low mediastinal nodes; operator dependent."
       ]},
-      { category: "Thyroid risk features", items: [
-        "Suspicious: solid, markedly hypoechoic, taller-than-wide, irregular margins/ETE, punctate microcalcifications.",
-        "Reassuring: purely cystic, spongiform, comet-tail (colloid). More suspicious features → lower size threshold to FNA."
+      { category: "Thyroid", items: [
+        "High-suspicion features: microcalcifications, irregular margins, taller than wide, extrathyroidal extension, intranodular flow, absent halo (70–90%).",
+        "ATA FNA cut-offs: high and intermediate ≥1 cm, low ≥1.5 cm, very low ≥2 cm or observe, pure cyst no FNA. Comet tail = colloid."
       ]},
-      { category: "Node features", items: [
-        "Benign: oval (long:short >2), echogenic hilum present, hilar vascularity.",
-        "Malignant: round (ratio <2), loss of hilum, peripheral/chaotic flow, cystic change, microcalcifications (papillary thyroid), matting."
+      { category: "Nodes", items: [
+        "Normal: ovoid, fatty hilum, short axis ≤5–6 mm (Küttner node up to 15 mm). Malignant: round, no hilum, microcalcifications, cystic change, irregular borders.",
+        "Thyroid cancer: levels III, IV, VI, also II and V. Preop neck ultrasound is mandatory and changes surgery in 40%."
       ]},
-      { category: "FNA washout / other", items: [
-        "US-guided FNA standard; washout thyroglobulin = metastatic thyroid ca; washout PTH = parathyroid tissue.",
-        "Parathyroid adenoma: hypoechoic ovoid behind thyroid + polar vessel (pair with sestamibi/4D-CT). Limits: operator-dependent, blind behind bone/air/mediastinum → CT/MRI for depth & staging."
+      { category: "Parathyroid", items: [
+        "Adenoma: hypoechoic, homogeneous, peripheral flow with a polar feeding artery; localized in 80–90%.",
+        "Inferior gland anterior to the RLN plane, superior gland posterior and deeper. Don't FNA a typical adenoma; PTH wash for an intrathyroidal one."
+      ]},
+      { category: "Salivary and FNA", items: [
+        "Stone = hyperechoic with acoustic shadow; Sjögren + discrete mass = think lymphoma.",
+        "US-guided FNA: bevel toward probe, capillary pass first, then aspiration; washes for thyroglobulin, calcitonin or PTH."
       ]}
     ],
     slides: [
-      { title: "Chapter 112 · Ultrasound Imaging of the Neck", subtitle: "Cummings 8e · Chapter 112", body: "<p style='font-size:18px;line-height:1.55;'>The superficial neck is made for high-frequency ultrasound — first-line for thyroid and nodes, and the needle's guide.</p>" },
-      { title: "Why ultrasound", body: "<ul><li>7–15 MHz linear probe.</li><li>Real-time, no radiation, cheap, dynamic, office-based.</li><li>Guides FNA; first-line for thyroid & superficial nodes.</li></ul>" },
-      { title: "Thyroid — suspicious features", body: "<ul><li>Solid composition.</li><li>Marked hypoechogenicity.</li><li>Taller-than-wide.</li><li>Irregular margins / extrathyroidal extension.</li><li>Punctate microcalcifications.</li></ul>" },
-      { title: "Thyroid — reassuring features", body: "<ul><li>Purely cystic.</li><li>Spongiform.</li><li>Comet-tail artifact (colloid).</li><li>More suspicion → lower size threshold for FNA.</li></ul>" },
-      { title: "Benign lymph node", body: "<ul><li>Oval/flat — long:short axis ratio &gt; 2.</li><li>Echogenic fatty hilum present.</li><li>Hilar (central) vascularity.</li></ul>" },
-      { title: "Malignant lymph node", body: "<ul><li>Round — ratio &lt; 2.</li><li>Loss of hilum.</li><li>Peripheral/chaotic vascularity.</li><li>Cystic change; microcalcifications (papillary thyroid); matting.</li></ul>" },
-      { title: "US-guided FNA & washout", body: "<ul><li>Needle watched in real time — standard of care.</li><li>Washout <strong>thyroglobulin</strong> → metastatic thyroid cancer.</li><li>Washout <strong>PTH</strong> → parathyroid tissue.</li></ul>" },
-      { title: "Parathyroid & salivary", body: "<ul><li>Parathyroid adenoma: hypoechoic ovoid behind thyroid + polar vessel (± sestamibi/4D-CT).</li><li>Salivary: stone = echogenic focus + shadow; Warthin/pleomorphic; Sjögren heterogeneity.</li></ul>" },
-      { title: "Limitations", body: "<ul><li>Operator-dependent.</li><li>Blind behind bone/air: retropharynx, deep tongue base, behind mandible/sternum, mediastinum.</li><li>Depth/staging → CT or MRI.</li></ul>" },
-      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Ultrasound is first-line for thyroid and superficial nodes and guides every needle.</li><li>Suspicious thyroid: solid, hypoechoic, taller-than-wide, irregular, microcalcifications; suspicious node: round, no hilum, peripheral flow, cystic, microcalcifications.</li><li>Washout thyroglobulin/PTH confirms thyroid-metastatic/parathyroid; it can't see behind bone/air — use CT/MRI for depth.</li></ol>" }
+      { title: "Ultrasound Imaging of the Neck", subtitle: "📚 Vol. 2 · Neck · Cummings 8e Ch. 112", body: "<p style='font-size:18px;line-height:1.55;'>An extension of the physical exam: thyroid, parathyroid, salivary glands and nodes, with a needle in the same visit.</p>" },
+      { title: "Physics in one slide", body: "<ul><li>Piezoelectric crystals send and receive the wave.</li><li>7–15 MHz in the neck: higher = sharper, shallower.</li><li>Anechoic black · isoechoic like thyroid · hypo darker · hyper brighter.</li><li>Doppler shows flow.</li></ul>" },
+      { title: "What ultrasound misses", body: "<ul><li>Bone, cartilage, mucosa.</li><li>Perineural spread, skull base.</li><li>Parapharyngeal, retropharyngeal, low mediastinal nodes.</li><li>Thick necks; operator dependence.</li></ul>" },
+      { title: "Systematic scan", body: "<ul><li>Transverse viewed from below; indicator to the patient's right.</li><li>Level VI: innominate artery to hyoid.</li><li>Omohyoid: III/IV. Carotid bifurcation: II/III.</li><li>Same route, both sides, every time.</li></ul>" },
+      { title: "Thyroid nodule risk (ATA)", body: "<ul><li>High 70–90% → FNA ≥1 cm.</li><li>Intermediate 10–20% → ≥1 cm.</li><li>Low 5–10% → ≥1.5 cm.</li><li>Very low &lt;3% → ≥2 cm or observe.</li><li>Pure cyst &lt;1% → no FNA.</li></ul>" },
+      { title: "Thyroid pitfalls", body: "<ul><li>Comet tail = colloid, not microcalcification.</li><li>Cystic part doesn't exclude papillary cancer.</li><li>Multinodular goiter: judge every nodule.</li><li>Graves hypervascular · Hashimoto heterogeneous.</li></ul>" },
+      { title: "Lymph nodes", body: "<ul><li>Normal: ovoid, fatty hilum, ≤5–6 mm short axis.</li><li>Malignant: round, no hilum, microcalcifications, cystic, irregular.</li><li>Thyroid cancer: III, IV, VI (also II, V).</li><li>Preop US changes thyroid surgery in 40%.</li></ul>" },
+      { title: "Parathyroid adenoma", body: "<ul><li>Hypoechoic, homogeneous, polar feeding artery.</li><li>Localized in 80–90%.</li><li>Inferior: anterior to RLN plane. Superior: posterior, deeper.</li><li>Don't FNA a typical adenoma.</li></ul>" },
+      { title: "Salivary glands", body: "<ul><li>Stone: hyperechoic, acoustic shadow, dilated ducts.</li><li>Mass: FNA, because looks mislead (up to 80% accuracy).</li><li>Sjögren with a discrete mass → lymphoma?</li><li>Abscess may not fluctuate.</li></ul>" },
+      { title: "US-guided FNA", body: "<ul><li>Needle in the long axis of the probe, about 45°.</li><li>Bevel toward the transducer.</li><li>Capillary pass first, then aspiration.</li><li>Washes: thyroglobulin, calcitonin, PTH.</li></ul>" },
+      { title: "When FNA fails", body: "<ul><li>Nondiagnostic thyroid FNA: 5–20%.</li><li>Cystic lesions: sample the solid part.</li><li>Second nondiagnostic, solid nodule → diagnostic hemithyroidectomy.</li><li>On-site adequacy check raises yield.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Scan the whole neck the same way every time, and know what ultrasound cannot see.</li><li>Pattern first, size second: the sonographic pattern decides whether a nodule needs FNA.</li><li>Hilum and shape read the node; the RLN plane places the parathyroid.</li></ol>" }
     ],
     anatomy: [
-      { title: "What ultrasound sees well", body: "<ul><li>Thyroid and parathyroids, superficial jugular and posterior-triangle nodes, submandibular and parotid glands, superficial cysts and vessels.</li></ul>" },
-      { title: "Sonographic blind spots", body: "<ul><li>Retropharyngeal space, deep tongue base, structures behind the mandible, sternum, and clavicle, and the mediastinum (bone/air block the beam).</li></ul>" }
+      { title: "Landmarks on the transverse scan", body: "<ul><li>Central compartment: trachea medially, carotid laterally; level VI from the innominate artery to the hyoid. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span></li><li>The omohyoid separates level III from IV; the carotid bifurcation separates level II from III. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span></li><li>In the posterolateral neck the anterior and middle scalene muscles and the brachial plexus branches are seen. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span></li></ul>" },
+      { title: "Parathyroid position and the RLN plane", body: "<ul><li>Inferior parathyroids (third pouch) lie anterior to the plane of the recurrent laryngeal nerve; superior parathyroids (fourth pouch) lie posterior to it. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span></li><li>The inferior thyroid artery or the back of the common carotid serves as a surrogate for that plane on ultrasound. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span></li><li>Inferior adenomas usually sit just below or behind the lower pole; superior glands sit behind the mid-thyroid, deeper. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749–1750]</span></li></ul>" },
+      { title: "Salivary region", body: "<ul><li>Small nodes sit above and in front of the submandibular gland; the jugulodigastric node sits just behind it. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></li><li>Intraparotid nodes lie in the superficial lobe because the parotid encapsulates late, in the second trimester. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span></li><li>The mandible blocks reliable views of the parapharyngeal space. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1752]</span></li></ul>" }
     ],
+    images: {
+      anatomy: [
+        { svg: "neckUSTransverse", caption: "Transverse central neck as seen on ultrasound, with the RLN plane separating inferior and superior parathyroid positions — schematic (not to scale)", credit: "Diagram · ENT Academy (content from Cummings 8e Ch. 112)" }
+      ]
+    },
     pearls: [
-      "Neck ultrasound uses a high-frequency linear probe and is real-time, radiation-free, inexpensive, dynamic, and office-based, making it first-line for thyroid and superficial lymph nodes and the standard guide for FNA.",
-      "Sonographic features that raise thyroid-nodule malignancy risk are solid composition, marked hypoechogenicity, a taller-than-wide shape, irregular margins or extrathyroidal extension, and punctate microcalcifications; purely cystic, spongiform, and comet-tail findings are reassuring.",
-      "A benign lymph node is oval with a long-to-short-axis ratio above 2, a preserved echogenic hilum, and hilar vascularity; a malignant node is round, loses its hilum, shows peripheral or chaotic vascularity, and may be cystic, microcalcified, or matted.",
-      "Microcalcifications in a cervical node strongly suggest metastatic papillary thyroid carcinoma.",
-      "Needle-washout assays add diagnostic power: thyroglobulin in a nodal aspirate confirms metastatic thyroid carcinoma, and PTH in a lesion aspirate confirms parathyroid tissue.",
-      "Ultrasound is operator-dependent and cannot image through bone or air, so it is blind to the retropharynx, deep tongue base, mediastinum, and structures behind the mandible or sternum — CT or MRI is needed for deep extension, skull-base involvement, and staging."
+      "Ultrasound is an extension of your exam, but it is blind to mucosa, bone, the skull base and the retropharyngeal nodes, so a normal neck ultrasound never clears an aerodigestive primary.",
+      "Read the sonographic pattern before the size: a 1 cm high-suspicion nodule needs FNA, while a 1.5 cm spongiform nodule can be watched.",
+      "Bright foci with a comet-tail artifact are colloid, not microcalcifications, and should not push you toward biopsy.",
+      "Every patient with thyroid cancer gets a preoperative central and lateral neck ultrasound, because it changes the operation in about four in ten.",
+      "To call a parathyroid adenoma superior or inferior, find the inferior thyroid artery or the back of the carotid: deep to it means superior, even if the gland looks low.",
+      "Do not needle a typical parathyroid adenoma; the reaction makes the dissection harder. Save the PTH wash for the intrathyroidal one.",
+      "A discrete mass in a gland with Sjögren syndrome is lymphoma until proven otherwise; plan the biopsy with your pathologist.",
+      "Point the needle bevel toward the probe and keep the needle in the long axis of the transducer; if you cannot see the tip, you are not sampling the target."
     ],
     flashcards: [
-      { q: "What makes ultrasound the first-line imaging modality for the superficial neck?", a: "A high-frequency linear probe (7–15 MHz) resolves superficial structures beautifully, and ultrasound is real-time, radiation-free, inexpensive, dynamic (you can watch a mass move with swallowing), office-based, and able to guide FNA in real time. It is first-line for the thyroid and superficial nodes." },
-      { q: "List the sonographic features that increase a thyroid nodule's malignancy risk.", a: "Solid composition, marked hypoechogenicity, a taller-than-wide shape (AP > transverse), irregular/lobulated/infiltrative margins or extrathyroidal extension, and punctate echogenic foci (microcalcifications). Reassuring features are purely cystic or spongiform composition and comet-tail artifact (colloid). More suspicious features lower the size threshold for FNA." },
-      { q: "How do you distinguish a benign from a malignant lymph node on ultrasound?", a: "Benign: oval/flat with a long-to-short-axis ratio over 2, a preserved echogenic fatty hilum, and central (hilar) vascularity. Malignant: round (ratio under 2), loss of the hilum, peripheral or chaotic vascularity, cystic/necrotic change, microcalcifications (classic for papillary thyroid metastases), and matting." },
-      { q: "What are needle-washout markers and when are they used?", a: "After US-guided FNA, the needle rinse is assayed for a marker: thyroglobulin in a lymph-node washout confirms metastatic thyroid carcinoma, and PTH in a lesion washout confirms parathyroid tissue. They are especially useful when cytology is equivocal." },
-      { q: "Describe the sonographic appearance of a parathyroid adenoma and the complementary localization studies.", a: "A hypoechoic ovoid nodule lying posterior to the thyroid, often with a polar feeding vessel on Doppler. Ultrasound is combined with sestamibi scintigraphy and/or 4D-CT to localize the adenoma before minimally invasive parathyroidectomy." },
-      { q: "What are the main limitations of neck ultrasound?", a: "It is operator-dependent and cannot penetrate bone or air, so it is blind to the retropharynx, deep tongue base, structures behind the mandible or sternum, and the mediastinum. For deep or retrosternal extension, perineural/skull-base spread, and formal staging, CT or MRI is required." },
-      { q: "What does a cervical node with internal microcalcifications most suggest?", a: "Metastatic papillary thyroid carcinoma — psammomatous microcalcifications in a node are a classic sign, and the FNA washout thyroglobulin can confirm it." }
+      { q: "What frequency range is used for neck ultrasound, and what is the trade-off?", a: "7–15 MHz; higher frequencies give better resolution but less penetration. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span>" },
+      { q: "Which structures are the isoechoic reference in the neck?", a: "The normal thyroid and salivary glands. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span>" },
+      { q: "Name four things neck ultrasound cannot reliably assess.", a: "Bone or cartilage invasion, perineural spread, the skull base, and parapharyngeal, retropharyngeal or lower mediastinal nodes; it also cannot detect mucosal tumors. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span>" },
+      { q: "How are transverse ultrasound images oriented?", a: "Viewed from a caudal perspective, like CT and MRI, with the probe indicator toward the patient's right. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742–1743]</span>" },
+      { q: "Which landmarks separate levels III/IV and II/III on ultrasound?", a: "The omohyoid separates III from IV; the carotid bifurcation separates II from III. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span>" },
+      { q: "What are the limits of level VI on the central scan?", a: "From the innominate artery inferiorly to the hyoid bone superiorly. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1743]</span>" },
+      { q: "What is the sensitivity of ultrasound for thyroid carcinoma?", a: "About 80% in experienced hands; it is the most sensitive imaging modality for thyroid cancer. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { q: "List the sonographic features that put a thyroid nodule at 70–90% risk.", a: "Microcalcifications, intranodular vascularity, absent halo, extrathyroidal extension, taller than wide, and irregular or microlobulated margins. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { q: "What is the malignancy risk of a purely cystic and of a spongiform nodule?", a: "Purely cystic <1% (no FNA needed); spongiform or mixed cystic–solid without suspicious features <3%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { q: "Risk of a solid isoechoic versus a solid hypoechoic nodule without other features?", a: "Solid iso- or hyperechoic 5–10%; solid hypoechoic 10–20%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { q: "Give the ATA FNA size thresholds by pattern.", a: "High and intermediate suspicion ≥1 cm; low ≥1.5 cm; very low ≥2 cm or observation; purely cystic no FNA. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { q: "What does a comet-tail artifact mean in a thyroid nodule?", a: "Inspissated colloid in a colloid nodule; it is not microcalcification and not a risk factor. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { q: "How do Graves disease and Hashimoto thyroiditis look on ultrasound?", a: "Graves: homogeneous, isoechoic gland with marked diffuse hypervascularity. Hashimoto: heterogeneous with splotchy hypoechoic micronodular areas and reactive perithyroidal nodes below the gland. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span>" },
+      { q: "What does a normal cervical lymph node look like?", a: "Ovoid, hypoechoic, with an echogenic hilum, short axis usually ≤5–6 mm; the jugulodigastric node can be up to 15 mm. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span>" },
+      { q: "Which nodal levels does thyroid cancer favor?", a: "III, IV and VI, but also II (superior thyroid pedicle) and V (transverse cervical vessels). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { q: "How often does preoperative neck ultrasound change surgery for thyroid cancer?", a: "In about 40% of patients; it is mandatory before thyroid cancer surgery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span>" },
+      { q: "When is a patient considered disease free after thyroid cancer treatment?", a: "When neck ultrasound is negative and the serum tumor marker (thyroglobulin or calcitonin) is undetectable. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { q: "What proportion of primary hyperparathyroidism is caused by adenomas, and how well does ultrasound localize it?", a: "90–95%; an experienced sonographer localizes a solitary adenoma to side and pole in 80–90%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { q: "Describe the typical parathyroid adenoma on ultrasound.", a: "Hypoechoic to thyroid, homogeneous, well defined, with peripheral vascularity and often a polar feeding artery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749]</span>" },
+      { q: "How do you tell a superior from an inferior parathyroid on ultrasound?", a: "Inferior glands lie anterior to the RLN plane, superior glands posterior to it; deep to the back of the inferior thyroid artery or carotid means superior. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span>" },
+      { q: "How is an intrathyroidal parathyroid adenoma confirmed?", a: "US-guided FNA with a 1–2 mL saline wash for PTH. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span>" },
+      { q: "Why avoid FNA of a typical parathyroid adenoma?", a: "Biopsy inflammation makes the surgical dissection more difficult. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span>" },
+      { q: "What is a common false positive for parathyroid adenoma and how is it told apart?", a: "Reactive perithyroidal nodes in lymphocytic thyroiditis; they have a hyperechoic hilum and hilar rather than peripheral flow. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span>" },
+      { q: "How does a salivary stone appear on ultrasound?", a: "A hyperechoic focus with posterior acoustic shadowing; small stones may not shadow, but dilated ducts show the obstruction. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span>" },
+      { q: "How should a discrete mass in a Sjögren gland be approached?", a: "As possible MALT lymphoma; incisional biopsy is most accurate when suspicion is high, coordinated with the pathologist. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754–1755]</span>" },
+      { q: "Why may a parotid abscess not fluctuate?", a: "The thick fibrous capsule leaves no room between parenchyma and capsule; ultrasound shows an ill-defined hypoechoic avascular focus with a thick hyperechoic rim. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1755]</span>" },
+      { q: "Why point the FNA needle bevel toward the transducer?", a: "It increases the echogenicity of the tip, confirming the tip is in the target and reducing sampling error. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1757]</span>" },
+      { q: "What thyroglobulin level in a node wash confirms metastatic thyroid carcinoma?", a: "Typically >100 ng/mL, with a simultaneous serum level to exclude blood contamination. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span>" },
+      { q: "What is the next step after two nondiagnostic FNAs of a solid thyroid nodule?", a: "Diagnostic hemithyroidectomy is generally supported. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span>" }
     ],
     quiz: [
-      { stem: "Which thyroid-nodule feature is MOST reassuring (lowest malignancy risk) on ultrasound?",
-        options: ["Taller-than-wide shape", "Spongiform / purely cystic composition", "Punctate microcalcifications", "Irregular margins"],
-        correct: 1, explanation: "Spongiform and purely cystic nodules are almost always benign. Taller-than-wide shape (option 0), microcalcifications (option 2), and irregular margins (option 3) are all suspicious features that raise malignancy risk." },
-      { stem: "A cervical lymph node is round with loss of the echogenic hilum and peripheral vascularity. This pattern indicates:",
-        options: ["A normal reactive node", "A sonographically malignant node", "A simple cyst", "A lipoma"],
-        correct: 1, explanation: "Round shape, hilar loss, and peripheral/chaotic vascularity are classic malignant nodal features. A reactive node (option 0) is oval with a hilum and hilar flow; a simple cyst (option 2) is anechoic; a lipoma (option 3) is not a node." },
-      { stem: "After US-guided FNA of a lateral neck node, washout fluid is assayed. A high thyroglobulin level confirms:",
-        options: ["Parathyroid tissue", "Metastatic thyroid carcinoma", "Lymphoma", "Tuberculosis"],
-        correct: 1, explanation: "Thyroglobulin in a nodal washout confirms metastatic thyroid carcinoma. PTH in the washout would indicate parathyroid tissue (option 0); lymphoma (option 2) and TB (option 3) are not identified by thyroglobulin." },
-      { stem: "Which structure is a sonographic BLIND SPOT requiring CT/MRI instead?",
-        options: ["Thyroid gland", "Retropharyngeal space", "Submandibular gland", "Superficial jugular node"],
-        correct: 1, explanation: "The retropharyngeal space lies behind air/bone and is not seen on ultrasound; it requires CT/MRI. The thyroid (option 0), submandibular gland (option 2), and superficial jugular nodes (option 3) are all well seen sonographically." },
-      { stem: "A hypoechoic ovoid nodule with a polar feeding vessel lies just posterior to the lower thyroid pole. The most likely diagnosis is:",
-        options: ["Parathyroid adenoma", "Thyroid colloid nodule", "Branchial cleft cyst", "Carotid body tumor"],
-        correct: 0, explanation: "A hypoechoic ovoid lesion posterior to the thyroid with a polar feeding vessel is a classic parathyroid adenoma (confirm with sestamibi/4D-CT and PTH washout). A colloid nodule (option 1) is intrathyroidal, a branchial cyst (option 2) is lateral and cystic, and a carotid body tumor (option 3) sits at the carotid bifurcation." },
-      { stem: "Which salivary finding on ultrasound is characterized by an echogenic focus with posterior acoustic shadowing?",
-        options: ["Pleomorphic adenoma", "Sialolithiasis (stone)", "Warthin tumor", "Sjögren syndrome"],
-        correct: 1, explanation: "A salivary stone appears as an echogenic focus casting a posterior acoustic shadow. Pleomorphic adenoma (option 0) and Warthin tumor (option 2) are solid masses, and Sjögren (option 3) shows diffuse glandular heterogeneity." }
+      { stem: "A 1.2 cm solid hypoechoic thyroid nodule with irregular margins and microcalcifications is found. The best next step is:",
+        options: ["Repeat ultrasound in 12 months", "US-guided FNA", "Thyroid scintigraphy", "Observe; FNA only if >2 cm"],
+        correct: 1, explanation: "This is a high-suspicion pattern (70–90% risk), and the ATA threshold for FNA is ≥1 cm. Waiting or a scan would delay diagnosis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { stem: "A 1.6 cm spongiform thyroid nodule with no suspicious features is seen. Best management:",
+        options: ["FNA now", "Lobectomy", "Observation or FNA only at ≥2 cm", "Core biopsy"],
+        correct: 2, explanation: "Spongiform nodules are very low suspicion (<3%); FNA is reserved for ≥2 cm, or the nodule can be observed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { stem: "Bright echogenic foci with a comet-tail artifact in a thyroid nodule most likely represent:",
+        options: ["Microcalcifications", "Psammoma bodies", "Inspissated colloid", "Calcified lymph node"],
+        correct: 2, explanation: "Comet-tail (ring-down) artifact marks colloid and is not a malignancy risk factor; microcalcifications do not produce it. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { stem: "Which lymph node feature on ultrasound most supports a benign reactive node?",
+        options: ["Round shape", "Echogenic fatty hilum", "Microcalcifications", "Cystic degeneration"],
+        correct: 1, explanation: "Normal nodes are ovoid with an echogenic hilum; round shape, loss of hilum, microcalcifications and cystic change suggest metastasis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span>" },
+      { stem: "A patient with newly diagnosed papillary thyroid carcinoma is planned for thyroidectomy. Before surgery you should:",
+        options: ["Order PET/CT", "Perform central and lateral neck ultrasound", "Perform sestamibi", "Proceed without further imaging"],
+        correct: 1, explanation: "Preoperative central and lateral neck ultrasound is mandatory in thyroid carcinoma and changes surgery in about 40%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span>" },
+      { stem: "On ultrasound, a parathyroid adenoma lies low beside the thyroid but entirely deep to the posterior surface of the inferior thyroid artery. It is most likely:",
+        options: ["An inferior parathyroid", "A superior parathyroid", "A thymic remnant", "An intrathyroidal parathyroid"],
+        correct: 1, explanation: "Superior glands lie posterior to the RLN plane; the inferior thyroid artery or back of the carotid is the surrogate, so a gland deep to it is usually superior even if it sits low. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span>" },
+      { stem: "An intrathyroidal lesion may be a parathyroid adenoma. The best way to confirm it is:",
+        options: ["Doppler only", "FNA with saline wash for PTH", "Thyroglobulin wash", "Calcitonin staining"],
+        correct: 1, explanation: "A 1–2 mL saline needle wash for PTH discriminates parathyroid from thyroid; thyroglobulin and calcitonin washes are for thyroid carcinoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span>" },
+      { stem: "In a hypoechoic perithyroidal lesion in a patient with Hashimoto thyroiditis, which finding favors a reactive node over a parathyroid adenoma?",
+        options: ["Polar feeding artery", "Peripheral vascularity", "Hyperechoic hilum with hilar flow", "Homogeneous hypoechoic texture"],
+        correct: 2, explanation: "Reactive nodes have a hyperechoic hilum and hilar flow; adenomas show peripheral flow, often from a polar artery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1750]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749]</span>" },
+      { stem: "In a patient with Sjögren syndrome, ultrasound of the parotid shows a new discrete solid mass. The main concern is:",
+        options: ["Warthin tumor", "Lymphoma", "Sialolithiasis", "Lymphoepithelial cyst"],
+        correct: 1, explanation: "Sjögren patients are at risk of mucosa-associated salivary lymphoma, and any discrete mass is worrisome; biopsy is coordinated with the pathologist. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span>" },
+      { stem: "Which of the following can ultrasound evaluate reliably?",
+        options: ["Retropharyngeal nodes", "Perineural spread to the skull base", "Level IV lymph nodes", "Base-of-tongue mucosa"],
+        correct: 2, explanation: "Lateral nodal levels are well seen; retropharyngeal nodes, perineural spread, the skull base and mucosal tumors are beyond ultrasound. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1742]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1756]</span>" },
+      { stem: "To best see the needle tip during US-guided FNA, the operator should:",
+        options: ["Enter perpendicular to the probe", "Point the bevel toward the transducer, in line with the probe's long axis", "Use maximum gain", "Use an 18-gauge needle"],
+        correct: 1, explanation: "Keeping the needle in the long axis of the probe shows the whole shaft, and a bevel toward the transducer makes the tip more echogenic. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1757]</span>" },
+      { stem: "A suspicious lateral neck node in a patient treated for papillary thyroid cancer has nondiagnostic cytology. Which adjunct on the same FNA can confirm metastasis?",
+        options: ["Needle wash for thyroglobulin", "Needle wash for PTH", "Gram stain", "Flow cytometry"],
+        correct: 0, explanation: "A saline needle wash for thyroglobulin, typically >100 ng/mL in a metastatic node, confirms the diagnosis; a paired serum level excludes contamination. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1758]</span>" }
     ],
     signs: [
-      { name: "Taller-than-wide nodule", category: "imaging", description: "Thyroid nodule whose anteroposterior dimension exceeds its transverse dimension.", implication: "Suspicious for malignancy — favors FNA." },
-      { name: "Loss of nodal hilum", category: "imaging", description: "A lymph node that is round and has lost its echogenic fatty hilum, with peripheral flow.", implication: "Sonographically malignant node — sample it." },
-      { name: "Nodal microcalcifications", category: "imaging", description: "Punctate echogenic foci within a cervical node.", implication: "Classic for metastatic papillary thyroid carcinoma." },
-      { name: "Comet-tail artifact", category: "imaging", description: "Reverberation artifact from inspissated colloid in a thyroid nodule.", implication: "Benign/colloid — reassuring." },
-      { name: "Polar feeding vessel behind thyroid", category: "imaging", description: "Hypoechoic ovoid nodule posterior to the thyroid with a single polar artery.", implication: "Parathyroid adenoma — localize with sestamibi/4D-CT." }
+      { name: "Comet-tail artifact", category: "imaging", description: "Echogenic focus with a ring-down tail behind it inside a thyroid nodule.", implication: "Colloid nodule; not microcalcification and not a risk factor. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { name: "Taller than wide", category: "imaging", description: "Anteroposterior dimension greater than the transverse on transverse imaging.", implication: "High-suspicion thyroid feature. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1745]</span>" },
+      { name: "Loss of fatty hilum", category: "imaging", description: "A round node without its echogenic hilum.", implication: "Suspicious for metastasis; FNA. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1748]</span>" },
+      { name: "Polar feeding artery", category: "imaging", description: "A vessel entering one pole of a hypoechoic perithyroidal lesion with peripheral flow.", implication: "Parathyroid adenoma rather than a reactive node. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1749]</span>" },
+      { name: "Posterior acoustic shadow", category: "imaging", description: "Dark band behind a hyperechoic focus in a salivary duct or gland.", implication: "Salivary stone. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1754]</span>" },
+      { name: "Hypervascular homogeneous thyroid", category: "imaging", description: "Diffusely increased Doppler flow throughout a homogeneous isoechoic gland.", implication: "Untreated Graves disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 112, p. 1744]</span>" }
     ],
     podcastTitle: "Deep Dive · Ultrasound Imaging of the Neck",
-    podcastDuration: "~16 min - deep dive",
+    podcastDuration: "~15 min - exam prep",
     podcastScript: [
-      { speaker: "host",   text: "Welcome back to ENT Academy — Elena here with Marcus. Ultrasound is the otolaryngologist's stethoscope for the neck. Marcus, why does it dominate here specifically?" },
-      { speaker: "cohost", text: "Because the structures we care about most — the thyroid, the parathyroids, the superficial lymph nodes, the salivary glands — all sit within a couple of centimeters of the skin, which is exactly where a high-frequency linear probe, seven to fifteen megahertz, gives gorgeous resolution. And the practical package is unbeatable: it's real-time, there's no radiation, it's cheap, you can do it in the office in minutes, it's dynamic so you can watch a mass glide with swallowing, and it guides your needle in real time. For the thyroid and superficial nodes it's genuinely first-line." },
-      { speaker: "host",   text: "Start with the thyroid nodule. What features make you worried?" },
-      { speaker: "cohost", text: "Think of the suspicious checklist. Solid composition — purely cystic and spongiform nodules are almost always benign, so solid is the first flag. Marked hypoechogenicity. A taller-than-wide shape, where the anteroposterior dimension beats the transverse — a nodule growing against the normal tissue planes. Irregular, lobulated, or infiltrative margins, or frank extrathyroidal extension. And punctate echogenic foci — microcalcifications. The reassuring opposites are purely cystic or spongiform composition and comet-tail artifact, which is just colloid. The principle behind every risk-stratification system is simple: the more suspicious features a nodule has, the lower the size at which you put a needle in it. A very-low-suspicion nodule you can just watch." },
-      { speaker: "host",   text: "Now nodes — benign versus malignant on ultrasound." },
-      { speaker: "cohost", text: "A benign node looks like a little kidney bean: oval and flat, with a long-to-short-axis ratio over two, a bright echogenic fatty hilum in the center, and blood flow entering through that hilum. A malignant node rounds up — the ratio drops under two — it loses that hilum, the vascularity goes peripheral and chaotic instead of central, and you may see cystic or necrotic change, microcalcifications, or matting where several nodes clump together. One specific pearl: microcalcifications inside a node are classic for metastatic papillary thyroid cancer." },
-      { speaker: "host",   text: "The washout trick — explain it, because it's elegant." },
-      { speaker: "cohost", text: "So you do your ultrasound-guided FNA, watching the needle enter the target. Beyond spreading the cells on a slide, you can rinse the needle and assay the rinse fluid. If you're sampling a lateral neck node and the washout comes back loaded with thyroglobulin, that node is metastatic thyroid carcinoma — thyroglobulin has no business being in a lymph node. And if you're sampling a lesion and the washout is full of parathyroid hormone, you've confirmed parathyroid tissue. It's a brilliant way to nail the diagnosis when the cytology is ambiguous." },
-      { speaker: "host",   text: "Parathyroid and salivary — quick hits." },
-      { speaker: "cohost", text: "A parathyroid adenoma is a hypoechoic ovoid nodule sitting just behind the thyroid, often with a single polar feeding vessel on Doppler. Ultrasound teams up with a sestamibi scan or a 4D-CT to localize it before a minimally invasive parathyroidectomy. In the salivary glands, ultrasound shows a stone as an echogenic focus with a dark acoustic shadow behind it, characterizes Warthin and pleomorphic tumors, and shows the moth-eaten heterogeneous glands of Sjögren syndrome." },
-      { speaker: "host",   text: "And the limits — because this is where people get overconfident." },
-      { speaker: "cohost", text: "Two big ones. First, it's operator-dependent — the study is only as good as the hands and eyes running the probe. Second, sound can't travel through bone or air, so ultrasound is simply blind to whole territories: the retropharyngeal space, the deep tongue base, anything hiding behind the mandible or the sternum, and the entire mediastinum. So when you need to know how deep a tumor goes, whether it's invading the skull base or wrapping a nerve, or you're staging a cancer, you reach for CT or MRI. Ultrasound answers 'what is this superficial lump and can I sample it' — not 'how far does it reach.'" },
-      { speaker: "host",   text: "Let's do a quick case: a thyroid nodule found incidentally, and on ultrasound it's solid, hypoechoic, taller-than-wide, with punctate microcalcifications. What do you do, and what if there's also a suspicious node?" },
-      { speaker: "cohost", text: "That nodule has stacked the suspicious checklist — solid, hypoechoic, taller-than-wide, microcalcifications — so it crosses the threshold for ultrasound-guided FNA even at a smaller size. If I also see a round level-three node with a lost hilum and peripheral flow and microcalcifications, I sample that node too and send a thyroglobulin washout. A positive washout confirms nodal metastatic thyroid cancer and changes my operation from a lobectomy to a total thyroidectomy with a neck dissection. Then, before surgery, I get cross-sectional imaging if I suspect retrosternal or deep extension the probe can't see." },
-      { speaker: "host",   text: "Takeaways." },
-      { speaker: "cohost", text: "One: ultrasound is first-line for the thyroid and superficial nodes and guides every needle, because the neck's key structures are superficial. Two: suspicious thyroid nodule equals solid, hypoechoic, taller-than-wide, irregular margins, microcalcifications; suspicious node equals round, no hilum, peripheral flow, cystic change, microcalcifications, matting." },
-      { speaker: "host",   text: "And three." },
-      { speaker: "cohost", text: "Three: washout thyroglobulin confirms metastatic thyroid cancer and washout PTH confirms parathyroid tissue — but ultrasound can't see behind bone or air, so for depth, skull base, and staging you go to CT or MRI." },
-      { speaker: "host",   text: "The stethoscope of the neck — powerful in the right hands, and honest about what it can't see." },
-      { speaker: "cohost", text: "That's the chapter." }
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena with Marcus. Today it's neck ultrasound: the probe as part of your physical exam, and the patterns that decide what gets a needle." },
+      { speaker: "cohost", text: "It works because most of the neck lies within five centimeters of the skin. That's why the thyroid, parathyroids, salivary glands and the nodal basins are such good ultrasound targets." },
+      { speaker: "host",   text: "Quick physics. What frequency do we use?" },
+      { speaker: "cohost", text: "Seven to fifteen megahertz. Higher frequency gives you sharper images but less depth. And the vocabulary: anechoic is black, like fluid; isoechoic matches the normal thyroid or salivary gland; hypoechoic is darker; hyperechoic is brighter." },
+      { speaker: "host",   text: "What can't ultrasound see?" },
+      { speaker: "cohost", text: "Through bone and cartilage, perineural spread, the skull base, and parapharyngeal, retropharyngeal or low mediastinal nodes. And it can't see mucosal tumors at all, so a clean ultrasound never clears a primary in the throat." },
+      { speaker: "host",   text: "Walk me through a scan." },
+      { speaker: "cohost", text: "Transverse images are viewed from below, like a CT, with the probe marker to the patient's right. Start centrally: trachea in the middle, carotid lateral, level six from the innominate artery up to the hyoid. Then each lateral neck. The omohyoid separates three from four, and the carotid bifurcation separates two from three. Same route every time." },
+      { speaker: "host",   text: "Thyroid nodules. How do you decide on a biopsy?" },
+      { speaker: "cohost", text: "Pattern first, then size. A high-suspicion nodule — solid, hypoechoic, with microcalcifications, irregular margins, taller than wide, or extrathyroidal extension — carries a seventy to ninety percent risk, and you aspirate it at one centimeter. Intermediate, a plain solid hypoechoic nodule, ten to twenty percent, also at one centimeter." },
+      { speaker: "host",   text: "And the lower-risk ones?" },
+      { speaker: "cohost", text: "Solid isoechoic or hyperechoic, five to ten percent, aspirate at one and a half centimeters. Spongiform, under three percent, at two centimeters or just watch. A pure cyst, under one percent, needs no needle." },
+      { speaker: "host",   text: "Classic trap?" },
+      { speaker: "cohost", text: "The comet tail. A bright dot with a ring-down tail behind it is colloid, not a microcalcification. And don't relax because a nodule has a cystic part — cystic papillary cancer is about five percent. In a multinodular goiter, judge every nodule, not just the biggest." },
+      { speaker: "host",   text: "Graves versus Hashimoto?" },
+      { speaker: "cohost", text: "Graves is a homogeneous gland lit up with flow on Doppler. Hashimoto is heterogeneous, with splotchy dark areas, and often reactive nodes just below the gland." },
+      { speaker: "host",   text: "Now lymph nodes." },
+      { speaker: "cohost", text: "Normal is ovoid with a bright fatty hilum, short axis five or six millimeters, though the jugulodigastric node can be fifteen and still be normal. Worrying is round, no hilum, microcalcifications, cystic change, irregular borders. Those get aspirated." },
+      { speaker: "host",   text: "And in thyroid cancer?" },
+      { speaker: "cohost", text: "Levels three, four and six mostly, but also two and five. A preoperative central and lateral neck ultrasound is mandatory, and it changes the operation in about forty percent of patients. After treatment, ultrasound plus thyroglobulin is your best surveillance." },
+      { speaker: "host",   text: "Parathyroid. What does an adenoma look like?" },
+      { speaker: "cohost", text: "Hypoechoic compared with the thyroid, homogeneous, well defined, with flow around the edge and often a polar feeding artery. An experienced sonographer finds the solitary adenoma, side and pole, in eighty to ninety percent." },
+      { speaker: "host",   text: "Superior or inferior — how do you tell?" },
+      { speaker: "cohost", text: "Use the plane of the recurrent laryngeal nerve. Inferior glands are in front of it, superior glands behind it and deeper. On ultrasound, the inferior thyroid artery or the back of the carotid stands in for that plane: if the adenoma sits deep to it, it's superior, even if it looks low." },
+      { speaker: "host",   text: "Should you needle an adenoma?" },
+      { speaker: "cohost", text: "Not a typical one — the inflammation makes surgery harder. The exception is an intrathyroidal lesion: aspirate and rinse the needle with one to two milliliters of saline for PTH." },
+      { speaker: "host",   text: "Salivary glands." },
+      { speaker: "cohost", text: "A stone is a bright focus with a shadow behind it; small ones may not shadow, but the dilated ducts give them away. Masses need FNA because looks only get you to about eighty percent. And in Sjögren syndrome, any discrete mass is lymphoma until proven otherwise." },
+      { speaker: "host",   text: "Finally, the guided FNA." },
+      { speaker: "cohost", text: "Keep the needle in the long axis of the probe at about forty-five degrees, bevel toward the transducer so the tip lights up — the imaging plane is only about a millimeter thick. Do a capillary pass first, then two or three aspiration passes. And remember the washes: thyroglobulin for a suspected thyroid metastasis, calcitonin for medullary, PTH for parathyroid." },
+      { speaker: "host",   text: "Three takeaways." },
+      { speaker: "cohost", text: "One: scan the whole neck the same way every time, and know what ultrasound can't see. Two: pattern first, size second, for thyroid nodules. Three: the hilum reads the node, and the recurrent laryngeal nerve plane places the parathyroid." },
+      { speaker: "host",   text: "That's neck ultrasound. See you next time on ENT Academy." }
     ]
   },
   110: {
@@ -35499,6 +35666,57 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
    anatomically accurate teaching schematics. */
 window.__atlasPick=function(el){try{var s=el.closest&&el.closest('svg');if(!s)return;var g=s.querySelectorAll('.atlas-q');g.forEach(function(x){var on=(x===el);x.style.opacity=on?'1':'0.32';var r=x.querySelector('rect,circle,ellipse');if(r)r.setAttribute('stroke-width',on?'3':'1.2');});}catch(e){}};
 const ANATOMY_SVG = {
+  neckUSTransverse: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Transverse central neck on ultrasound (schematic, not to scale)</text>
+    <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Viewed from below like CT · patient's right on the screen's left · probe on the skin at the top</text>
+    <rect x="70" y="52" width="540" height="10" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+    <text x="80" y="76" font-size="10" fill="#475569">skin · probe</text>
+    <text x="40" y="72" font-size="11" font-weight="700" fill="#0f172a">R</text>
+    <text x="628" y="72" font-size="11" font-weight="700" fill="#0f172a">L</text>
+    <path d="M250,92 Q340,80 430,92 L430,108 Q340,98 250,108 Z" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+    <text x="340" y="96" text-anchor="middle" font-size="9.5" fill="#92400e">strap muscles</text>
+    <path d="M150,110 Q190,96 232,120 L222,150 Q185,140 150,138 Z" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+    <path d="M530,110 Q490,96 448,120 L458,150 Q495,140 530,138 Z" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+    <text x="160" y="104" font-size="9.5" fill="#92400e">SCM</text>
+    <text x="492" y="104" font-size="9.5" fill="#92400e">SCM</text>
+    <path d="M232,150 Q232,118 300,118 L380,118 Q448,118 448,150 Q452,232 405,262 Q385,272 372,250 L368,170 Q340,150 312,170 L308,250 Q295,272 275,262 Q228,232 232,150 Z" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="262" y="200" font-size="11" font-weight="700" fill="#1d4ed8">R lobe</text>
+    <text x="382" y="200" font-size="11" font-weight="700" fill="#1d4ed8">L lobe</text>
+    <text x="340" y="134" text-anchor="middle" font-size="9.5" fill="#1d4ed8">isthmus</text>
+    <circle cx="340" cy="200" r="30" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <path d="M318,222 Q340,236 362,222" fill="none" stroke="#475569" stroke-width="1"/>
+    <text x="340" y="204" text-anchor="middle" font-size="10" fill="#0f172a">trachea</text>
+    <text x="340" y="252" text-anchor="middle" font-size="9" fill="#64748b">air shadow</text>
+    <ellipse cx="392" cy="290" rx="26" ry="14" fill="#fce7f3" stroke="#db2777" stroke-width="1"/>
+    <text x="392" y="293" text-anchor="middle" font-size="9.5" fill="#9d174d">esophagus</text>
+    <circle cx="185" cy="210" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="185" y="214" text-anchor="middle" font-size="9.5" fill="#991b1b">CCA</text>
+    <circle cx="495" cy="210" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="495" y="214" text-anchor="middle" font-size="9.5" fill="#991b1b">CCA</text>
+    <ellipse cx="135" cy="180" rx="24" ry="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
+    <text x="135" y="184" text-anchor="middle" font-size="9.5" fill="#3730a3">IJV</text>
+    <ellipse cx="545" cy="180" rx="24" ry="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
+    <text x="545" y="184" text-anchor="middle" font-size="9.5" fill="#3730a3">IJV</text>
+    <rect x="270" y="320" width="140" height="44" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <text x="340" y="346" text-anchor="middle" font-size="10" fill="#374151">vertebral body · longus colli</text>
+    <line x1="150" y1="258" x2="530" y2="258" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <circle cx="300" cy="262" r="4" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+    <circle cx="360" cy="266" r="4" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+    <text x="560" y="262" font-size="10" fill="#15803d">RLN plane</text>
+    <ellipse cx="258" cy="240" rx="16" ry="9" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+    <text x="80" y="238" font-size="10" font-weight="700" fill="#15803d">Inferior gland</text>
+    <text x="80" y="251" font-size="9.5" fill="#0f172a">anterior to the plane</text>
+    <line x1="182" y1="242" x2="242" y2="240" stroke="#64748b" stroke-width="0.8"/>
+    <ellipse cx="428" cy="282" rx="15" ry="9" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+    <text x="470" y="300" font-size="10" font-weight="700" fill="#15803d">Superior gland</text>
+    <text x="470" y="313" font-size="9.5" fill="#0f172a">posterior to the plane, deeper</text>
+    <line x1="468" y1="296" x2="443" y2="285" stroke="#64748b" stroke-width="0.8"/>
+    <text x="40" y="400" font-size="10.5" font-weight="700" fill="#0f172a">How to use it</text>
+    <text x="40" y="418" font-size="10" fill="#0f172a">· Level VI runs from the innominate artery to the hyoid; omohyoid = level III/IV, carotid bifurcation = level II/III.</text>
+    <text x="40" y="434" font-size="10" fill="#0f172a">· Inferior thyroid artery or the back of the CCA stands in for the RLN plane: an adenoma deep to it is usually superior.</text>
+    <text x="40" y="450" font-size="10" fill="#0f172a">· Gland positions are projected onto one slice: inferior glands lie near the lower pole, superior glands behind the mid-thyroid.</text>
+    <text x="340" y="505" text-anchor="middle" font-size="9.5" fill="#64748b">Source: Cummings 8e Ch. 112, pp. 1743, 1749–1750 · yellow dots = recurrent laryngeal nerves (schematic)</text>
+  </svg>`,
   neckMassDDx: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
     <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Neck mass — differential by location and age (schematic, not to scale)</text>
     <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Front view · central compartment in blue · lateral neck in amber</text>
