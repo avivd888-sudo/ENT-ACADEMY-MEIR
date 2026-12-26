@@ -26096,127 +26096,258 @@ const CONTENT = {
   },
   111: {
     objectives: [
-      "Recognize lymphoma as the second most common head and neck malignancy and its typical presentation.",
-      "Distinguish Hodgkin from non-Hodgkin lymphoma and know the key subtypes relevant to the head and neck.",
-      "Understand why lymphoma requires excisional/core biopsy rather than FNA.",
-      "Know the extranodal head and neck sites and their disease associations (Waldeyer ring, MALT, NK/T nasal, thyroid).",
-      "Outline staging (Ann Arbor/Lugano) and the non-surgical, systemic basis of treatment."
+      "Recognize when a head and neck mass may be lymphoma, and tell the presentation of Hodgkin lymphoma from the main non-Hodgkin subtypes.",
+      "Choose the right biopsy (excisional or incisional, core, FNA) and handle the specimen so the pathologist can make a WHO diagnosis.",
+      "Order staging with PET/CT and know which lymphomas are not FDG-avid.",
+      "Outline treatment and prognosis for Hodgkin lymphoma, DLBCL, indolent lymphoma and the highly aggressive lymphomas.",
+      "Know the head and neck extranodal sites (Waldeyer ring, thyroid, salivary glands, sinonasal tract) and their typical histology and treatment."
     ],
     summary: `
-      <h4>1. Lymphoma in the head and neck</h4>
-      <p>Lymphoma is the <strong>second most common head and neck malignancy after squamous cell carcinoma</strong>. It presents as <strong>painless, rubbery, often multiple lymphadenopathy</strong>, frequently with <strong>B symptoms</strong> — <strong>fever, drenching night sweats, and unexplained weight loss &gt;10%</strong>. Disease may be <strong>nodal</strong> (cervical/supraclavicular) or <strong>extranodal</strong>; the commonest extranodal head and neck site is <strong>Waldeyer's ring</strong> (palatine tonsil, nasopharynx, tongue base).</p>
-      <h4>2. Hodgkin vs non-Hodgkin</h4>
-      <p><strong>Hodgkin lymphoma</strong>: <strong>Reed–Sternberg cells</strong>, a <strong>bimodal age distribution</strong>, <strong>contiguous</strong> nodal spread (cervical/supraclavicular), frequent <strong>EBV</strong> association, and generally <strong>excellent cure rates</strong> (nodular sclerosing is the commonest subtype). <strong>Non-Hodgkin lymphoma (NHL)</strong> is a diverse group with <strong>non-contiguous</strong> spread and a much higher rate of <strong>extranodal</strong> head and neck involvement.</p>
-      <h4>3. Key NHL subtypes to know</h4>
-      <p><strong>Diffuse large B-cell lymphoma (DLBCL)</strong> — the commonest aggressive NHL; <strong>follicular</strong> — indolent; <strong>MALT (marginal zone)</strong> — arises in chronically inflamed mucosa, classically <strong>salivary glands in Sjögren syndrome</strong> and <strong>thyroid in Hashimoto thyroiditis</strong>; <strong>Burkitt</strong> — very aggressive, EBV-associated, jaw mass in the endemic form; <strong>extranodal NK/T-cell lymphoma, nasal type</strong> — a <strong>midline, destructive, angiocentric</strong> sinonasal process strongly <strong>EBV</strong>-linked (the old "lethal midline granuloma").</p>
-      <h4>4. Diagnosis — this is the neck mass where FNA is NOT enough</h4>
-      <p>Lymphoma diagnosis and subtyping depend on <strong>tissue architecture, flow cytometry, and immunohistochemistry</strong> — which an <strong>FNA cannot reliably provide</strong>. So unlike a metastatic SCC node (FNA first, never open biopsy), a mass suspicious for <strong>lymphoma requires a core needle or excisional biopsy</strong>. If FNA happens to suggest lymphoma, proceed to <strong>core/excisional biopsy</strong> for definitive classification. Send fresh tissue for flow cytometry.</p>
-      <h4>5. Staging and treatment</h4>
-      <p>Staged by the <strong>Ann Arbor system (Lugano modification)</strong> with <strong>PET-CT</strong> and, when indicated, bone-marrow evaluation; <strong>B symptoms</strong> add the "B" suffix. Treatment is <strong>systemic and non-surgical</strong>: <strong>chemotherapy ± immunotherapy</strong> (e.g., <strong>R-CHOP</strong>, with <strong>rituximab</strong> for CD20-positive B-cell disease) and/or <strong>radiation</strong>. The otolaryngologist's role is to <strong>get the right biopsy and refer</strong> — not to resect.</p>
-      <h4>6. Two head and neck scenarios that mislead</h4>
-      <p><strong>Thyroid lymphoma:</strong> a <strong>rapidly enlarging thyroid mass in an older woman with Hashimoto thyroiditis</strong> — do NOT rush to thyroidectomy; biopsy and treat with chemo/radiation. <strong>Tonsillar asymmetry:</strong> a unilaterally enlarged tonsil, especially with B symptoms, may be lymphoma — biopsy it. Recognizing these prevents unnecessary or harmful surgery.</p>
+      <p style='font-size:13px;color:#64748b;'>Every fact in this unit is tagged with its source: Cummings Otolaryngology 8th ed. (chapter, page) or a PubMed-indexed paper (PMID). Main chapter: 114 (Lymphomas Presenting in the Head and Neck, pp. 1785–1799), with the Lugano staging paper and the 2022 WHO 5th edition where Cummings is older.</p>
+
+      <h4>1. Why the otolaryngologist sees lymphoma first</h4>
+      <ul>
+        <li>Lymphoma is 5–15% of head and neck malignancies and the second most common primary head and neck malignancy after epithelial cancer. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span></li>
+        <li>Cervical nodes are involved in 70% of lymphomas at presentation; the head and neck is the second most common extranodal site; the tonsil is 71% of oropharyngeal lymphomas. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span></li>
+        <li><strong>Chemotherapy is the mainstay; surgery has no curative role.</strong> The surgeon's job is an adequate biopsy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span></li>
+        <li>Risk factors: pesticides, EBV, HIV, HTLV-1, H. pylori, hepatitis C, HHV8, autoimmune disease (Sjögren, rheumatoid arthritis); HL has a bimodal age peak (3rd decade and after 50), and prior mononucleosis triples its risk. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></li>
+      </ul>
+
+      <h4>2. Clinical presentation</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Type</th><th style='text-align:left;padding:5px;'>Typical head and neck picture</th></tr>
+        <tr><td style='padding:5px;'><strong>Classic Hodgkin</strong></td><td style='padding:5px;'>Young adult, painless cervical or supraclavicular nodes, often bulky and matted; spreads contiguously; rarely preauricular, occipital, tonsil or sinus; mediastinal nodes in over 85%; pruritus in about 25%; alcohol-induced node pain (&lt;1%) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Indolent NHL (FL, SLL)</strong></td><td style='padding:5px;'>Over 50; multiple soft, mobile, bilateral 1–2 cm nodes; axillary and inguinal nodes too; FL regresses spontaneously in up to 20%, so nodes wax and wane; SLL may show lymphocytosis and be diagnosed by blood flow cytometry <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>MALT (marginal zone)</strong></td><td style='padding:5px;'>About a third occur in the head and neck: slow swelling of the parotid or thyroid, sometimes bilateral; linked to Hashimoto and Sjögren <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787–1788]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>DLBCL</strong></td><td style='padding:5px;'>Painless cervical or supraclavicular nodes; extranodal in 15–20% (tonsil, nasopharynx, thyroid, salivary, sinus); B symptoms in about 20% of advanced cases <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Lymphoblastic / Burkitt</strong></td><td style='padding:5px;'>Children and young adults; acute presentation; lymphoblastic: young men with a mediastinal mass, airway compromise, effusions; an emergency <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796]</span></td></tr>
+      </table>
+      <p>Asymmetric tonsil enlargement and preauricular nodes are common head and neck presentations of NHL; Waldeyer ring (tonsils, tongue base, nasopharynx) is often involved. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span> B symptoms = fever over 38°C, drenching night sweats, loss of over 10% of body weight in 6 months. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span></p>
+
+      <h4>3. Biopsy and specimen handling</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Method</th><th style='text-align:left;padding:5px;'>Role</th></tr>
+        <tr><td style='padding:5px;'><strong>Excisional / incisional</strong></td><td style='padding:5px;'>Gold standard and preferred first biopsy; take the largest node, or one growing out of proportion, to catch transformation; one site is usually enough <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788–1789]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Core needle</strong></td><td style='padding:5px;'>When open biopsy is not possible: 12–16 gauge, several cores, edge and center; diagnostic in 78–95%; sensitivity 92% versus 74% for FNA in meta-analyses; open biopsy if nondiagnostic <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>FNA</strong></td><td style='padding:5px;'>Not sufficient for initial diagnosis (definitive in only 65–75% with core; subclassification 50–70%); acceptable for relapse, SLL and lymphoblastic lymphoma <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788–1789]</span></td></tr>
+      </table>
+      <ul>
+        <li>Send the specimen <strong>in saline</strong> with the history and differential, never on a dry towel or sponge, and don't hold it overnight; if processing will be delayed, put a portion in formalin to keep architecture. Crushed tissue is very hard to read. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span></li>
+        <li>Flow cytometry needs fresh cells; IHC works on frozen or fixed tissue. If histology, IHC and flow are nondiagnostic but suspicion stays high, request T-cell receptor and immunoglobulin gene rearrangement studies. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span></li>
+        <li><strong>Steroids before biopsy:</strong> usually not harmful if tissue is taken within 24–48 h, and justified for life-threatening airway compromise; withhold them for SVC syndrome until tissue is obtained, and especially when lymphoblastic lymphoma is suspected (biopsy within 1 day). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span></li>
+      </ul>
+
+      <h4>4. Staging</h4>
+      <ul>
+        <li><strong>FDG PET/CT</strong> of chest, abdomen and pelvis is the staging study of choice: sensitivity 97%, specificity 100%; it changes treatment in about a quarter of NHL and a third of HL; the surgeon can order it to save time. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span></li>
+        <li>HL and aggressive NHL (DLBCL, mantle cell, grade III FL) are FDG-avid; marginal zone, SLL, early FL and T-cell lymphomas may not be, so a negative PET does not exclude disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span></li>
+        <li>HL: Ann Arbor with Cotswolds (A/B, E, X for bulk: mediastinal widening over a third or a node over 10 cm); mediastinal mass ratio over 0.33 on chest film or 0.35 on CT is adverse. NHL: Lugano, without A/B; tonsils and Waldeyer ring count as nodal tissue. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792]</span></li>
+        <li>Bone marrow biopsy is no longer routine in HL with PET/CT <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>, and Lugano drops it for most DLBCL too <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 25113753]</span>.</li>
+      </ul>
+
+      <h4>5. Hodgkin lymphoma</h4>
+      <ul>
+        <li>Reed-Sternberg cells (germinal-center B cells) in an inflammatory background; classic HL is CD15+ CD30+; nodular lymphocyte-predominant HL is CD20+ CD45+ CD15−. Flow cytometry is often nondiagnostic. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789–1790]</span></li>
+        <li>Cure: 90–95% nonbulky stage I–II, 80% bulky I–II, 70% stage III–IV; overall survival 86.4% (SEER 2007–2013). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span></li>
+        <li>Early favorable: 2 ABVD + 20 Gy IFRT (HD10); early unfavorable: 4 ABVD + 30 Gy. Chemotherapy alone appeals to women 15–30, smokers and those with cardiac risk; bulky early disease gets combined therapy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790–1791]</span></li>
+        <li>Advanced: 6 ABVD cures about 70%; A+AVD (brentuximab) improved 6-year survival to 93.9% vs 89.4% (ECHELON-1); interim PET guides escalation or de-escalation. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1791]</span></li>
+        <li>Relapse in 10–20%: salvage chemotherapy + ASCT; brentuximab, nivolumab, pembrolizumab (PD-L1/L2 amplified at 9p24.1). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1791–1792]</span></li>
+        <li><strong>Late effects:</strong> after 15–20 years, death from second cancers and coronary disease exceeds death from HL; head and neck second cancers are common (pharynx, mouth, salivary RR 5.1; larynx and sinonasal 3.0; thyroid 3.1). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792]</span></li>
+      </ul>
+
+      <h4>6. Non-Hodgkin lymphoma</h4>
+      <ul>
+        <li><strong>DLBCL:</strong> most common NHL and most common primary extranodal head and neck lymphoma. Revised IPI factors: age over 60, ECOG ≥2, stage III–IV, more than one extranodal site, raised LDH. ABC subtype and MYC + BCL2/BCL6 ("double hit") do worse. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792–1793]</span></li>
+        <li>Limited stage: 4–6 R-CHOP, radiation guided by interim PET; advanced: 6 R-CHOP; pola-R-CHP improved 2-year PFS (76.7% vs 70.2%). About 40% relapse or are refractory; CAR-T (axi-cel, tisa-cel, liso-cel) gives durable remission in about 30%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1793–1794]</span></li>
+        <li><strong>Indolent (FL, SLL):</strong> excise the largest or a necrotic node to catch transformation (B symptoms, high LDH or calcium, necrosis, one node growing fast); not curable; watch-and-wait for asymptomatic low-volume disease, otherwise rituximab ± bendamustine. FLIPI: age ≥60, stage III–IV, over 4 nodal areas, high LDH, Hb under 12. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1794–1795]</span></li>
+        <li><strong>Mantle cell:</strong> older men, neck nodes and tonsils; intensive chemoimmunotherapy ± ASCT; BTK inhibitors and CAR-T for relapse. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796]</span></li>
+        <li><strong>Burkitt and lymphoblastic:</strong> emergent oncology referral; leukemia-type chemotherapy with intrathecal CNS prophylaxis; high tumor lysis risk. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796]</span></li>
+      </ul>
+      <p style='font-size:13px;color:#64748b;'>Source notes: Ch. 114 lists the 2016 WHO classification; a 5th edition (2022) has since reorganized entities and renamed some <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 35732829]</span>. Ch. 114 says DLBCL staging needs bilateral marrow biopsies (p. 1792), but the Lugano criteria no longer require routine marrow biopsy for most DLBCL; this unit follows Lugano.</p>
+
+      <h4>7. Extranodal head and neck lymphomas</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Site</th><th style='text-align:left;padding:5px;'>Histology and key facts</th><th style='text-align:left;padding:5px;'>Treatment</th></tr>
+        <tr><td style='padding:5px;'><strong>Waldeyer ring</strong></td><td style='padding:5px;'>Over half of extranodal head and neck lymphomas; tonsil > nasopharynx; DLBCL 65–85%; GI involvement in 20–30%, mostly at relapse <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1799]</span></td><td style='padding:5px;'>As nodal disease; R-CHOP + ≤40 Gy RT; relatively favorable prognosis <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1799]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Thyroid</strong></td><td style='padding:5px;'>&lt;5% of thyroid cancers; older women with Hashimoto (risk 70–80×; present in 90%); DLBCL 60–70%, MALT 10–20%, mixed in up to a third; DLBCL grows fast, MALT slowly; a third have compressive symptoms <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796–1797]</span></td><td style='padding:5px;'>Open biopsy preferred; DLBCL: R-CHOP ± IFRT, no role for surgery; MALT stage IE–IIE: IFRT 24–30 Gy, PFS 95–100%; PET not for MALT staging <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Salivary</strong></td><td style='padding:5px;'>&lt;2% of salivary cancers; parotid most; MALT 60–70%, DLBCL 20–30%; Sjögren, hepatitis C; a third multiglandular <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797]</span></td><td style='padding:5px;'>MALT: IFRT (24 Gy becoming standard); relapse in at least a third, so lifelong follow-up <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797–1798]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Sinonasal DLBCL</strong></td><td style='padding:5px;'>Western patients; older men; sinuses (mostly maxillary) without nasal involvement; orbital invasion <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></td><td style='padding:5px;'>R-CHOP ± IFRT; <strong>CNS prophylaxis</strong> (intrathecal methotrexate or cytarabine) because of CNS relapse risk <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>NK/T-cell, nasal type</strong></td><td style='padding:5px;'>Asian and South American patients; young to middle-aged men; nasal mass, epistaxis, palatal destruction, facial swelling; angiocentric necrosis (formerly "lethal midline granuloma"); EBV in virtually all (EBER), CD56+; plasma EBV DNA tracks disease; over 80% stage I–IIE <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></td><td style='padding:5px;'>Radiation alone relapses in 50%; chemoradiation (e.g. SMILE, VIPD); L-asparaginase regimens; 40–50% disease-free at 5 years; no routine CNS prophylaxis <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798–1799]</span></td></tr>
+      </table>
+
+      <h4>Sources</h4>
+      <ul style='font-size:13px;'>
+        <li>Cummings Otolaryngology 8e, Ch. 114 Lymphomas Presenting in the Head and Neck (Hussain, Cossyleon, Rao), pp. 1785–1799, including Tables 114.1–114.2.</li>
+        <li>PMID 25113753 — Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol, 2014. PET/CT staging, marrow biopsy.</li>
+        <li>PMID 35732829 — Alaggio R et al. The 5th edition of the WHO Classification of Haematolymphoid Tumours: Lymphoid Neoplasms. Leukemia, 2022. Updated classification.</li>
+      </ul>
     `,
     keyPoints: [
+      { category: "The surgeon's role", items: [
+        "Surgery does not cure lymphoma; chemotherapy is the mainstay. Your job is enough tissue: excisional or incisional biopsy of the largest or fastest-growing node.",
+        "Send in saline with the history, never dry; formalin portion only if processing is delayed. FNA alone is not enough for a first diagnosis."
+      ]},
       { category: "Presentation", items: [
-        "2nd most common H&N malignancy after SCC; painless rubbery (often multiple) nodes + B symptoms (fever, night sweats, >10% weight loss).",
-        "Nodal (cervical/supraclavicular) or extranodal; Waldeyer's ring (tonsil/nasopharynx/tongue base) = commonest extranodal H&N site."
+        "HL: young adult, contiguous cervical/supraclavicular nodes, mediastinum >85%, pruritus 25%. NHL: Waldeyer ring, asymmetric tonsil, preauricular nodes.",
+        "Lymphoblastic and Burkitt: emergencies; no steroids before tissue in suspected lymphoblastic lymphoma."
       ]},
-      { category: "Hodgkin vs NHL", items: [
-        "Hodgkin: Reed–Sternberg cells, bimodal age, contiguous spread, EBV, excellent cure; nodular sclerosing commonest.",
-        "NHL: diverse, non-contiguous, more extranodal — DLBCL (aggressive), follicular (indolent), MALT, Burkitt, NK/T nasal."
+      { category: "Staging", items: [
+        "PET/CT is the staging study of choice; marginal zone, SLL and early FL may be PET-negative.",
+        "HL: Ann Arbor-Cotswolds with A/B and X (bulk). NHL: Lugano, no A/B; Waldeyer ring counts as nodal."
       ]},
-      { category: "Diagnosis", items: [
-        "Needs architecture + flow cytometry + IHC → CORE or EXCISIONAL biopsy, NOT FNA (opposite of SCC node).",
-        "Send fresh tissue for flow cytometry; if FNA suggests lymphoma, proceed to core/excisional biopsy."
+      { category: "Treatment", items: [
+        "HL cure 70–95% by stage (ABVD ± IFRT, A+AVD); watch for second head and neck cancers and heart disease decades later.",
+        "DLBCL: R-CHOP ± RT, CAR-T for relapse; indolent NHL: not curable, watch-and-wait or rituximab-based."
       ]},
-      { category: "Associations / staging / Rx", items: [
-        "MALT: Sjögren (salivary), Hashimoto (thyroid); NK/T nasal & Burkitt: EBV. Thyroid lymphoma: rapidly growing mass in Hashimoto — biopsy, don't resect.",
-        "Ann Arbor/Lugano + PET-CT (± marrow); treat systemically — chemo ± immunotherapy (R-CHOP, rituximab for CD20+) ± RT. ENT role: biopsy and refer."
+      { category: "Extranodal sites", items: [
+        "Thyroid (Hashimoto) and salivary (Sjögren) MALT: low-dose IFRT; salivary MALT relapses in a third. Thyroid and Waldeyer ring are mostly DLBCL.",
+        "Sinonasal DLBCL needs CNS prophylaxis; NK/T nasal type is EBV+, CD56+, destructive, treated with chemoradiation."
       ]}
     ],
     slides: [
-      { title: "Chapter 114 · Lymphomas of the Head and Neck", subtitle: "Cummings 8e · Chapter 114", body: "<p style='font-size:18px;line-height:1.55;'>Second only to SCC — painless rubbery nodes with B symptoms. The one neck mass that needs a core/excisional biopsy, not FNA.</p>" },
-      { title: "Presentation", body: "<ul><li>Painless, rubbery, often multiple nodes.</li><li>B symptoms: fever, night sweats, >10% weight loss.</li><li>Nodal (cervical/supraclavicular) or extranodal.</li><li>Waldeyer's ring = commonest extranodal H&N site.</li></ul>" },
-      { title: "Hodgkin lymphoma", body: "<ul><li>Reed–Sternberg cells.</li><li>Bimodal age; contiguous spread.</li><li>EBV-associated; excellent cure.</li><li>Nodular sclerosing commonest.</li></ul>" },
-      { title: "Non-Hodgkin — the subtypes", body: "<ul><li>DLBCL — commonest aggressive.</li><li>Follicular — indolent.</li><li>MALT — Sjögren (salivary), Hashimoto (thyroid).</li><li>Burkitt — EBV, jaw (endemic).</li><li>NK/T nasal — midline destructive, EBV.</li></ul>" },
-      { title: "Diagnosis — NOT FNA", body: "<ul><li>Needs architecture + flow cytometry + IHC.</li><li>FNA can't subtype reliably.</li><li><strong>Core or excisional biopsy</strong> (opposite of an SCC node).</li><li>Send fresh tissue for flow cytometry.</li></ul>" },
-      { title: "NK/T nasal type", body: "<ul><li>Midline, destructive, angiocentric sinonasal lesion.</li><li>Strongly EBV-associated.</li><li>Formerly 'lethal midline granuloma'.</li></ul>" },
-      { title: "Staging", body: "<ul><li>Ann Arbor (Lugano modification).</li><li>PET-CT ± bone marrow.</li><li>'B' suffix for B symptoms.</li></ul>" },
-      { title: "Treatment", body: "<ul><li>Systemic / non-surgical.</li><li>Chemo ± immunotherapy: R-CHOP; rituximab for CD20+ B-cell.</li><li>± Radiation.</li><li>ENT role: biopsy and refer.</li></ul>" },
-      { title: "Scenarios that mislead", body: "<ul><li>Thyroid lymphoma: rapidly enlarging mass in Hashimoto (older woman) — biopsy, don't resect.</li><li>Unilateral tonsil enlargement + B symptoms — biopsy.</li></ul>" },
-      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Lymphoma is 2nd to SCC: painless rubbery nodes + B symptoms, nodal or extranodal (Waldeyer's ring).</li><li>It needs core/excisional biopsy with flow cytometry — NOT FNA.</li><li>Treat systemically (chemo ± immunotherapy ± RT); MALT↔Sjögren/Hashimoto, NK/T nasal & Burkitt↔EBV; thyroid lymphoma — biopsy, don't operate.</li></ol>" }
+      { title: "Lymphomas Presenting in the Head and Neck", subtitle: "📚 Vol. 2 · Neck · Cummings 8e Ch. 114", body: "<p style='font-size:18px;line-height:1.55;'>Lymphoma is cured by chemotherapy, not surgery. The surgeon's job is the right biopsy, handled the right way.</p>" },
+      { title: "Who and where", body: "<ul><li>5–15% of head and neck cancers.</li><li>Neck nodes involved in 70% at presentation.</li><li>Head and neck = 2nd extranodal site; tonsil 71% of oropharyngeal lymphoma.</li><li>Sjögren, Hashimoto, EBV, HIV raise risk.</li></ul>" },
+      { title: "Hodgkin vs non-Hodgkin", body: "<ul><li>HL: young adult, contiguous spread, mediastinum, pruritus.</li><li>NHL: Waldeyer ring, preauricular, extranodal.</li><li>Indolent: bilateral mobile nodes that wax and wane.</li><li>MALT: slow parotid or thyroid swelling.</li></ul>" },
+      { title: "The biopsy", body: "<ul><li>Excisional/incisional = gold standard.</li><li>Core 12–16 G if open not possible.</li><li>FNA not enough for a first diagnosis.</li><li>Largest or fastest-growing node.</li></ul>" },
+      { title: "Specimen handling", body: "<ul><li>In saline, with history and differential.</li><li>Never dry towel, never overnight.</li><li>Formalin portion only if delayed.</li><li>Flow cytometry needs fresh cells.</li></ul>" },
+      { title: "Steroids and emergencies", body: "<ul><li>Steroids OK if tissue within 24–48 h, or for airway threat.</li><li>Not for SVC syndrome before biopsy.</li><li>Suspected lymphoblastic: tissue within a day, no steroids.</li><li>Burkitt/lymphoblastic: emergent oncology.</li></ul>" },
+      { title: "Staging", body: "<ul><li>PET/CT: 97% sensitive, 100% specific.</li><li>Not avid: MZL, SLL, early FL, T-cell.</li><li>HL: Ann Arbor-Cotswolds; NHL: Lugano.</li><li>Marrow biopsy no longer routine.</li></ul>" },
+      { title: "Hodgkin treatment", body: "<ul><li>Cure 90–95% / 80% / 70% by stage.</li><li>ABVD ± IFRT; A+AVD for advanced.</li><li>Relapse: ASCT, brentuximab, PD-1 inhibitors.</li><li>Late second cancers and heart disease.</li></ul>" },
+      { title: "DLBCL and indolent NHL", body: "<ul><li>DLBCL: R-CHOP ± RT; CAR-T for relapse.</li><li>Double hit and ABC do worse.</li><li>Indolent: not curable; watch or rituximab-based.</li><li>Biopsy the necrotic or fast node for transformation.</li></ul>" },
+      { title: "Thyroid and salivary", body: "<ul><li>Thyroid: Hashimoto, DLBCL 60–70%, MALT 10–20%.</li><li>Salivary: Sjögren, MALT 60–70%.</li><li>MALT: IFRT 24–30 Gy.</li><li>Salivary MALT relapses in a third.</li></ul>" },
+      { title: "Sinonasal and Waldeyer ring", body: "<ul><li>Western sinonasal = DLBCL → CNS prophylaxis.</li><li>NK/T nasal type: EBV+, CD56+, necrosis, chemoradiation.</li><li>Waldeyer ring: DLBCL 65–85%, tonsil first.</li><li>Check the GI tract in Waldeyer ring lymphoma.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>The surgeon diagnoses, chemotherapy cures: take an open biopsy and send it fresh in saline.</li><li>Stage with PET/CT and remember which lymphomas hide from it.</li><li>Know the site: thyroid and salivary MALT get radiation; sinonasal DLBCL needs CNS prophylaxis.</li></ol>" }
     ],
     anatomy: [
-      { title: "Waldeyer's ring", body: "<ul><li>The ring of lymphoid tissue: palatine tonsils, nasopharyngeal adenoid, lingual tonsil (tongue base), and tubal tonsils.</li><li>The most common extranodal head and neck site for lymphoma.</li></ul>" },
-      { title: "Cervical/supraclavicular nodal chains", body: "<ul><li>Hodgkin disease favors contiguous cervical and supraclavicular nodes; non-Hodgkin disease spreads non-contiguously and involves extranodal sites more often.</li></ul>" }
+      { title: "Waldeyer ring", body: "<ul><li>Palatine tonsils, tongue base and nasopharynx; the tonsil is the most common site, then the nasopharynx. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1799]</span></li><li>In NHL staging, tonsils and Waldeyer ring count as nodal tissue. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792]</span></li><li>Waldeyer ring lymphoma spreads to the GI tract in 20–30%, mostly found at relapse. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1799]</span></li></ul>" },
+      { title: "Nodal patterns", body: "<ul><li>HL spreads to contiguous node groups and rarely involves preauricular or occipital nodes. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></li><li>Infraclavicular disease with bulky supraclavicular nodes is common in HL, rare in NHL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></li><li>Preauricular nodes and asymmetric tonsils are common NHL presentations. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span></li></ul>" },
+      { title: "Sinonasal tract", body: "<ul><li>Sinonasal DLBCL involves the sinuses (mostly maxillary) without the nasal cavity and often the orbit. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></li><li>NK/T-cell lymphoma starts in the nasal cavity, invades vessels and destroys the palate. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></li><li>The closeness of the CNS explains the CNS relapse risk of sinonasal DLBCL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span></li></ul>" }
     ],
+    images: {
+      anatomy: [
+        { svg: "lymphomaHNPathway", caption: "Suspected head and neck lymphoma: biopsy, specimen handling and staging, with the typical histology at each extranodal site (schematic)", credit: "Diagram · ENT Academy (content from Cummings 8e Ch. 114)" }
+      ]
+    },
     pearls: [
-      "Lymphoma is the second most common head and neck malignancy after squamous cell carcinoma and classically presents with painless, rubbery lymphadenopathy and B symptoms — fever, drenching night sweats, and weight loss over 10%.",
-      "Waldeyer's ring (palatine tonsil, nasopharynx, tongue base) is the most common extranodal head and neck site for lymphoma, so unexplained unilateral tonsillar enlargement — especially with B symptoms — warrants biopsy.",
-      "Unlike a metastatic squamous cell carcinoma node (which is sampled by FNA, never open biopsy), lymphoma requires a core needle or excisional biopsy because diagnosis and subtyping depend on tissue architecture, flow cytometry, and immunohistochemistry that FNA cannot provide.",
-      "Hodgkin lymphoma features Reed–Sternberg cells, a bimodal age distribution, contiguous nodal spread, frequent EBV association, and excellent cure rates, with nodular sclerosing the commonest subtype.",
-      "MALT (marginal-zone) lymphoma arises in chronically inflamed mucosa — classically the salivary glands in Sjögren syndrome and the thyroid in Hashimoto thyroiditis; extranodal NK/T-cell lymphoma, nasal type is a midline, destructive, angiocentric, EBV-associated process.",
-      "Lymphoma treatment is systemic and non-surgical — chemotherapy with immunotherapy (R-CHOP, rituximab for CD20-positive disease) and/or radiation — so a rapidly enlarging thyroid mass in an older woman with Hashimoto should be biopsied and referred, not resected."
+      "In suspected lymphoma your operation is a diagnostic one: take the largest or fastest-growing node whole, because a crushed or scanty specimen can delay treatment for weeks.",
+      "Send the node in saline straight to pathology with your differential; a dry towel, an overnight fridge or a jar of formalin can cost the flow cytometry.",
+      "An FNA that says 'lymphoid' is not a diagnosis; for a new lymphoma you need an open or core biopsy.",
+      "Don't give steroids before the biopsy when lymphoblastic lymphoma is possible; get tissue within a day unless the airway is in danger.",
+      "A negative PET does not clear an indolent or MALT lymphoma, because many of them are not FDG-avid.",
+      "A rapidly growing thyroid mass in an older woman with Hashimoto thyroiditis is thyroid lymphoma until proven otherwise, and it is diagnosed with an open biopsy, not a thyroidectomy.",
+      "A destructive nasal or palatal lesion with necrosis in a young man is NK/T-cell lymphoma until proven otherwise; ask for EBER and CD56 and expect to need several biopsies.",
+      "Hodgkin survivors who had neck or mediastinal radiation carry a several-fold risk of head and neck and thyroid cancers for decades; keep looking at them."
     ],
     flashcards: [
-      { q: "How does lymphoma typically present in the head and neck, and how common is it?", a: "It is the second most common head and neck malignancy after squamous cell carcinoma. It presents as painless, rubbery, frequently multiple lymphadenopathy, often with B symptoms — fever, drenching night sweats, and unexplained weight loss greater than 10%. Disease can be nodal (cervical/supraclavicular) or extranodal, with Waldeyer's ring the commonest extranodal site." },
-      { q: "Why must a mass suspicious for lymphoma be biopsied by core/excisional technique rather than FNA?", a: "Because diagnosing and subtyping lymphoma depends on tissue architecture, flow cytometry, and immunohistochemistry, which FNA cannot reliably provide. This is the key exception to the 'FNA-first, never open biopsy' rule used for metastatic SCC nodes — lymphoma needs a core needle or excisional biopsy, with fresh tissue sent for flow cytometry." },
-      { q: "What distinguishes Hodgkin from non-Hodgkin lymphoma?", a: "Hodgkin lymphoma has Reed–Sternberg cells, a bimodal age distribution, contiguous nodal spread (cervical/supraclavicular), frequent EBV association, and excellent cure rates (nodular sclerosing commonest). Non-Hodgkin lymphoma is a diverse group with non-contiguous spread and much more frequent extranodal head and neck involvement." },
-      { q: "Name the key non-Hodgkin subtypes relevant to the head and neck.", a: "Diffuse large B-cell lymphoma (commonest aggressive), follicular (indolent), MALT/marginal-zone (Sjögren salivary glands, Hashimoto thyroid), Burkitt (very aggressive, EBV-associated, jaw in endemic form), and extranodal NK/T-cell lymphoma nasal type (midline destructive angiocentric, EBV-linked)." },
-      { q: "What are the disease associations of MALT lymphoma and NK/T-cell nasal lymphoma?", a: "MALT (marginal-zone) lymphoma arises from chronically inflamed mucosa — classically salivary glands in Sjögren syndrome and thyroid in Hashimoto thyroiditis (and gastric MALT with H. pylori). NK/T-cell lymphoma, nasal type is a midline, destructive, angiocentric sinonasal process strongly associated with EBV." },
-      { q: "How is head and neck lymphoma staged and treated?", a: "Staged with the Ann Arbor system (Lugano modification) using PET-CT and, when indicated, bone-marrow evaluation, with a 'B' suffix for B symptoms. Treatment is systemic and non-surgical: chemotherapy with immunotherapy (e.g., R-CHOP; rituximab for CD20-positive B-cell disease) and/or radiation. The otolaryngologist's job is to obtain the correct biopsy and refer." },
-      { q: "A 68-year-old woman with Hashimoto thyroiditis develops a rapidly enlarging thyroid mass. What should you suspect and do?", a: "Primary thyroid lymphoma (usually arising in a background of Hashimoto). Do not rush to thyroidectomy; obtain a core/excisional biopsy with flow cytometry and refer for systemic chemotherapy and/or radiation, as the disease is treated non-surgically." }
+      { q: "What fraction of head and neck malignancies are lymphomas?", a: "About 5–15%; lymphoma is the second most common primary head and neck malignancy after epithelial cancer. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span>" },
+      { q: "How often are cervical nodes involved at presentation?", a: "In about 70% of lymphomas; the head and neck is the second most common extranodal site. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span>" },
+      { q: "What is the role of surgery in lymphoma?", a: "Diagnostic only; chemotherapy is the mainstay and surgery has no curative role. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span>" },
+      { q: "Give three features of classic Hodgkin lymphoma presentation.", a: "Young adult with painless cervical or supraclavicular nodes spreading contiguously, mediastinal nodes in over 85%, and generalized pruritus in about 25%. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span>" },
+      { q: "Which nodes and sites does HL rarely involve?", a: "Preauricular and occipital nodes and extranodal sites such as the tonsil or sinus. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span>" },
+      { q: "Why may a patient with follicular lymphoma report nodes that come and go?", a: "Spontaneous regression occurs in up to 20% of FL, so nodes wax and wane, sometimes for years. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span>" },
+      { q: "Which autoimmune diseases are linked to head and neck MALT lymphoma?", a: "Hashimoto thyroiditis and Sjögren syndrome, among others; MALT may precede the autoimmune diagnosis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span>" },
+      { q: "Which node should be biopsied in suspected lymphoma?", a: "The largest node, or one growing out of proportion to the others, to exclude transformation; one site is usually enough. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span>" },
+      { q: "How should a lymphoma specimen be sent?", a: "In saline with the clinical history and differential, not on a dry towel or sponge and not held overnight; a portion in formalin only if processing will be delayed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span>" },
+      { q: "When is FNA acceptable in lymphoma?", a: "For relapsed disease, SLL and lymphoblastic lymphoma; it is not sufficient for most initial diagnoses. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788–1789]</span>" },
+      { q: "Compare the sensitivity of core biopsy and FNA for lymphoma.", a: "Core needle biopsy 92% versus FNA 74% in meta-analyses; use a 12–16 gauge needle and several cores. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span>" },
+      { q: "When may steroids be given before a lymphoma biopsy?", a: "For life-threatening airway compromise, and they rarely spoil the diagnosis if tissue is taken within 24–48 h; not for SVC syndrome alone, and not when lymphoblastic lymphoma is suspected. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span>" },
+      { q: "What is the immunophenotype of classic HL versus nodular lymphocyte-predominant HL?", a: "Classic: Reed-Sternberg cells CD15+ CD30+. NLPHL: CD20+ CD45+ CD15−. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789–1790]</span>" },
+      { q: "What defines bulky disease in HL staging?", a: "Mediastinal widening over one third, or a nodal mass over 10 cm (suffix X); a mediastinal mass ratio over 0.33 on chest film or 0.35 on CT is adverse. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { q: "What is the staging study of choice for lymphoma?", a: "FDG PET/CT, with 97% sensitivity and 100% specificity for initial staging. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { q: "Which lymphomas may be PET-negative?", a: "Marginal zone (including MALT), SLL, early follicular, and cutaneous and peripheral T-cell lymphomas. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { q: "Is bone marrow biopsy still routine for staging HL and DLBCL?", a: "No: not for HL with PET/CT, and Lugano drops it for most DLBCL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 25113753]</span>" },
+      { q: "What are the cure rates of HL by stage?", a: "90–95% nonbulky stage I–II, 80% bulky I–II, 70% stage III–IV. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { q: "What did HD10 show for early favorable HL?", a: "2 cycles of ABVD plus 20 Gy IFRT was as effective as and less toxic than 4 ABVD plus 30 Gy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { q: "Which late effects dominate 15–20 years after HL treatment?", a: "Second cancers (including pharynx, mouth, salivary, larynx, thyroid) and coronary disease, which then cause more deaths than HL itself. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792]</span>" },
+      { q: "List the IPI risk factors for DLBCL.", a: "Age over 60, ECOG ≥2, stage III–IV, more than one extranodal site, and raised LDH. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1793]</span>" },
+      { q: "What is 'double-hit' lymphoma?", a: "High-grade B-cell lymphoma with MYC and BCL2 and/or BCL6 rearrangements, with a poor prognosis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1793]</span>" },
+      { q: "What signs suggest transformation of an indolent lymphoma?", a: "B symptoms, high LDH or calcium, a necrotic node on CT, or one node growing rapidly among stable ones. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1794]</span>" },
+      { q: "Which lymphomas need emergent oncology referral?", a: "Burkitt and lymphoblastic lymphoma; they need leukemia-type chemotherapy with CNS prophylaxis and tumor lysis precautions. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796]</span>" },
+      { q: "What is the main histology and setting of primary thyroid lymphoma?", a: "DLBCL 60–70% and MALT 10–20%, mostly in older women with Hashimoto thyroiditis, which raises the risk 70–80-fold. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796]</span>" },
+      { q: "How is stage IE thyroid MALT lymphoma treated?", a: "Involved-field radiation (30 Gy, with 24 Gy now as effective), giving PFS and OS of 95–100%; surgery is not needed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797]</span>" },
+      { q: "What is distinctive about salivary MALT lymphoma follow-up?", a: "Relapse occurs in at least a third, often late and in other glands, so lifelong follow-up is needed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797–1798]</span>" },
+      { q: "Why do patients with sinonasal DLBCL get CNS prophylaxis?", a: "The nearby CNS gives a higher risk of leptomeningeal spread and CNS relapse; intrathecal methotrexate or cytarabine is used. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span>" },
+      { q: "Which markers confirm extranodal NK/T-cell lymphoma, nasal type?", a: "EBV (EBER in situ hybridization) in virtually all cases and CD56; plasma EBV DNA tracks disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span>" },
+      { q: "Which histology dominates Waldeyer ring lymphoma and which other site should be checked?", a: "DLBCL in 65–85%; the GI tract is involved in 20–30%, mostly at relapse. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1799]</span>" }
     ],
     quiz: [
-      { stem: "A mass is suspected to be lymphoma. What is the correct tissue-diagnosis step?",
-        options: ["FNA only", "Core needle or excisional biopsy (with flow cytometry)", "Observation", "Open biopsy is contraindicated"],
-        correct: 1, explanation: "Lymphoma needs architecture, flow cytometry, and IHC, so a core or excisional biopsy is required — the opposite of the FNA-first rule for SCC nodes. FNA alone (option 0) cannot subtype lymphoma; observation (option 2) delays diagnosis; and open biopsy is actually preferred here, not contraindicated (option 3)." },
-      { stem: "Reed–Sternberg cells, bimodal age, and contiguous cervical/supraclavicular nodal spread define:",
-        options: ["Diffuse large B-cell lymphoma", "Hodgkin lymphoma", "Burkitt lymphoma", "MALT lymphoma"],
-        correct: 1, explanation: "Reed–Sternberg cells with bimodal age and contiguous spread are hallmarks of Hodgkin lymphoma. DLBCL (option 0) and Burkitt (option 2) are aggressive NHLs without Reed–Sternberg cells, and MALT (option 3) is an indolent extranodal marginal-zone NHL." },
-      { stem: "A midline, destructive, angiocentric sinonasal lymphoma strongly associated with EBV is:",
-        options: ["Follicular lymphoma", "Extranodal NK/T-cell lymphoma, nasal type", "Hodgkin lymphoma", "MALT lymphoma"],
-        correct: 1, explanation: "Extranodal NK/T-cell lymphoma, nasal type (formerly 'lethal midline granuloma') is midline, destructive, angiocentric, and EBV-associated. Follicular (option 0), Hodgkin (option 2), and MALT (option 3) do not produce this midline destructive sinonasal picture." },
-      { stem: "MALT lymphoma of the salivary glands is classically associated with:",
-        options: ["Diabetes", "Sjögren syndrome", "Hypertension", "Gout"],
-        correct: 1, explanation: "Salivary MALT lymphoma arises in the chronically inflamed glands of Sjögren syndrome (thyroid MALT arises in Hashimoto; gastric MALT with H. pylori). Diabetes, hypertension, and gout (options 0,2,3) are not MALT associations." },
-      { stem: "What is the correct treatment framework for head and neck lymphoma?",
-        options: ["Wide surgical resection with neck dissection", "Systemic chemotherapy ± immunotherapy and/or radiation; ENT role is biopsy and refer", "Observation alone", "Embolization"],
-        correct: 1, explanation: "Lymphoma is treated systemically with chemotherapy ± immunotherapy (R-CHOP, rituximab for CD20+) and/or radiation; the otolaryngologist obtains the diagnostic biopsy and refers. Surgical resection/neck dissection (option 0), observation (option 2), and embolization (option 3) are not the treatment." },
-      { stem: "A rapidly enlarging thyroid mass in a 70-year-old woman with Hashimoto thyroiditis should prompt:",
-        options: ["Immediate total thyroidectomy", "Biopsy to exclude primary thyroid lymphoma, then non-surgical treatment", "Radioactive iodine", "Reassurance"],
-        correct: 1, explanation: "This is the classic presentation of primary thyroid lymphoma; biopsy (core/excisional with flow cytometry) and treat with chemo/radiation rather than operating. Immediate thyroidectomy (option 0) and radioiodine (option 2) are wrong, and reassurance (option 3) is unsafe for a rapidly growing mass." }
+      { stem: "A 58-year-old has a 3 cm firm level II node; FNA shows an atypical lymphoid population. The best next step is:",
+        options: ["Repeat FNA", "Excisional biopsy of the node sent fresh in saline", "Neck dissection", "Empiric steroids"],
+        correct: 1, explanation: "FNA is not sufficient for an initial lymphoma diagnosis; an excisional or incisional biopsy sent in saline allows architecture, IHC and flow cytometry. Neck dissection has no role, and steroids can obscure the diagnosis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788–1789]</span>" },
+      { stem: "During an excisional biopsy for suspected lymphoma, the specimen should be:",
+        options: ["Placed entirely in formalin", "Wrapped in a dry gauze for transport", "Sent in saline promptly with the clinical history", "Kept in the fridge overnight"],
+        correct: 2, explanation: "Specimens go to pathology in saline with history and differential; dry gauze and overnight holding damage cells, and formalin is only for a portion when processing is delayed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1788]</span>" },
+      { stem: "A 22-year-old with cervical nodes and a large mediastinal mass has severe stridor at rest. Regarding steroids before biopsy:",
+        options: ["Never give steroids before tissue", "Steroids are justified for life-threatening airway compromise", "Steroids are indicated for SVC syndrome alone", "Steroids improve diagnostic yield"],
+        correct: 1, explanation: "Prebiopsy steroids are justified for severe, life-threatening airway compromise; they should be withheld for SVC syndrome alone and when lymphoblastic lymphoma is suspected if the airway allows. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span>" },
+      { stem: "Which feature most favors classic Hodgkin lymphoma over NHL in a neck presentation?",
+        options: ["Asymmetric tonsil enlargement", "Preauricular node", "Contiguous cervical and mediastinal nodes with pruritus", "Waldeyer ring mass"],
+        correct: 2, explanation: "HL spreads contiguously with mediastinal disease in over 85% and pruritus in about 25%; tonsil, preauricular and Waldeyer ring involvement favor NHL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span>" },
+      { stem: "A patient with salivary MALT lymphoma has a negative FDG PET/CT apart from the parotid mass. What is true?",
+        options: ["PET proves localized disease", "Marginal zone lymphomas may not be FDG-avid, so a negative PET doesn't exclude disease", "MALT is always strongly avid", "PET replaces biopsy"],
+        correct: 1, explanation: "Marginal zone (MALT), SLL and early FL may not take up FDG, so a negative PET does not mean absence of disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1790]</span>" },
+      { stem: "An older woman with long-standing Hashimoto thyroiditis has a rapidly enlarging thyroid mass with dysphagia. The most likely diagnosis and best biopsy are:",
+        options: ["Anaplastic carcinoma; thyroidectomy", "Thyroid lymphoma (DLBCL); open biopsy", "Multinodular goiter; observation", "Papillary carcinoma; FNA only"],
+        correct: 1, explanation: "Hashimoto raises thyroid lymphoma risk 70–80-fold; DLBCL grows rapidly; open biopsy is preferred because MALT and DLBCL often coexist, and surgery has no therapeutic role. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796–1797]</span>" },
+      { stem: "Stage IE MALT lymphoma of the thyroid is best treated with:",
+        options: ["Total thyroidectomy", "Six cycles of R-CHOP", "Involved-field radiation about 24–30 Gy", "Radioactive iodine"],
+        correct: 2, explanation: "Early thyroid MALT is treated with IFRT, with PFS and OS of 95–100%; 24 Gy is as effective as higher doses. Systemic therapy is for advanced or relapsed disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1797]</span>" },
+      { stem: "A man has DLBCL confined to the maxillary sinus. In addition to R-CHOP ± IFRT, he should receive:",
+        options: ["Prophylactic neck dissection", "CNS prophylaxis with intrathecal chemotherapy", "Radioactive iodine", "Nothing further"],
+        correct: 1, explanation: "Sinonasal DLBCL carries a higher risk of leptomeningeal spread and CNS relapse, so intrathecal methotrexate or cytarabine prophylaxis is recommended. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span>" },
+      { stem: "A young man from East Asia has nasal obstruction, epistaxis and a necrotic palatal perforation. Biopsies show necrosis. Which test is most helpful?",
+        options: ["ANCA", "EBER in situ hybridization and CD56", "p16", "Thyroglobulin"],
+        correct: 1, explanation: "Extranodal NK/T-cell lymphoma, nasal type is EBV-positive in virtually all cases and CD56-positive; necrosis often means repeated biopsies. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span>" },
+      { stem: "Which treatment is most effective for localized NK/T-cell lymphoma, nasal type?",
+        options: ["Surgery alone", "Radiation alone", "Combined chemotherapy and radiation", "Observation"],
+        correct: 2, explanation: "Radiation alone has a 50% relapse rate; chemoradiation (e.g. SMILE or VIPD-based) is the most effective approach. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1785]</span>" },
+      { stem: "A patient with follicular lymphoma has stable bilateral neck nodes but one node has grown quickly and is necrotic on CT. You should:",
+        options: ["Biopsy the smallest node", "Excise the fast-growing node (and a nonnecrotic one)", "Observe", "FNA any node"],
+        correct: 1, explanation: "Discordant growth and necrosis suggest transformation; excise that node, and sample a nonnecrotic node too because necrotic tissue may yield no viable cells. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1794]</span>" },
+      { stem: "Which statement about Hodgkin lymphoma survivors is correct?",
+        options: ["Risk of second cancers disappears after 5 years", "After 15–20 years, second cancers and coronary disease cause more deaths than HL", "Radiation lowers thyroid cancer risk", "Head and neck second cancers are rare"],
+        correct: 1, explanation: "Late deaths from second malignancies and coronary disease exceed HL deaths after 15–20 years; head and neck and thyroid second cancers are increased several-fold. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1792]</span>" }
     ],
     signs: [
-      { name: "B symptoms", category: "clinical", description: "Fever, drenching night sweats, and unexplained weight loss over 10%.", implication: "Systemic lymphoma activity — add the 'B' stage suffix; biopsy and stage." },
-      { name: "Painless rubbery adenopathy", category: "clinical", description: "Non-tender, firm-but-rubbery, often multiple nodes.", implication: "Suggests lymphoma — core/excisional biopsy, not FNA." },
-      { name: "Unilateral tonsillar enlargement", category: "clinical", description: "Asymmetric tonsil, especially with B symptoms.", implication: "Possible Waldeyer-ring lymphoma — biopsy." },
-      { name: "Rapidly enlarging thyroid in Hashimoto", category: "clinical", description: "Fast-growing thyroid mass in an older woman with autoimmune thyroiditis.", implication: "Suspect primary thyroid lymphoma — biopsy, do not resect." },
-      { name: "Midline destructive nasal lesion", category: "clinical", description: "Progressive midface/sinonasal destruction.", implication: "Consider NK/T-cell lymphoma nasal type (EBV) — biopsy." }
+      { name: "Alcohol-induced node pain", category: "clinical", description: "Pain in involved lymph nodes after drinking alcohol.", implication: "Rare (<1%) but classic symptom of Hodgkin lymphoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span>" },
+      { name: "Generalized pruritus", category: "clinical", description: "Severe itching, sometimes months before diagnosis.", implication: "Occurs in about 25% of Hodgkin lymphoma; rare in NHL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1789]</span>" },
+      { name: "Waxing and waning nodes", category: "clinical", description: "Bilateral mobile neck nodes that enlarge and shrink over years.", implication: "Suggests follicular lymphoma; a long history should not stop a biopsy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1787]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1794]</span>" },
+      { name: "Rapidly growing thyroid in Hashimoto", category: "clinical", description: "Fast enlargement of the thyroid with compressive symptoms in an older woman.", implication: "Thyroid DLBCL; open biopsy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1796–1797]</span>" },
+      { name: "Necrotic midline nasal destruction", category: "clinical", description: "Nasal mass with epistaxis, palatal perforation and facial swelling.", implication: "NK/T-cell lymphoma, nasal type; EBER and CD56. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1798]</span>" },
+      { name: "Necrotic node on CT in indolent lymphoma", category: "imaging", description: "A necrotic node among stable nodes.", implication: "Possible transformation to large cell lymphoma; excise it. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 114, p. 1794]</span>" }
     ],
     podcastTitle: "Deep Dive · Lymphomas of the Head and Neck",
-    podcastDuration: "~16 min - deep dive",
+    podcastDuration: "~15 min - exam prep",
     podcastScript: [
-      { speaker: "host",   text: "Welcome back — Elena with Marcus. Today, the malignancy that hides inside the neck-mass differential and trips people up: lymphoma. Marcus, set the stage." },
-      { speaker: "cohost", text: "Here's the headline: lymphoma is the second most common head and neck malignancy, right behind squamous cell carcinoma. So it's not exotic — it's common enough that you must actively think of it. The classic presentation is painless, rubbery lymphadenopathy, often multiple nodes, and the giveaway is B symptoms: fevers, drenching night sweats, and unexplained weight loss over ten percent. And it comes in two flavors of location — nodal, in the cervical and supraclavicular chains, or extranodal, and the commonest extranodal head and neck site is Waldeyer's ring: the tonsils, nasopharynx, and tongue base." },
-      { speaker: "host",   text: "Hodgkin versus non-Hodgkin — the framework." },
-      { speaker: "cohost", text: "Hodgkin lymphoma is defined by Reed–Sternberg cells, has a bimodal age distribution, spreads contiguously node to node in the cervical and supraclavicular chains, is often EBV-associated, and has excellent cure rates — nodular sclerosing is the commonest subtype. Non-Hodgkin lymphoma is a sprawling, diverse group that spreads non-contiguously and shows up extranodally far more often. Within non-Hodgkin, the ones to know: diffuse large B-cell, the commonest aggressive type; follicular, which is indolent; MALT, the marginal-zone lymphoma of chronically inflamed mucosa; Burkitt, extremely aggressive and EBV-associated, classically a jaw mass in the endemic form; and extranodal NK/T-cell lymphoma, nasal type." },
-      { speaker: "host",   text: "The diagnostic point is the one residents get wrong. Hammer it." },
-      { speaker: "cohost", text: "This is the single most testable thing in the chapter. For a metastatic squamous cell node, the rule is FNA first, never an open biopsy. For lymphoma, it's the opposite. Lymphoma diagnosis and — crucially — subtyping depend on seeing the tissue architecture, running flow cytometry, and doing immunohistochemistry. An FNA just gives you a smear of cells with no architecture, so it can't reliably classify lymphoma. That means a mass you suspect is lymphoma needs a core needle biopsy or, better, an excisional biopsy, with fresh tissue sent for flow cytometry. So the two neck-mass biopsy rules sit side by side: SCC node, FNA; lymphoma, core or excisional. Know both and know which is which." },
-      { speaker: "host",   text: "The extranodal associations are high-yield. Run them." },
-      { speaker: "cohost", text: "MALT lymphoma arises from chronic mucosal inflammation, so the associations are disease-specific: salivary gland MALT in Sjögren syndrome, thyroid MALT in Hashimoto thyroiditis, and — outside the head and neck — gastric MALT with H. pylori. NK/T-cell nasal-type lymphoma is a midline, destructive, angiocentric sinonasal process strongly tied to EBV — it's the entity behind the old term 'lethal midline granuloma.' And Burkitt is EBV-associated too. So EBV keeps recurring: Hodgkin, NK/T nasal, Burkitt." },
-      { speaker: "host",   text: "Staging and treatment — and what the otolaryngologist actually does." },
-      { speaker: "cohost", text: "Staging uses the Ann Arbor system in its Lugano modification, with PET-CT and bone-marrow evaluation when indicated, and you append a 'B' if the patient has B symptoms. Treatment is systemic and non-surgical — chemotherapy with immunotherapy, the classic being R-CHOP, which includes rituximab for CD20-positive B-cell disease, often combined with radiation. The otolaryngologist's role is crisp: get the right biopsy and refer to hematology-oncology. We are not resecting lymphoma." },
-      { speaker: "host",   text: "Two scenarios that lure people into the wrong operation." },
-      { speaker: "cohost", text: "First, the thyroid: a rapidly enlarging thyroid mass in an older woman with Hashimoto is primary thyroid lymphoma until proven otherwise. The trap is rushing her to thyroidectomy — wrong. You biopsy and refer for chemo and radiation. Second, the tonsil: a unilaterally enlarged tonsil, especially with B symptoms, can be lymphoma, so you biopsy it rather than assuming it's just asymmetric. Recognizing these two keeps a patient off an unnecessary, even harmful, operating table." },
-      { speaker: "host",   text: "Case: a 30-year-old with a month of painless firm left cervical and supraclavicular nodes, night sweats, and a ten-kilogram weight loss. Walk it." },
-      { speaker: "cohost", text: "Painless rubbery nodes plus B symptoms in a young adult is lymphoma until proven otherwise, and the contiguous cervical-to-supraclavicular pattern makes me think Hodgkin. I do not reach for an FNA as my definitive test — I plan an excisional lymph node biopsy with fresh tissue to flow cytometry so the hematopathologist can classify it. I examine Waldeyer's ring and do a flexible scope to check for extranodal and mucosal involvement. Once it's confirmed, I hand off to hematology-oncology for Ann Arbor/Lugano staging with PET-CT and treatment — chemo like R-CHOP or a Hodgkin regimen, plus radiation as indicated. My job was the right biopsy and the referral." },
-      { speaker: "host",   text: "Takeaways." },
-      { speaker: "cohost", text: "One: lymphoma is the second most common head and neck malignancy — painless rubbery nodes with B symptoms, nodal or extranodal, with Waldeyer's ring the top extranodal site. Two: it needs a core or excisional biopsy with flow cytometry, never FNA alone — the exact opposite of a squamous cell node." },
-      { speaker: "host",   text: "And three." },
-      { speaker: "cohost", text: "Three: treat it systemically — chemo plus immunotherapy and radiation, not surgery; remember MALT ties to Sjögren and Hashimoto, NK/T nasal and Burkitt tie to EBV, and a rapidly growing thyroid mass in Hashimoto is lymphoma you biopsy, not resect." },
-      { speaker: "host",   text: "Think lymphoma, biopsy it the right way, and refer — that's the whole game." },
-      { speaker: "cohost", text: "That's the chapter." }
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena with Marcus. Today it's lymphoma in the head and neck: why we see it first, how to biopsy it properly, and the extranodal sites you need to know." },
+      { speaker: "cohost", text: "Lymphoma is five to fifteen percent of head and neck cancers, and neck nodes are involved in about seventy percent at presentation. So it lands in our clinic. But the key point is that surgery doesn't cure it — chemotherapy does. Our job is the diagnosis." },
+      { speaker: "host",   text: "How do you tell Hodgkin from non-Hodgkin clinically?" },
+      { speaker: "cohost", text: "Hodgkin is the young adult with painless cervical or supraclavicular nodes that spread in a contiguous chain, mediastinal nodes in over eighty-five percent, and itching in about a quarter. It rarely touches the tonsil or preauricular nodes. Non-Hodgkin is the asymmetric tonsil, the preauricular node, Waldeyer ring, and extranodal sites." },
+      { speaker: "host",   text: "And the indolent ones?" },
+      { speaker: "cohost", text: "Follicular and small lymphocytic lymphoma: older patients, soft mobile nodes on both sides, often in the axillae and groins too. Follicular nodes can wax and wane because up to twenty percent regress spontaneously, so a long history shouldn't stop a biopsy." },
+      { speaker: "host",   text: "Now the biopsy. What's the gold standard?" },
+      { speaker: "cohost", text: "An excisional or incisional biopsy. Take the largest node, or the one growing faster than the others, to catch transformation. Core biopsy, twelve to sixteen gauge with several cores, if open biopsy isn't possible. FNA alone isn't enough for a first diagnosis — it's fine for relapse, small lymphocytic and lymphoblastic lymphoma." },
+      { speaker: "host",   text: "And what do you do with the node once it's out?" },
+      { speaker: "cohost", text: "Saline, straight to pathology, with your history and differential. Never a dry towel, never overnight in the fridge. Only if processing will be delayed do you put a piece in formalin to keep the architecture. Flow cytometry needs fresh cells." },
+      { speaker: "host",   text: "Steroids before the biopsy — allowed?" },
+      { speaker: "cohost", text: "If the airway is in real danger, yes, and if you get tissue within twenty-four to forty-eight hours it rarely spoils things. But not for SVC syndrome alone, and if you suspect lymphoblastic lymphoma, get tissue within a day before any steroids." },
+      { speaker: "host",   text: "Staging?" },
+      { speaker: "cohost", text: "PET-CT is the study of choice, ninety-seven percent sensitive. But remember: marginal zone, small lymphocytic and early follicular lymphomas may not light up, so a negative PET doesn't clear them. Hodgkin uses Ann Arbor with Cotswolds, with A and B symptoms and X for bulk; non-Hodgkin uses Lugano, without A and B, and Waldeyer ring counts as nodal. Marrow biopsy is no longer routine for Hodgkin or most DLBCL." },
+      { speaker: "host",   text: "Hodgkin outcomes?" },
+      { speaker: "cohost", text: "A success story: about ninety to ninety-five percent cured in nonbulky early disease, eighty percent bulky early, seventy percent advanced. ABVD with or without involved-field radiation, brentuximab-based A-AVD for advanced disease, and PD-1 inhibitors for relapse. The catch is late effects: after fifteen to twenty years, second cancers and heart disease kill more survivors than Hodgkin does, including head and neck and thyroid cancers." },
+      { speaker: "host",   text: "DLBCL?" },
+      { speaker: "cohost", text: "The most common non-Hodgkin lymphoma and the most common primary extranodal lymphoma in the head and neck. R-CHOP, with radiation for some limited cases, and CAR-T cells for relapse. Double-hit disease — MYC plus BCL2 or BCL6 — does badly." },
+      { speaker: "host",   text: "Let's go through the sites. Thyroid?" },
+      { speaker: "cohost", text: "An older woman with Hashimoto — which raises the risk seventy to eighty-fold — and a thyroid mass. Sixty to seventy percent DLBCL, which grows fast; ten to twenty percent MALT, which grows slowly. Open biopsy, because they often coexist. DLBCL gets R-CHOP; early MALT gets low-dose radiation, twenty-four to thirty gray, with near-perfect control. Surgery doesn't treat it." },
+      { speaker: "host",   text: "Salivary glands?" },
+      { speaker: "cohost", text: "Mostly the parotid, mostly MALT, linked to Sjögren. Radiation for early disease, but at least a third relapse, often in another gland, so these patients need lifelong follow-up." },
+      { speaker: "host",   text: "And the nose?" },
+      { speaker: "cohost", text: "Two different diseases. In Western patients it's DLBCL of the sinuses, often the maxillary sinus with orbital invasion — and because the brain is next door, they get CNS prophylaxis. In Asian and South American patients it's NK/T-cell lymphoma, nasal type: a destructive, necrotic nasal and palatal lesion, EBV-positive in virtually all cases and CD56-positive. Radiation alone relapses in half, so it's chemoradiation." },
+      { speaker: "host",   text: "Waldeyer ring?" },
+      { speaker: "cohost", text: "More than half of extranodal head and neck lymphomas, the tonsil first, mostly DLBCL. Treated like nodal disease, with a fairly good prognosis, but check the gut — twenty to thirty percent involve the GI tract." },
+      { speaker: "host",   text: "Three takeaways." },
+      { speaker: "cohost", text: "One: the surgeon diagnoses and chemotherapy cures — take an open biopsy and send it fresh in saline. Two: stage with PET-CT, but remember which lymphomas hide from it. Three: know the site — thyroid and salivary MALT get radiation, and sinonasal DLBCL needs CNS prophylaxis." },
+      { speaker: "host",   text: "That's lymphoma of the head and neck. See you next time on ENT Academy." }
     ]
   },
   112: {
@@ -35843,6 +35974,59 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
    anatomically accurate teaching schematics. */
 window.__atlasPick=function(el){try{var s=el.closest&&el.closest('svg');if(!s)return;var g=s.querySelectorAll('.atlas-q');g.forEach(function(x){var on=(x===el);x.style.opacity=on?'1':'0.32';var r=x.querySelector('rect,circle,ellipse');if(r)r.setAttribute('stroke-width',on?'3':'1.2');});}catch(e){}};
 const ANATOMY_SVG = {
+  lymphomaHNPathway: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Suspected head and neck lymphoma (schematic)</text>
+    <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Left: what the surgeon does · right: typical histology by site</text>
+    <defs><marker id="arr111" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs>
+    <rect x="20" y="56" width="290" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="34" y="76" font-size="11" font-weight="700" fill="#1d4ed8">1 · Biopsy</text>
+    <text x="34" y="93" font-size="10" fill="#0f172a">Excisional / incisional = gold standard</text>
+    <text x="34" y="107" font-size="10" fill="#0f172a">Core 12–16 G if open not possible</text>
+    <text x="34" y="121" font-size="10" fill="#0f172a">FNA only for relapse, SLL, lymphoblastic</text>
+    <line x1="165" y1="126" x2="165" y2="144" stroke="#475569" stroke-width="1.2" marker-end="url(#arr111)"/>
+    <rect x="20" y="148" width="290" height="70" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="34" y="168" font-size="11" font-weight="700" fill="#b45309">2 · Specimen</text>
+    <text x="34" y="185" font-size="10" fill="#0f172a">In saline, fast, with history and differential</text>
+    <text x="34" y="199" font-size="10" fill="#0f172a">No dry towel, no overnight hold</text>
+    <text x="34" y="213" font-size="10" fill="#0f172a">Formalin portion only if processing delayed</text>
+    <line x1="165" y1="218" x2="165" y2="236" stroke="#475569" stroke-width="1.2" marker-end="url(#arr111)"/>
+    <rect x="20" y="240" width="290" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="34" y="260" font-size="11" font-weight="700" fill="#15803d">3 · Stage</text>
+    <text x="34" y="277" font-size="10" fill="#0f172a">FDG PET/CT (97% sensitive)</text>
+    <text x="34" y="291" font-size="10" fill="#0f172a">May miss MALT, SLL, early FL</text>
+    <text x="34" y="305" font-size="10" fill="#0f172a">HL: Ann Arbor-Cotswolds · NHL: Lugano</text>
+    <rect x="20" y="326" width="290" height="58" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="34" y="346" font-size="11" font-weight="700" fill="#b91c1c">Emergencies</text>
+    <text x="34" y="362" font-size="10" fill="#0f172a">Burkitt / lymphoblastic → oncology now</text>
+    <text x="34" y="376" font-size="10" fill="#0f172a">No steroids before tissue unless airway at risk</text>
+    <rect x="330" y="56" width="330" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="344" y="76" font-size="11" font-weight="700" fill="#0f172a">Waldeyer ring</text>
+    <text x="344" y="93" font-size="10" fill="#0f172a">Over half of extranodal H&amp;N lymphoma; tonsil first</text>
+    <text x="344" y="107" font-size="10" fill="#0f172a">DLBCL 65–85% · check GI tract (20–30%)</text>
+    <text x="344" y="121" font-size="10" fill="#0f172a">R-CHOP + ≤40 Gy RT</text>
+    <rect x="330" y="140" width="330" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="344" y="160" font-size="11" font-weight="700" fill="#0f172a">Thyroid · Hashimoto</text>
+    <text x="344" y="177" font-size="10" fill="#0f172a">DLBCL 60–70% (fast) · MALT 10–20% (slow)</text>
+    <text x="344" y="191" font-size="10" fill="#0f172a">Open biopsy; no role for surgery in treatment</text>
+    <text x="344" y="205" font-size="10" fill="#0f172a">MALT IE–IIE: IFRT 24–30 Gy</text>
+    <rect x="330" y="224" width="330" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="344" y="244" font-size="11" font-weight="700" fill="#0f172a">Salivary · Sjögren</text>
+    <text x="344" y="261" font-size="10" fill="#0f172a">Parotid most; MALT 60–70%, DLBCL 20–30%</text>
+    <text x="344" y="275" font-size="10" fill="#0f172a">IFRT for early MALT</text>
+    <text x="344" y="289" font-size="10" fill="#0f172a">Relapse in at least a third → lifelong follow-up</text>
+    <rect x="330" y="308" width="330" height="76" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="344" y="328" font-size="11" font-weight="700" fill="#0f172a">Sinonasal</text>
+    <text x="344" y="345" font-size="10" fill="#0f172a">West: DLBCL of sinuses → CNS prophylaxis</text>
+    <text x="344" y="359" font-size="10" fill="#0f172a">Asia, S. America: NK/T nasal type, EBV+ CD56+</text>
+    <text x="344" y="373" font-size="10" fill="#0f172a">Necrosis, palatal destruction → chemoradiation</text>
+    <rect x="20" y="404" width="640" height="104" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="34" y="426" font-size="11" font-weight="700" fill="#0f172a">Nodal clues</text>
+    <text x="34" y="444" font-size="10" fill="#0f172a">Hodgkin: young adult, contiguous neck nodes, mediastinum &gt;85%, pruritus ~25%, rarely tonsil</text>
+    <text x="34" y="462" font-size="10" fill="#0f172a">NHL: asymmetric tonsil, preauricular nodes, Waldeyer ring, extranodal sites</text>
+    <text x="34" y="480" font-size="10" fill="#0f172a">Indolent (FL, SLL): older, bilateral mobile 1–2 cm nodes that wax and wane</text>
+    <text x="34" y="498" font-size="10" fill="#0f172a">Transformation: B symptoms, high LDH, necrotic or fast-growing node → excise that node</text>
+    <text x="340" y="540" text-anchor="middle" font-size="9.5" fill="#64748b">Source: Cummings 8e Ch. 114, pp. 1785–1799 · Lugano classification (PMID 25113753)</text>
+  </svg>`,
   carotidSpacePGL: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
     <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Carotid space masses (schematic, not to scale)</text>
     <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Lateral view of the bifurcation · anterior to the left · head at the top</text>
