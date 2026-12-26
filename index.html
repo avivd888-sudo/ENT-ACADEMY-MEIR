@@ -25794,127 +25794,304 @@ const CONTENT = {
   },
   110: {
     objectives: [
-      "Classify primary (non-nodal, non-thyroid, non-salivary) neoplasms of the neck.",
-      "Recognize paragangliomas — carotid body, glomus vagale, glomus jugulare — and apply the Shamblin classification.",
-      "Know the hereditary (SDHx) and catecholamine-secreting associations and the imaging/biopsy rules.",
-      "Identify peripheral nerve sheath tumors (schwannoma, neurofibroma) and their nerve-specific deficits.",
-      "Outline the approach to cervical soft-tissue sarcomas."
+      "Work up a suspected primary neck neoplasm with history, endoscopy, contrast CT, MRI, PET/CT and FNA in the right order, ruling out a vascular tumor before any needle.",
+      "Describe carotid and vagal paragangliomas: genetics, presentation, imaging signs, Shamblin class and the trade-offs of surgery, radiation and observation.",
+      "Manage schwannoma, neurofibroma and lipoma, and counsel for the nerve deficits surgery can cause.",
+      "Work up metastatic SCC from an unknown primary using p16/HPV and EBV, PET/CT and transoral tonsillectomy or tongue-base mucosectomy, per AJCC 8 and NCCN.",
+      "Recognize the head and neck sarcomas and other rare primary malignancies, and when elective neck treatment is or is not needed."
     ],
     summary: `
-      <h4>1. Framing — primary neck neoplasms</h4>
-      <p>Setting aside metastatic nodes (the commonest neck mass in adults), thyroid, and salivary tumors — each covered elsewhere — the <strong>primary neoplasms of the neck</strong> arise from the <strong>paraganglia, peripheral nerves, soft tissue, and vessels</strong>. The dominant players are <strong>paragangliomas</strong> and <strong>peripheral nerve sheath tumors</strong>, with <strong>sarcomas</strong> as the rare malignant group.</p>
-      <h4>2. Paragangliomas — the vascular neuroendocrine tumors</h4>
-      <p>These arise from paraganglionic tissue: the <strong>carotid body</strong> (at the bifurcation), the <strong>vagal</strong> paraganglia (glomus vagale), and the <strong>jugulotympanic</strong> region (glomus jugulare). They are <strong>highly vascular</strong>, slow-growing, and usually benign but locally destructive. Clinically a carotid body tumor is <strong>pulsatile</strong>, <strong>mobile side-to-side but not vertically</strong> (Fontaine sign), and on imaging <strong>splays the carotid bifurcation (lyre sign)</strong> with a classic <strong>salt-and-pepper</strong> flow-void pattern on MRI. <strong>Never biopsy</strong> a suspected paraganglioma.</p>
-      <h4>3. Shamblin classification (carotid body tumor)</h4>
-      <p>Predicts resection difficulty and vascular risk: <strong>Shamblin I</strong> — small, minimal carotid attachment, easily resected; <strong>II</strong> — partially surrounds/adheres to the vessels; <strong>III</strong> — <strong>encases the carotid</strong>, highest risk of vascular injury and need for vascular reconstruction. Large tumors benefit from <strong>preoperative embolization</strong>. Surgery proceeds in a <strong>subadventitial plane</strong>; the nerves at risk are <strong>CN X and XII</strong> (and the sympathetic chain).</p>
-      <h4>4. Hereditary and functional work-up</h4>
-      <p>A substantial fraction are <strong>hereditary</strong>, driven by <strong>succinate dehydrogenase (SDHx) mutations</strong> — these patients are younger, often <strong>multicentric/bilateral</strong>, and warrant <strong>genetic testing and screening</strong> for other paragangliomas/pheochromocytoma. A minority (~1–3% in the head and neck) are <strong>catecholamine-secreting</strong>; if there are symptoms (palpitations, hypertension, flushing), screen with <strong>plasma or 24-hour urine metanephrines</strong> before any intervention, and rule out a pheochromocytoma before operating.</p>
-      <h4>5. Peripheral nerve sheath tumors</h4>
-      <p><strong>Schwannomas</strong> are encapsulated, arise eccentrically from a nerve, and can often be enucleated with fascicle preservation; the nerve of origin predicts the deficit — a <strong>vagal</strong> schwannoma causes hoarseness, a <strong>sympathetic chain</strong> schwannoma can cause <strong>Horner syndrome</strong>. <strong>Neurofibromas</strong> are unencapsulated, intertwine with fascicles (so resection sacrifices the nerve), and are associated with <strong>neurofibromatosis type 1</strong> (plexiform neurofibromas carry malignant-transformation risk — MPNST).</p>
-      <h4>6. Cervical sarcomas</h4>
-      <p>Soft-tissue sarcomas of the neck are rare and heterogeneous (liposarcoma, synovial sarcoma, and, in children, <strong>rhabdomyosarcoma</strong>). Diagnosis is by <strong>core/incisional biopsy with planned tract excision</strong>, imaging with <strong>MRI</strong>, and management by <strong>wide local excision with negative margins ± radiation</strong> (and chemotherapy for rhabdomyosarcoma), ideally in a sarcoma multidisciplinary team.</p>
+      <p style='font-size:13px;color:#64748b;'>Every fact in this unit is tagged with its source: Cummings Otolaryngology 8th ed. (chapter, page) or a PubMed-indexed paper (PMID). Main chapter: 113 (Neoplasms of the Neck, pp. 1760–1784), with a 2026 review for the newest systemic therapy of metastatic paraganglioma.</p>
+
+      <h4>1. Scope and first principles</h4>
+      <ul>
+        <li>Neck neoplasms arise from the lymphovascular, neural, bony, cartilaginous and soft tissues of the neck rather than metastasizing to it; they are less common than metastases but always belong in the differential. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span></li>
+        <li>The commonest regional malignancies presenting as a neck mass are cutaneous (SCC, melanoma, Merkel cell) and mucosal, salivary and thyroid primaries; distant metastases come mostly from lung, esophagus, genitourinary and lower GI tracts. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span></li>
+        <li>Most cystic neck masses in adults are metastases from HPV-related oropharyngeal cancer; since 2018 AJCC stages a p16-positive neck node as oropharyngeal cancer even without a confirmed primary. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span></li>
+        <li>Benign tumors are uncommon in adults, so every adult neck mass is malignant until proven otherwise; a cystic level II or III mass needs oropharynx-focused imaging and FNA with p16, and a repeat biopsy if FNA is nondiagnostic or benign. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761–1762]</span></li>
+      </ul>
+
+      <h4>2. Workup and imaging</h4>
+      <ul>
+        <li>History: prior neoplasms, sun exposure and skin procedures, smoking, <strong>family history of paraganglioma</strong>, radiation, systemic symptoms. Exam: skin of face, scalp and ears, endoscopy of the upper aerodigestive tract, full cranial nerve exam, and the neck. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span></li>
+        <li>A pulsatile mass that moves side to side but not up and down suggests a carotid body tumor. If the mass is not pulsatile or vascular, FNA may follow, often after imaging; repeat FNA or core biopsy before any excisional biopsy, and be ready for neck dissection. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span></li>
+      </ul>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Study</th><th style='text-align:left;padding:5px;'>Role</th></tr>
+        <tr><td style='padding:5px;'><strong>CT with contrast</strong></td><td style='padding:5px;'>Gold standard for most neck masses; axial, coronal and sagittal; CTA for carotid, jugular or vertebral involvement; CT-guided biopsy of parapharyngeal masses <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>MRI ± gadolinium</strong></td><td style='padding:5px;'>Better soft tissue and neurovascular detail; superior for perineural and intracranial spread; always include non-fat-suppressed T1 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>FDG PET/CT</strong></td><td style='padding:5px;'>Primary extent, regional and distant disease, second primaries, unknown primary, post-chemoradiation surveillance; high sensitivity for sarcoma (about 94%) but poor at grading; limited for most benign tumors <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Ultrasound</strong></td><td style='padding:5px;'>Office adjunct; suspicious node = loss of fatty hilum, round, necrosis, microcalcifications, hypoechoic, abnormal vessels; guides FNA; TI-RADS for thyroid <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761]</span></td></tr>
+      </table>
+
+      <h4>3. Paraganglioma (PGL) — the key benign tumor</h4>
+      <ul>
+        <li>Most common benign vascular neoplasm of the neck, from neural-crest paraganglia; name by site (carotid, jugulotympanic, vagal); avoid "chemodectoma" and "glomus tumor". <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1762]</span></li>
+        <li>Head and neck PGLs are parasympathetic and usually nonsecretory; they are 65–70% of all PGLs and 0.6% of head and neck tumors, incidence 0.3–1 per 100,000; carotid > jugulotympanic > vagal; female predominance up to 8:1; 6–19% metastasize. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1762]</span></li>
+        <li>Histology: chief (type 1) cells in <strong>zellballen</strong> nests ringed by sustentacular (type 2) cells; chief cells stain for NSE, chromogranin A and synaptophysin, sustentacular cells for S-100. Nuclear pleomorphism does not mean malignancy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1762]</span></li>
+        <li>The carotid body sits in the adventitia of the posteromedial bifurcation, 3–5 mm, fed mainly from the ECA through the Mayer ligament and innervated by the Hering nerve (CN IX). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span></li>
+      </ul>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Genetics</th><th style='text-align:left;padding:5px;'>Fact</th></tr>
+        <tr><td style='padding:5px;'><strong>Heritability</strong></td><td style='padding:5px;'>About 40% germline (over 20 genes), the most heritable tumor; about 12% of apparently sporadic cases carry a mutation; with somatic mutations, 60–70% are genetically determined <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763–1764]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>SDHD (PGL1)</strong></td><td style='padding:5px;'>Most common inherited cause; paternal transmission; HNPGL in 97.7% of carriers; penetrance 86% by age 50 <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>SDHB (PGL4)</strong></td><td style='padding:5px;'>HNPGL in only 42.7%, but found in 36% of metastatic PGL; predicts progression and poor survival <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763–1764]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Testing</strong></td><td style='padding:5px;'>Genetic testing recommended for <strong>all</strong> patients with PGL <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span></td></tr>
+      </table>
+      <ul>
+        <li><strong>Presentation:</strong> often incidental on imaging; carotid and vagal PGLs give a neck mass, cough, hoarseness or dysphagia; jugular ones pulsatile tinnitus, hearing loss, lower cranial neuropathies. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span></li>
+        <li><strong>Fontaine sign:</strong> lateral but not craniocaudal mobility. Bruit or pulsatility that fades with carotid compression; slow growth (about 40% grow under 20% in 4 years); IX–XII deficits as it grows; carotid sinus syncope. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span></li>
+        <li><strong>Function:</strong> only 1–3% secrete; ask about headache, palpitations, flushing, sweating, paroxysmal hypertension; check plasma metanephrines or 24-h urine. Excess <strong>epinephrine</strong> points to adrenal pheochromocytoma (HNPGLs lack PNMT). Functional tumors need α- then β-blockade and must not be biopsied. Routine screening only for multiple, familial or symptomatic cases. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span></li>
+        <li><strong>Multicentricity:</strong> about 10% sporadic, 30–50% familial; bilateral carotid PGL is the commonest combination. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span></li>
+        <li><strong>Malignancy</strong> = metastasis only (lymph nodes, lung, bone), not mitoses or capsular invasion; WHO now says "metastatic". Risk factors: SSTR2 expression, SDHB, size over 5 cm. Carotid 6%; vagal 10%; jugulotympanic 5%. Five-year survival 60% overall, 78% regional, 11.8% distant. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764–1765]</span></li>
+      </ul>
+
+      <h4>4. PGL imaging and classification</h4>
+      <ul>
+        <li>CT with contrast is usually first: avid enhancement like vessels at the bifurcation with the <strong>lyre sign</strong> (ICA–ECA splaying) is diagnostic; CTA <strong>lightbulb sign</strong> helps separate PGL from schwannoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span></li>
+        <li>MRI for nearly all PGLs: <strong>salt-and-pepper</strong> flow voids on T2 in tumors over 2 cm; fast uptake and washout, unlike the steady uptake of schwannoma; MRA when the ICA is encased. MRI and MRA have replaced angiography for diagnosis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span></li>
+        <li><strong>Ga-68 DOTATATE PET/CT</strong> (SSTR2): sensitivity 94–100%, best for SDH-related disease, screening at-risk relatives and finding metastases or multifocal tumors. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1767]</span></li>
+        <li><strong>Shamblin:</strong> I small and minimally attached; II adherent or partly surrounding the vessels; III completely encasing them (consider vessel replacement). It ignores vertical extension toward the skull base. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1767]</span></li>
+      </ul>
+
+      <h4>5. Carotid PGL management</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Option</th><th style='text-align:left;padding:5px;'>Key numbers and principles</th></tr>
+        <tr><td style='padding:5px;'><strong>Surgery</strong></td><td style='padding:5px;'>Mainstay, especially under 5 cm in young healthy patients; early excision avoids Shamblin III <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>. Vascular surgeon on the team; proximal and distal control; preserve X and XII; periadventitial plane; bifurcation dissected last. Cranial nerve injury about 20–24% (vagus 11%, hypoglossal 10%, SLN 5%); risk rises 1.5× per cm closer to the skull base. Tumor control 93.8% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>ICA injury</strong></td><td style='padding:5px;'>In a 1181-case review: ICA injury 23%; repair → CNS complications 3%; reconstruction → 10% (2% mortality); ligation → 66% (46% mortality). Recent series: stroke ≤2%. Routine shunting not recommended <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Embolization</strong></td><td style='padding:5px;'>Ascending pharyngeal branch, up to 75% less flow; surgery 24–48 h later; benefit is controversial (261-patient study: no difference in stroke, nerve injury or blood loss); generally advised for jugular and high vagal PGL <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Radiation</strong></td><td style='padding:5px;'>Goal is control, not cure: 96.8% local control in 156 carotid and vagal PGLs; reserved for poor surgical candidates or very advanced tumors; less favored in the young (atherosclerosis, second cancer) <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Observation</strong></td><td style='padding:5px;'>Small (&lt;2–3 cm) asymptomatic nonfunctional tumors <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>; median doubling time 7.1 years; new deficits in about a third; MRI at 6 months then annually or every 2 years <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Metastatic</strong></td><td style='padding:5px;'>Somatostatin analogues and PRRT (Lu-177 DOTATATE) first line for SSTR2-positive disease; low PD-L1, poor immunotherapy candidates <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769–1770]</span>. Belzutifan (HIF-2α inhibitor): disease control 85%, response 26% in LITESPARK-015, now FDA approved <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 42573142]</span></td></tr>
+      </table>
+      <ul>
+        <li><strong>Bilateral tumors:</strong> save at least one vagus; usually resect the smaller side first. If one vagus is already paralyzed, operate on the functioning side only for documented growth. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768–1769]</span></li>
+        <li><strong>Baroreflex failure</strong> after bilateral excision: labile hypertension and tachycardia from 24–72 h; nitroprusside or labetalol early, clonidine long term. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769]</span></li>
+        <li><strong>Surveillance:</strong> hereditary PGL needs lifelong annual biochemical and clinical screening from age 10 (or 10 years before the youngest family case); lifelong surveillance after resection. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1771]</span></li>
+      </ul>
+
+      <h4>6. Vagal PGL</h4>
+      <p>Usually from the nodose ganglion about 2 cm below the skull base; jugular-ganglion tumors can be dumbbell-shaped through the jugular foramen. It pushes the carotid arteries <strong>forward without splaying</strong>, and can cause vocal fold paralysis, Horner syndrome and IX, XI, XII deficits. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span> Because resection almost always sacrifices the vagus, wait-and-scan suits most; treat if symptomatic or growing over 20% in a year. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span></p>
+
+      <h4>7. Nerve sheath tumors, lipoma and other benign masses</h4>
+      <ul>
+        <li><strong>Schwannoma:</strong> 25–45% occur in the head and neck; encapsulated, eccentric to the nerve, 3rd–4th decade; Antoni A (compact) and B (loose) areas and Verocay bodies; MRI iso- to hyperintense T1, hyperintense T2, enhancing, often cystic. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1771]</span> FNA is controversial and most avoid biopsy; observe if asymptomatic; surgery (resection or enucleation) when symptomatic or growing, with counseling about expected deficits. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1773]</span></li>
+        <li><strong>Neurofibroma:</strong> unencapsulated mix of Schwann cells, perineural cells, fibroblasts and axons; solitary ones are resected; NF1 lesions only if painful, compressive or malignant; malignant change is commoner in NF1. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1773]</span></li>
+        <li><strong>Lipoma:</strong> most common soft tissue tumor of the neck; resect for compression or looks, or observe small ones. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1773]</span></li>
+        <li><strong>Branchial cleft cyst in an adult:</strong> a cystic nodal metastasis can be mistaken for it, and excision can violate the neck; true cysts are larger, more homogeneous, with fewer septations and less extracapsular spread. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774]</span></li>
+        <li><strong>Parapharyngeal space:</strong> 0.5% of head and neck tumors, 70–80% benign; pleomorphic adenoma is commonest, then PGL; prestyloid = deep parotid, minor salivary glands; poststyloid = ICA, IJV, IX–XII, sympathetic chain. MRI is preferred; transcervical or transparotid approach, rarely mandibulotomy, TORS in selected cases. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774–1775]</span></li>
+      </ul>
+
+      <h4>8. Metastases and the unknown primary</h4>
+      <ul>
+        <li>Adenocarcinoma or undifferentiated cells on FNA: stain for thyroglobulin, PAX8, calcitonin and TTF-1. If negative and levels I–III, suspect salivary (neck dissection ± parotidectomy); levels IV–V, look below the clavicle. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span></li>
+        <li>Unknown primary = 5% of head and neck cancers. Test level II–III SCC for <strong>p16/HPV</strong> routinely (about 10% of p16-positive OPSCC lack HPV DNA); test HPV-negative or undifferentiated nodes for <strong>EBV</strong> (nasopharynx). AJCC 8: p16-positive node = T0 oropharynx; EBV-positive node = T0 nasopharynx. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span></li>
+        <li>p16 is not reliable for cutaneous SCC metastases: 31% are p16-positive without HPV. Cutaneous SCC metastasizes in 3–9%, usually 1–2 years after the primary. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span></li>
+        <li>Pathway: full exam and flexible endoscopy → contrast CT → PET/CT (sensitivity 62%, specificity 81.9% in one series) → operative endoscopy with directed biopsies, no random biopsies → palatine tonsillectomy with frozen section → ipsilateral lingual tonsillectomy (tongue-base mucosectomy finds the primary in 78% after negative workup); in bilateral nodes do the tongue base first. No neck dissection until the primary search is exhausted. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1776]</span></li>
+        <li>Nodal level points to the primary: oral cavity I–III; oropharynx, hypopharynx, larynx II–IV; level V nasopharynx; supraclavicular, esophagus, lung and below. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1776]</span></li>
+        <li>Radiation: unknown site → mucosal sites at risk and bilateral II–V; HPV-related → target the oropharynx (ipsilateral if unilateral nodes: 91% 2-year control). Small-volume disease: surgery or radiation; large bilateral or gross ENE: chemoradiation. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1777]</span></li>
+        <li>Distant metastases are about 1% of head and neck cancers, usually supraclavicular; CK7+ (lung, breast, ovary) versus CK20+ (GI, urothelium, Merkel). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1777]</span></li>
+        <li><strong>Melanoma of unknown primary</strong>: 3–4% of melanomas; regression theory; staged and treated like stage III with a comprehensive neck dissection, then adjuvant nivolumab or pembrolizumab, or dabrafenib–trametinib for BRAF V600. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1777–1778]</span></li>
+      </ul>
+
+      <h4>9. Primary malignant tumors of the neck</h4>
+      <table style='width:100%;font-size:13px;border-collapse:collapse;'>
+        <tr style='background:#f1f5f9;'><th style='text-align:left;padding:5px;'>Tumor</th><th style='text-align:left;padding:5px;'>What to remember</th></tr>
+        <tr><td style='padding:5px;'><strong>Sarcomas overall</strong></td><td style='padding:5px;'>About 1% of head and neck cancers; 80% soft tissue; children: rhabdomyosarcoma; adults: osteosarcoma, angiosarcoma, fibrosarcoma; graded by FNCLCC <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1778]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Pleomorphic sarcoma (ex-MFH)</strong></td><td style='padding:5px;'>Most common adult soft tissue sarcoma; up to half of radiation-induced head and neck sarcomas; wide excision plus adjuvant therapy; no elective neck; 5-year survival about 55% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1779]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Rhabdomyosarcoma</strong></td><td style='padding:5px;'>Most common pediatric soft tissue sarcoma, over 45% in the head and neck; embryonal commonest; orbit best, parameningeal worst; chemo + radiation, surgery if no deformity; survival 71% (IRS-IV); adults about 30% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1779–1780]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Osteosarcoma</strong></td><td style='padding:5px;'>Mandible slightly more than maxilla; sunburst on CT; margins critical; neck metastases under 10%, no routine neck dissection <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1780–1781]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Angiosarcoma</strong></td><td style='padding:5px;'>Elderly men; strawberry-colored nodule or bruise-like patch; wide excision + adjuvant therapy; recurrence about 50%; elective neck for scalp lesions; 5-year survival under 25% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1781–1782]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Chondrosarcoma</strong></td><td style='padding:5px;'>Surgery ± radiation (protons standard); 5-year survival 87.2% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1782]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Liposarcoma</strong></td><td style='padding:5px;'>Most common adult soft tissue sarcoma elsewhere but 3–6% in the head and neck; local recurrence up to 60%; well-differentiated and myxoid do best <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1782]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>MPNST</strong></td><td style='padding:5px;'>About 10% of sarcomas; up to 13% risk in NF1; a long-standing mass that suddenly grows or hurts; wide excision + radiation; 5-year survival under 50% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span></td></tr>
+        <tr><td style='padding:5px;'><strong>Synovial / Ewing</strong></td><td style='padding:5px;'>Synovial: young adults, hypopharynx and retropharynx, calcifications in up to 30% <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span>. Ewing: t(11;22), mostly first two decades, multimodality therapy <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span></td></tr>
+      </table>
+      <ul>
+        <li><strong>Lateral thyroid tissue:</strong> ectopic thyroid is usually midline, so lateral tissue is more likely malignant; occult well-differentiated thyroid cancer presents as a lateral neck mass in 10–26%; PTC metastases can be cystic and appear years later. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span></li>
+        <li><strong>Thyroglossal duct carcinoma</strong> in about 1.5% of TGDCs: Sistrunk is usually enough; more for age over 55, suspicious nodes, tumor over 4 cm or soft tissue extension. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783–1784]</span></li>
+        <li><strong>Branchiogenic carcinoma</strong> requires strict criteria (anterior to SCM, branchial cyst histology, carcinoma arising in the lining, no primary after 5 years); most are occult Waldeyer ring metastases. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span></li>
+        <li>Rule out a vascular tumor before FNA or core biopsy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1784]</span></li>
+      </ul>
+      <p style='font-size:13px;color:#64748b;'>Source notes: Ch. 113 gives sarcomas as 1–2% of head and neck malignancies on p. 1775 and about 1% on p. 1778, and says PGLs are multiple in two-thirds of hereditary cases on p. 1763 but 30–50% of familial cases on p. 1764; this unit uses the p. 1764 figure. Ch. 113 lists belzutifan only as a trial drug; the unit adds its approval from PMID 42573142.</p>
+
+      <h4>Sources</h4>
+      <ul style='font-size:13px;'>
+        <li>Cummings Otolaryngology 8e, Ch. 113 Neoplasms of the Neck (Sharav, Hollowoa, Day), pp. 1760–1784.</li>
+        <li>PMID 42573142 — Jimenez C et al. Belzutifan, a hypoxia-inducible factor 2-alpha inhibitor, for patients with advanced pheochromocytoma and paraganglioma. J Clin Endocrinol Metab, 2026. LITESPARK-015 results and approval.</li>
+      </ul>
     `,
     keyPoints: [
-      { category: "Paragangliomas", items: [
-        "Carotid body / glomus vagale / glomus jugulare; highly vascular, usually benign, slow-growing. Pulsatile, side-to-side mobile (Fontaine), lyre sign, salt-and-pepper on MRI. NEVER biopsy.",
-        "Shamblin I (easy) → II (partial) → III (encases carotid, highest risk/reconstruction). Large → preop embolization; subadventitial plane; CN X, XII at risk."
+      { category: "Workup", items: [
+        "Adult neck mass = malignant until proven otherwise; cystic level II–III mass → oropharynx imaging + FNA with p16, rebiopsy if benign.",
+        "Rule out a vascular tumor before any needle; contrast CT first, MRI for soft tissue and perineural spread, PET/CT for unknown primary and staging."
       ]},
-      { category: "Hereditary / functional", items: [
-        "SDHx mutations → younger, multicentric/bilateral → genetic testing + screening.",
-        "~1–3% secrete catecholamines → if symptomatic screen plasma/urine metanephrines; exclude pheochromocytoma before surgery."
+      { category: "Paraganglioma", items: [
+        "About 40% germline; SDHD = paternal, most common, multiple tumors; SDHB = metastasis. Test everyone.",
+        "Lyre sign, Fontaine sign, salt-and-pepper MRI, Ga-68 DOTATATE. Malignant = metastasis only (carotid 6%, vagal 10%)."
       ]},
-      { category: "Nerve sheath tumors", items: [
-        "Schwannoma: encapsulated, eccentric, often enucleable; vagal → hoarseness, sympathetic chain → Horner.",
-        "Neurofibroma: unencapsulated, intertwined (resection sacrifices nerve); NF1; plexiform → MPNST risk."
+      { category: "PGL treatment", items: [
+        "Surgery for most carotid PGLs (nerve injury 20–24%, control 94%); observe small asymptomatic ones; radiation 97% control for poor candidates.",
+        "Vagal PGL: forward displacement without splaying; resection sacrifices X, so wait-and-scan. Bilateral: save one vagus; watch for baroreflex failure."
+      ]},
+      { category: "Unknown primary", items: [
+        "p16+ node = T0 oropharynx; EBV+ node = T0 nasopharynx (AJCC 8). p16 is unreliable in cutaneous SCC metastases.",
+        "CT → PET/CT → directed biopsies → tonsillectomy → tongue-base mucosectomy (78% yield); no random biopsies, no neck dissection before the search ends."
       ]},
       { category: "Sarcomas", items: [
-        "Rare; liposarcoma, synovial, rhabdomyosarcoma (children).",
-        "Core/incisional biopsy with planned tract excision, MRI, wide excision ± RT (chemo for rhabdo), sarcoma MDT."
+        "About 1% of head and neck cancers; children RMS, adults osteosarcoma, angiosarcoma, fibrosarcoma; most need no elective neck.",
+        "Exceptions to remember: angiosarcoma of the scalp (elective neck), MPNST in NF1 (up to 13%), RMS orbit best and parameningeal worst."
       ]}
     ],
     slides: [
-      { title: "Chapter 113 · Neoplasms of the Neck", subtitle: "Cummings 8e · Chapter 113", body: "<p style='font-size:18px;line-height:1.55;'>Primary neck tumors: vascular paragangliomas, nerve sheath tumors, and rare sarcomas — image before you ever think about a needle.</p>" },
-      { title: "Paraganglioma sites", body: "<ul><li>Carotid body (bifurcation).</li><li>Glomus vagale (vagal paraganglia).</li><li>Glomus jugulare (jugulotympanic).</li><li>Highly vascular, slow, usually benign.</li></ul>" },
-      { title: "Carotid body tumor — signs", body: "<ul><li>Pulsatile.</li><li>Mobile side-to-side, not vertically (Fontaine).</li><li>Splays carotids — lyre sign.</li><li>Salt-and-pepper flow voids on MRI.</li><li><strong>Never biopsy.</strong></li></ul>" },
-      { title: "Shamblin classification", body: "<ul><li>I — small, minimal attachment, easy.</li><li>II — partially surrounds/adheres.</li><li>III — encases carotid; highest risk, may need vascular reconstruction.</li><li>Large → preop embolization.</li></ul>" },
-      { title: "Hereditary paragangliomas", body: "<ul><li>SDHx mutations → younger, multicentric/bilateral.</li><li>Genetic testing + screening for other PGL/pheo.</li></ul>" },
-      { title: "Functional (secreting)", body: "<ul><li>~1–3% head/neck secrete catecholamines.</li><li>Symptoms: palpitations, hypertension, flushing.</li><li>Screen plasma/urine metanephrines; exclude pheochromocytoma before surgery.</li></ul>" },
-      { title: "Schwannoma", body: "<ul><li>Encapsulated, eccentric on the nerve, often enucleable.</li><li>Vagal → hoarseness.</li><li>Sympathetic chain → Horner syndrome.</li></ul>" },
-      { title: "Neurofibroma", body: "<ul><li>Unencapsulated, intertwined with fascicles (resection sacrifices nerve).</li><li>Associated with NF1.</li><li>Plexiform → malignant transformation (MPNST) risk.</li></ul>" },
-      { title: "Cervical sarcomas", body: "<ul><li>Rare: liposarcoma, synovial; rhabdomyosarcoma in children.</li><li>Core/incisional biopsy with planned tract excision; MRI.</li><li>Wide excision ± RT (chemo for rhabdo); sarcoma MDT.</li></ul>" },
-      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>A pulsatile neck mass with a lyre sign is a paraganglioma — image (CTA/MRI), never biopsy.</li><li>Shamblin grades carotid body resection risk; screen metanephrines and SDHx; exclude pheo before surgery.</li><li>Schwannoma (enucleable; vagal→hoarse, sympathetic→Horner) vs neurofibroma (NF1, nerve-sacrificing, MPNST risk); sarcomas get wide excision ± RT.</li></ol>" }
+      { title: "Neoplasms of the Neck", subtitle: "📚 Vol. 2 · Neck · Cummings 8e Ch. 113", body: "<p style='font-size:18px;line-height:1.55;'>Primary neck tumors are rare, metastases are common, and a vascular tumor must be excluded before any needle.</p>" },
+      { title: "Workup", body: "<ul><li>Ask about family history of paraganglioma, skin cancer, radiation.</li><li>Endoscopy, skin, cranial nerves, neck.</li><li>Contrast CT first; MRI for soft tissue; PET/CT for staging.</li><li>FNA → repeat or core → excision ready for neck dissection.</li></ul>" },
+      { title: "Paraganglioma basics", body: "<ul><li>Most common benign vascular neck tumor.</li><li>Carotid > jugulotympanic > vagal; women up to 8:1.</li><li>Zellballen; chief cells chromogranin+, sustentacular S-100+.</li><li>1–3% secrete; excess epinephrine → adrenal.</li></ul>" },
+      { title: "PGL genetics", body: "<ul><li>About 40% germline; 12% of 'sporadic' cases.</li><li>SDHD: paternal, most common, HNPGL 97.7%.</li><li>SDHB: metastatic risk (36% of metastatic PGL).</li><li>Genetic testing for every patient.</li></ul>" },
+      { title: "PGL imaging", body: "<ul><li>Lyre sign: ICA–ECA splaying.</li><li>Lightbulb sign on CTA.</li><li>Salt-and-pepper flow voids on T2 (&gt;2 cm).</li><li>Ga-68 DOTATATE: 94–100% sensitive.</li></ul>" },
+      { title: "Shamblin and surgery", body: "<ul><li>I: small · II: partial wrap · III: encasement.</li><li>Nerve injury 20–24%: vagus 11%, XII 10%.</li><li>ICA ligation: 66% CNS events.</li><li>Bifurcation last; vascular surgeon present.</li></ul>" },
+      { title: "Other PGL options", body: "<ul><li>Observe small asymptomatic tumors (doubling 7.1 y).</li><li>Radiation: 96.8% local control.</li><li>Embolization: benefit unproven.</li><li>Metastatic: PRRT, somatostatin analogues, belzutifan.</li></ul>" },
+      { title: "Vagal PGL and bilateral disease", body: "<ul><li>Vagal: vessels pushed forward, not splayed.</li><li>Resection = vagal palsy → wait-and-scan.</li><li>Bilateral: preserve one vagus.</li><li>Baroreflex failure after bilateral excision.</li></ul>" },
+      { title: "Nerve sheath tumors", body: "<ul><li>Schwannoma: Antoni A/B, Verocay bodies, encapsulated.</li><li>Avoid biopsy; observe if asymptomatic.</li><li>Neurofibroma: unencapsulated; NF1 → MPNST risk.</li><li>Lipoma: commonest soft tissue neck tumor.</li></ul>" },
+      { title: "Unknown primary", body: "<ul><li>p16 on level II–III SCC; EBV if HPV negative.</li><li>CT → PET/CT → directed biopsies.</li><li>Tonsillectomy, then tongue-base mucosectomy (78%).</li><li>No neck dissection before the search ends.</li></ul>" },
+      { title: "Sarcomas", body: "<ul><li>About 1% of head and neck cancers.</li><li>Children: rhabdomyosarcoma. Adults: osteo-, angio-, fibrosarcoma.</li><li>Wide margins; most need no elective neck.</li><li>Angiosarcoma of scalp: consider elective neck.</li></ul>" },
+      { title: "Three takeaways", body: "<ol style='font-size:17px;'><li>Exclude a vascular tumor before any needle, and test every paraganglioma patient genetically.</li><li>A p16-positive neck node is oropharyngeal cancer until proven otherwise; search before you dissect.</li><li>Primary neck sarcomas are rare; wide margins matter more than the neck.</li></ol>" }
     ],
     anatomy: [
-      { title: "Paraganglia locations", body: "<ul><li>Carotid body at the common carotid bifurcation (chemoreceptor).</li><li>Vagal paraganglia along the vagus near the nodose ganglion.</li><li>Jugulotympanic paraganglia at the jugular bulb / middle ear.</li></ul>" },
-      { title: "Nerves at risk in the parapharyngeal/carotid space", body: "<ul><li>CN X (vagus) and XII (hypoglossal), the sympathetic chain, and CN IX and XI nearby — injury gives hoarseness, tongue deviation, Horner syndrome, or dysphagia.</li></ul>" }
+      { title: "The carotid body", body: "<ul><li>In the adventitia of the posteromedial carotid bifurcation, 3–5 mm, larger at high altitude. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span></li><li>Attached by the Mayer ligament, carrying feeders mainly from the external carotid. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span></li><li>Innervated by the Hering nerve, a branch of CN IX about 1.5 cm below the jugular foramen. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span></li></ul>" },
+      { title: "Carotid space: which way do the vessels move?", body: "<ul><li>Carotid PGL sits in the bifurcation and splays the ICA and ECA (lyre sign). <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span></li><li>Vagal PGL arises behind, in the posterior carotid sheath, and displaces the carotids anteriorly without splaying. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span></li><li>The vagal nodose ganglion lies about 2 cm below the skull base, superomedial to the bifurcation. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span></li></ul>" },
+      { title: "Parapharyngeal space", body: "<ul><li>Pyramid from skull base to hyoid; pterygomandibular raphe in front, vertebral fascia behind, medial pterygoid laterally, superior constrictor medially. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774]</span></li><li>Prestyloid: deep parotid lobe, minor salivary glands, ascending pharyngeal artery, nodes, fat. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774]</span></li><li>Poststyloid: ICA, IJV, CN IX–XII, sympathetic chain. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774]</span></li></ul>" }
     ],
+    images: {
+      anatomy: [
+        { svg: "carotidSpacePGL", caption: "Carotid space masses — carotid body PGL splays the bifurcation, vagal PGL pushes it forward; Shamblin groups below (schematic, not to scale)", credit: "Diagram · ENT Academy (content from Cummings 8e Ch. 113)" }
+      ]
+    },
     pearls: [
-      "A pulsatile lateral neck mass that is mobile side-to-side but not vertically and splays the carotid bifurcation (lyre sign) with salt-and-pepper flow voids on MRI is a paraganglioma and must be imaged, never biopsied.",
-      "The Shamblin classification grades carotid body tumor resectability: I is small with minimal vascular attachment, II partially surrounds the vessels, and III encases the carotid with the highest risk of vascular injury and need for reconstruction.",
-      "A significant proportion of head and neck paragangliomas are hereditary from succinate dehydrogenase (SDHx) mutations — these present younger and are often multicentric or bilateral, warranting genetic testing and screening.",
-      "About 1–3% of head and neck paragangliomas secrete catecholamines; screen symptomatic patients with plasma or urine metanephrines and exclude a pheochromocytoma before any surgery or embolization.",
-      "A vagal schwannoma causes hoarseness and a cervical sympathetic chain schwannoma can cause Horner syndrome; schwannomas are encapsulated and often enucleable, whereas neurofibromas intertwine with fascicles, associate with NF1, and (plexiform type) can undergo malignant transformation to MPNST.",
-      "Cervical soft-tissue sarcomas are managed by biopsy with a planned excisable tract, MRI, and wide local excision with negative margins plus radiation, with chemotherapy added for rhabdomyosarcoma, ideally within a sarcoma multidisciplinary team."
+      "Before you put a needle in a neck mass, ask yourself whether it could be vascular; a pulsatile mass that moves side to side but not up and down is a carotid body tumor until imaging says otherwise.",
+      "Every paraganglioma patient deserves genetic testing, and a paternal family history points to SDHD, which brings multiple tumors.",
+      "SDHB carriers have fewer head and neck tumors but far more metastases, so they need lifelong functional imaging.",
+      "If plasma or urine shows excess epinephrine, look for an adrenal pheochromocytoma, because head and neck paragangliomas cannot make epinephrine.",
+      "In a carotid body resection, dissect the bifurcation last and have a vascular surgeon scrubbed; ligating the ICA carries a two-in-three risk of a neurologic event.",
+      "Resecting a vagal paraganglioma almost always paralyzes the vocal fold, so most small or stable ones are watched with serial MRI.",
+      "A p16-positive SCC node in level II or III is oropharyngeal cancer even when you can't find the primary; exhaust the search with PET/CT and transoral tonsillectomy and tongue-base mucosectomy before you treat the neck.",
+      "p16 does not mean HPV in a patient with cutaneous SCC; a third of cutaneous metastases stain p16-positive without virus."
     ],
     flashcards: [
-      { q: "What are the three classic head and neck paraganglioma sites and their shared features?", a: "The carotid body (carotid bifurcation), the vagal paraganglia (glomus vagale), and the jugulotympanic region (glomus jugulare). All are highly vascular, slow-growing, usually benign but locally destructive neuroendocrine tumors; a carotid body tumor is pulsatile, mobile side-to-side but not vertically, and splays the carotids (lyre sign) with salt-and-pepper flow voids on MRI. They are never biopsied." },
-      { q: "Describe the Shamblin classification and its purpose.", a: "It grades carotid body tumor resection difficulty/vascular risk: Shamblin I is small with minimal carotid attachment and easily resected; II partially surrounds and adheres to the vessels; III encases the carotid, carrying the highest risk of vascular injury and often requiring vascular reconstruction. Large tumors benefit from preoperative embolization, and dissection stays in a subadventitial plane." },
-      { q: "What hereditary and functional work-up should a head and neck paraganglioma trigger?", a: "Because many are driven by succinate dehydrogenase (SDHx) mutations — younger patients, often multicentric/bilateral — offer genetic testing and screening for additional paragangliomas/pheochromocytoma. Because about 1–3% secrete catecholamines, screen symptomatic patients with plasma or 24-hour urine metanephrines and exclude a pheochromocytoma before intervention." },
-      { q: "How do schwannomas and neurofibromas differ clinically and surgically?", a: "Schwannomas are encapsulated and arise eccentrically from a nerve, so they can often be enucleated with fascicle preservation; neurofibromas are unencapsulated and intertwine with the nerve fascicles, so resection usually sacrifices the nerve. Neurofibromas associate with NF1, and plexiform neurofibromas can transform to malignant peripheral nerve sheath tumor (MPNST)." },
-      { q: "A cervical schwannoma causes Horner syndrome. Which nerve is involved, and which nerve would cause hoarseness instead?", a: "Horner syndrome implicates the cervical sympathetic chain. A vagal (CN X) schwannoma would instead cause hoarseness from vocal fold paralysis. The nerve of origin predicts the deficit." },
-      { q: "Outline the management of a cervical soft-tissue sarcoma.", a: "Characterize with MRI, obtain a core or incisional biopsy placed so the tract can be excised later, and treat with wide local excision to negative margins plus radiation therapy; add chemotherapy for rhabdomyosarcoma. Care should be coordinated by a sarcoma multidisciplinary team." },
-      { q: "Why must a suspected paraganglioma never be biopsied, and what is done instead?", a: "They are extremely vascular, so a needle or open biopsy risks serious hemorrhage without adding needed information. Instead they are imaged (CTA/MRA or MRI showing the lyre sign and salt-and-pepper flow voids), screened biochemically and genetically, and managed by surgery (often after embolization) or radiation." }
+      { q: "Which regional cancers most often present as a neck mass?", a: "Cutaneous SCC, melanoma and Merkel cell carcinoma, and mucosal, salivary and thyroid primaries. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span>" },
+      { q: "How does AJCC 8 stage a p16-positive SCC neck node with no primary found?", a: "As oropharyngeal cancer, T0 with p16-positive nodes; an EBV-positive node is staged as nasopharyngeal carcinoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1760]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span>" },
+      { q: "What should happen when FNA of a cystic level II–III mass in an adult is benign?", a: "Repeat the biopsy with p16 testing and image the oropharynx and neck; a benign result does not end the workup. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1761–1762]</span>" },
+      { q: "What proportion of paragangliomas occur in the head and neck, and how often do head and neck PGLs metastasize?", a: "65–70% of all PGLs; 6–19% develop metastases. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1762]</span>" },
+      { q: "What are zellballen?", a: "Nests of chief (type 1) cells surrounded by sustentacular (type 2) cells in paraganglioma; chief cells stain for NSE, chromogranin A and synaptophysin, sustentacular cells for S-100. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1762]</span>" },
+      { q: "Where exactly is the carotid body and what supplies it?", a: "In the adventitia of the posteromedial bifurcation, attached by the Mayer ligament carrying feeders mainly from the ECA; innervated by the Hering nerve from CN IX. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span>" },
+      { q: "What fraction of paragangliomas are germline, and how many 'sporadic' ones carry a mutation?", a: "About 40% are germline; about 12% of apparently sporadic cases carry a mutation. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span>" },
+      { q: "Which SDH gene is most common in familial PGL and how is it inherited?", a: "SDHD (PGL1), with paternal transmission; HNPGL in 97.7% of carriers and penetrance 86% by age 50. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763]</span>" },
+      { q: "Why does SDHB matter?", a: "It is found in 36% of metastatic PGLs and predicts progression and poorer survival, though only 42.7% of carriers get a head and neck PGL. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763–1764]</span>" },
+      { q: "What is the Fontaine sign?", a: "A carotid PGL that is mobile laterally but not in the craniocaudal direction, because it adheres to the carotid arteries. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { q: "How often are head and neck PGLs functional, and what clue points to an adrenal tumor?", a: "Only 1–3%; excess epinephrine points to adrenal pheochromocytoma, because head and neck PGLs lack PNMT. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { q: "What must be done before operating on a functional PGL?", a: "α- and then β-adrenergic blockade; presurgical biopsy is contraindicated. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { q: "What is the rate of multiple PGLs in sporadic versus familial cases?", a: "About 10% sporadic and 30–50% familial; bilateral carotid PGL is the commonest combination. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { q: "How is malignancy defined in paraganglioma?", a: "Only by metastasis to lymph nodes or distant sites (lung, bone), not by mitoses or capsular invasion; WHO uses 'metastatic'. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764–1765]</span>" },
+      { q: "What are the lyre and lightbulb signs?", a: "Lyre: splaying of the ICA and ECA by a carotid PGL. Lightbulb: homogeneous avid enhancement near arterial density on CTA, helping separate PGL from schwannoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span>" },
+      { q: "What is the salt-and-pepper appearance?", a: "Internal flow voids on T2-weighted MRI in PGLs larger than 2 cm. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span>" },
+      { q: "Which functional scan has the highest sensitivity for PGL?", a: "Ga-68 DOTATATE PET/CT (SSTR2), 94–100%, especially for SDH-related disease. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1767]</span>" },
+      { q: "Define Shamblin groups I–III.", a: "I: localized, minimally attached; II: adherent to or partially surrounding the vessels; III: completely encasing the carotids. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1767]</span>" },
+      { q: "What is the cranial nerve injury rate after carotid PGL surgery, and which nerves?", a: "About 20–24%; vagus 11%, hypoglossal 10%, superior laryngeal 5%; risk rises 1.5× for each cm closer to the skull base. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>" },
+      { q: "What happens when the ICA must be ligated during carotid PGL resection?", a: "CNS complications in 66% and mortality 46% in the 1181-case review, versus 3% CNS events with simple repair. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>" },
+      { q: "When should surgery follow embolization?", a: "Within 24–48 hours, to avoid revascularization, edema and inflammation. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>" },
+      { q: "What local control does radiation give for carotid and vagal PGL?", a: "96.8% in the University of Florida series of 156 tumors; the goal is stabilization, not cure. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769]</span>" },
+      { q: "What is baroreflex failure and how is it treated?", a: "After bilateral carotid PGL excision: labile hypertension and tachycardia from 24–72 hours; nitroprusside or labetalol early, clonidine long term. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769]</span>" },
+      { q: "How does vagal PGL differ from carotid PGL on imaging, and why is it usually observed?", a: "It displaces the carotids anteriorly without splaying; resection almost always sacrifices the vagus, so wait-and-scan suits most. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span>" },
+      { q: "Which systemic therapy was recently approved for metastatic PGL?", a: "Belzutifan, a HIF-2α inhibitor: disease control 85% and response 26% in LITESPARK-015. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[PMID 42573142]</span>" },
+      { q: "Describe schwannoma histology.", a: "Antoni A (compact spindle cells) and Antoni B (loose hypocellular) areas, with nuclear palisades called Verocay bodies. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1771]</span>" },
+      { q: "What is the most common benign parapharyngeal space tumor?", a: "Pleomorphic adenoma, followed by paraganglioma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1774]</span>" },
+      { q: "Which immunostains are used when FNA of a neck node shows adenocarcinoma?", a: "Thyroglobulin, PAX8, calcitonin and TTF-1 for thyroid; if negative, levels I–III suggest salivary and IV–V an infraclavicular primary. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span>" },
+      { q: "What is the yield of tongue-base mucosectomy after a negative workup?", a: "It finds a tongue-base primary in 78% after negative imaging, PET/CT, examination under anesthesia and tonsillectomy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1776]</span>" },
+      { q: "Which sarcoma is most common in children and which site carries the best prognosis?", a: "Rhabdomyosarcoma; orbital primaries do best and parameningeal ones worst. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1779–1780]</span>" },
+      { q: "What is the risk of MPNST in NF1, and how does it present?", a: "Up to 13%; typically a long-standing mass with recent rapid growth, often painful. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span>" }
     ],
     quiz: [
-      { stem: "A pulsatile lateral neck mass splays the carotid bifurcation on CTA. Which classification grades its resectability, and what is the biopsy rule?",
-        options: ["TNM; biopsy first", "Shamblin; do NOT biopsy", "Bethesda; FNA first", "Bismuth; open biopsy"],
-        correct: 1, explanation: "A carotid body paraganglioma is graded by the Shamblin classification and must not be biopsied (it is highly vascular). TNM/Bismuth (options 0,3) do not apply, and Bethesda/FNA (option 2) is for thyroid cytology, not a vascular paraganglioma." },
-      { stem: "Which genetic mutation underlies many hereditary, often multicentric, head and neck paragangliomas?",
-        options: ["BRCA1", "Succinate dehydrogenase (SDHx)", "APC", "RET only in MEN2A"],
-        correct: 1, explanation: "SDHx (succinate dehydrogenase) mutations drive many hereditary head and neck paragangliomas, which present younger and are often bilateral/multicentric. BRCA1 (option 0) and APC (option 2) are unrelated; RET (option 3) causes MEN2/medullary thyroid cancer, not the typical head and neck paraganglioma syndrome." },
-      { stem: "Before operating on a paraganglioma in a patient with palpitations and episodic hypertension, you should:",
-        options: ["Proceed immediately to surgery", "Screen plasma/urine metanephrines and exclude pheochromocytoma", "Start antibiotics", "Order an audiogram"],
-        correct: 1, explanation: "Symptoms of catecholamine excess mandate screening with plasma or urine metanephrines and exclusion of a pheochromocytoma before surgery or embolization, to avoid an intraoperative hypertensive crisis. Immediate surgery (option 0) is unsafe; antibiotics (option 2) and audiogram (option 3) are irrelevant." },
-      { stem: "A well-encapsulated neck tumor arising eccentrically from the vagus nerve causes hoarseness. The most likely diagnosis is:",
-        options: ["Neurofibroma", "Vagal schwannoma", "Carotid body tumor", "Lipoma"],
-        correct: 1, explanation: "An encapsulated, eccentric nerve tumor causing a vagal deficit (hoarseness) is a vagal schwannoma, often enucleable. A neurofibroma (option 0) is unencapsulated and intertwined; a carotid body tumor (option 2) is a vascular paraganglioma; a lipoma (option 3) is fatty and non-neural." },
-      { stem: "Which feature distinguishes a neurofibroma from a schwannoma and raises malignant-transformation concern?",
-        options: ["Encapsulation", "Unencapsulated, intertwined with fascicles; NF1 / plexiform type", "Pulsatility", "Salt-and-pepper MRI"],
-        correct: 1, explanation: "Neurofibromas are unencapsulated and intertwine with nerve fascicles (so resection sacrifices the nerve), associate with NF1, and in the plexiform form can transform to MPNST. Encapsulation (option 0) describes schwannoma; pulsatility and salt-and-pepper MRI (options 2,3) describe paragangliomas." },
-      { stem: "A pediatric posterior-neck soft-tissue malignancy is most likely:",
-        options: ["Rhabdomyosarcoma", "Carotid body tumor", "Warthin tumor", "Pleomorphic adenoma"],
-        correct: 0, explanation: "Rhabdomyosarcoma is the most common soft-tissue sarcoma of the head and neck in children, treated with biopsy, wide excision, radiation, and chemotherapy. Carotid body tumor (option 1) is a vascular paraganglioma; Warthin (option 2) and pleomorphic adenoma (option 3) are salivary tumors." }
+      { stem: "A 45-year-old woman has a painless, pulsatile level II mass that moves side to side but not up and down. The next step is:",
+        options: ["FNA in clinic", "Excisional biopsy", "Contrast CT or MRI of the neck", "Antibiotics and review in 2 weeks"],
+        correct: 2, explanation: "This is the Fontaine sign of a carotid PGL; vascular tumors must be ruled out before any needle, and imaging (lyre sign, flow voids) is usually diagnostic. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1784]</span>" },
+      { stem: "A patient with a carotid PGL has headaches and palpitations, and plasma metanephrines are raised with predominant epinephrine. You should suspect:",
+        options: ["A secreting carotid PGL", "An adrenal pheochromocytoma", "Medullary thyroid cancer", "Laboratory error"],
+        correct: 1, explanation: "Head and neck PGLs lack PNMT and cannot make epinephrine, so excess epinephrine points to an adrenal pheochromocytoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { stem: "Which genetic finding most increases the risk of metastatic paraganglioma?",
+        options: ["SDHD", "SDHC", "SDHB", "SDHAF2"],
+        correct: 2, explanation: "SDHB is found in 36% of metastatic PGLs and predicts progression; SDHD causes more head and neck tumors and multicentricity; SDHC and SDHAF2 are rare with low malignancy. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1763–1764]</span>" },
+      { stem: "On MRA, a mass at the carotid bifurcation completely encases the internal and external carotid arteries. Its Shamblin group is:",
+        options: ["I", "II", "III", "IV"],
+        correct: 2, explanation: "Shamblin III tumors encase the carotids and may need vessel replacement; there is no group IV in the original system. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1767]</span>" },
+      { stem: "During resection of a large carotid PGL, which step reduces the risk of carotid rupture?",
+        options: ["Start at the bifurcation", "Dissect the bifurcation last", "Routine intraoperative shunting", "Ligate the ICA early"],
+        correct: 1, explanation: "The bifurcation is the most tenuous area and should be dissected last; routine shunting is not recommended, and ICA ligation carries a 66% CNS complication rate. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1768]</span>" },
+      { stem: "A 62-year-old with a 2.5 cm asymptomatic vagal paraganglioma and normal vocal folds asks about treatment. The usual recommendation is:",
+        options: ["Immediate resection", "Wait-and-scan with serial MRI", "Embolization alone", "Total laryngectomy"],
+        correct: 1, explanation: "Resection almost always sacrifices the vagus, so small, nongrowing or asymptomatic vagal PGLs are observed; treatment is indicated if symptomatic or growing over 20% in a year. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span>" },
+      { stem: "After staged bilateral carotid PGL excision, a patient develops wide blood pressure swings and tachycardia on day 2. The cause is:",
+        options: ["Stroke", "Baroreflex failure", "Catecholamine release from residual tumor", "Hypocalcemia"],
+        correct: 1, explanation: "Bilateral carotid sinus denervation causes baroreflex failure with labile hypertension and tachycardia starting 24–72 hours after surgery. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1769]</span>" },
+      { stem: "FNA of a level II node shows p16-positive SCC; examination, CT and PET/CT show no primary. The next step is:",
+        options: ["Neck dissection now", "Operative endoscopy with ipsilateral palatine tonsillectomy and frozen section", "Random biopsies of all subsites", "Observation"],
+        correct: 1, explanation: "Directed operative evaluation and tonsillectomy with frozen section come next, then tongue-base mucosectomy if needed; random biopsies are low yield, and neck dissection waits until the primary search is exhausted. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1776]</span>" },
+      { stem: "A patient with many prior cutaneous SCCs of the scalp has a p16-positive SCC parotid node. What is true?",
+        options: ["It proves an oropharyngeal primary", "p16 is unreliable here; cutaneous metastases can be p16-positive without HPV", "EBV testing confirms the skin origin", "No further workup is needed"],
+        correct: 1, explanation: "In one study 31% of metastatic cutaneous SCCs were p16-positive with no high-risk HPV, so p16 is not a surrogate for HPV in this setting; endoscopy is still needed. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1775]</span>" },
+      { stem: "An 18-year-old has a solitary well-encapsulated mass on the vagus nerve with Antoni A and B areas. The best initial approach if asymptomatic is:",
+        options: ["Open biopsy", "Observation", "Radiation", "Neck dissection"],
+        correct: 1, explanation: "Asymptomatic schwannomas without cranial nerve deficit may be observed; most authors avoid biopsy, and surgery is for symptoms, growth or cosmesis. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1773]</span>" },
+      { stem: "Which primary neck sarcoma setting is an exception where elective neck dissection may be considered?",
+        options: ["Pleomorphic sarcoma of the neck", "Angiosarcoma of the scalp", "Synovial sarcoma", "Chondrosarcoma"],
+        correct: 1, explanation: "Scalp angiosarcoma has a higher rate of nodal metastasis, so elective neck dissection may be considered; most other sarcomas rarely spread to nodes. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1782]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1779]</span> <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span>" },
+      { stem: "A man with NF1 reports that a neck lump present for years has recently grown quickly and become painful. You suspect:",
+        options: ["Lipoma", "Malignant peripheral nerve sheath tumor", "Branchial cyst infection", "Reactive node"],
+        correct: 1, explanation: "NF1 carries up to a 13% risk of MPNST, which typically presents as a long-standing mass with recent rapid enlargement and pain. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1783]</span>" }
     ],
     signs: [
-      { name: "Fontaine sign", category: "clinical", description: "A carotid-space mass mobile side-to-side but not in the vertical plane.", implication: "Tethered to the carotid — paraganglioma/carotid body tumor." },
-      { name: "Lyre sign", category: "imaging", description: "Splaying of the internal and external carotids by a bifurcation mass.", implication: "Carotid body paraganglioma — image, never biopsy." },
-      { name: "Salt-and-pepper MRI", category: "imaging", description: "Mixed flow voids and hyperintense foci within a vascular neck mass.", implication: "Paraganglioma." },
-      { name: "Horner syndrome with neck mass", category: "clinical", description: "Ptosis, miosis, anhidrosis plus a lateral neck mass.", implication: "Cervical sympathetic chain tumor (e.g., schwannoma)." },
-      { name: "Bilateral/multicentric paragangliomas", category: "clinical", description: "More than one paraganglioma, often in a younger patient.", implication: "Suspect hereditary SDHx — genetic testing and screening." }
+      { name: "Fontaine sign", category: "clinical", description: "A lateral neck mass mobile side to side but not up and down.", implication: "Carotid paraganglioma adherent to the carotids; image before any needle. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1764]</span>" },
+      { name: "Lyre sign", category: "imaging", description: "Splaying of the internal and external carotid arteries by a mass at the bifurcation.", implication: "Diagnostic of carotid paraganglioma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span>" },
+      { name: "Salt-and-pepper", category: "imaging", description: "Internal flow voids on T2-weighted MRI in a mass over 2 cm.", implication: "Paraganglioma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span>" },
+      { name: "Lightbulb sign", category: "imaging", description: "Homogeneous avid enhancement approaching arterial density on CTA.", implication: "Favors paraganglioma over schwannoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1765]</span>" },
+      { name: "Anterior carotid displacement without splaying", category: "imaging", description: "ICA and ECA pushed forward together by a posterior carotid sheath mass.", implication: "Vagal paraganglioma rather than carotid body tumor. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1770]</span>" },
+      { name: "Sunburst pattern", category: "imaging", description: "Radiating spiculated bone formation on CT of the jaw.", implication: "Osteosarcoma. <span style='font-size:.8em;color:#64748b;white-space:nowrap;'>[Cummings 8e Ch. 113, p. 1780]</span>" }
     ],
     podcastTitle: "Deep Dive · Neoplasms of the Neck",
-    podcastDuration: "~17 min - deep dive",
+    podcastDuration: "~15 min - exam prep",
     podcastScript: [
-      { speaker: "host",   text: "Welcome to ENT Academy — Elena with Marcus. Last time we covered how to think about any neck mass. Today we zoom in on the primary tumors that actually grow in the neck itself. Marcus, frame it." },
-      { speaker: "cohost", text: "Right — so take away the three big categories we handle elsewhere: metastatic lymph nodes, which are the commonest adult neck mass, thyroid tumors, and salivary tumors. What's left — the true primary neoplasms of the neck — come from paraganglia, peripheral nerves, soft tissue, and vessels. And two families dominate: paragangliomas and peripheral nerve sheath tumors, with sarcomas as the rare malignant group. If you own those, you own this chapter." },
-      { speaker: "host",   text: "Paragangliomas first. Where do they come from and how do they present?" },
-      { speaker: "cohost", text: "They arise from paraganglionic neuroendocrine tissue at three classic spots: the carotid body at the bifurcation, the vagal paraganglia — glomus vagale — and the jugulotympanic region — glomus jugulare. They're intensely vascular, slow-growing, usually benign but locally destructive. A carotid body tumor presents as a pulsatile lateral neck mass that you can wiggle side to side but not up and down — that's Fontaine's sign, because it's tethered to the carotid. On imaging it splays the internal and external carotids apart — the lyre sign — and on MRI you see a salt-and-pepper pattern from all the flow voids. And the rule you never break: do not biopsy it. It's a bag of blood vessels." },
-      { speaker: "host",   text: "The Shamblin classification — what is it and why does it matter?" },
-      { speaker: "cohost", text: "It grades how hard the carotid body tumor will be to peel off the vessels. Shamblin one is small with minimal attachment — straightforward. Shamblin two partially surrounds and adheres to the carotid. Shamblin three encases the carotid — highest risk of vascular injury, and you may have to reconstruct the artery. It matters because it drives your preop planning: large tumors get preoperative embolization to shrink the blood supply, you dissect in a subadventitial plane right on the vessel wall, and you protect the nerves in the neighborhood — the vagus and the hypoglossal especially, plus the sympathetic chain." },
-      { speaker: "host",   text: "Two work-ups you can't skip with paragangliomas." },
-      { speaker: "cohost", text: "Genetic and functional. Genetically, a big fraction are hereditary, driven by succinate dehydrogenase mutations — the SDHx genes. Those patients are younger and frequently have multiple or bilateral tumors, so when I see a young patient or more than one paraganglioma, I offer genetic testing and screen them for other paragangliomas and for pheochromocytoma. Functionally, a small minority — roughly one to three percent in the head and neck — actually secrete catecholamines. So if the patient has palpitations, episodic hypertension, flushing, I screen plasma or twenty-four-hour urine metanephrines and rule out a pheochromocytoma before I operate or embolize — otherwise you can trigger a hypertensive crisis on the table." },
-      { speaker: "host",   text: "Move to nerve sheath tumors — the schwannoma-versus-neurofibroma distinction." },
-      { speaker: "cohost", text: "Schwannomas are encapsulated and grow eccentrically off one side of a nerve, so you can often shell them out and preserve the fascicles. The nerve of origin tells you the deficit: a vagal schwannoma gives hoarseness from vocal fold paralysis, and a cervical sympathetic chain schwannoma can give you Horner syndrome — ptosis, miosis, anhidrosis. Neurofibromas are the opposite surgically: unencapsulated, woven right through the nerve fascicles, so taking one out usually means sacrificing the nerve. They're associated with neurofibromatosis type one, and the plexiform variety can transform into a malignant peripheral nerve sheath tumor — an MPNST — so new pain or rapid growth in an NF1 patient is a red flag." },
-      { speaker: "host",   text: "And the sarcomas." },
-      { speaker: "cohost", text: "Rare and heterogeneous — liposarcoma, synovial sarcoma, and in children rhabdomyosarcoma, which is the big pediatric one. The principles are sarcoma principles: characterize with MRI, biopsy by core or incisional technique placed so the tract can be excised with the specimen later, and then wide local excision to negative margins plus radiation, with chemotherapy added for rhabdomyosarcoma. All of it coordinated by a sarcoma multidisciplinary team, because margins and sequencing decide outcome." },
-      { speaker: "host",   text: "Case: a 35-year-old with a painless, pulsatile left neck mass; MRI shows splayed carotids and a salt-and-pepper signal, and she mentions her mother had a similar neck tumor. Walk it." },
-      { speaker: "cohost", text: "Imaging already tells me carotid body paraganglioma — lyre sign, salt-and-pepper, pulsatile — so no biopsy. The family history and her young age scream hereditary, so I send SDHx genetic testing and screen her for additional and contralateral paragangliomas and pheochromocytoma. I ask about catecholamine symptoms and check metanephrines; if positive, pheo gets excluded and alpha-blockade handled before anything invasive. I grade the tumor by Shamblin on imaging to plan the operation, arrange preoperative embolization if it's large, and consent her specifically for vagus and hypoglossal nerve risk and possible vascular reconstruction. Radiation is an alternative in higher-risk or multifocal disease." },
-      { speaker: "host",   text: "Takeaways." },
-      { speaker: "cohost", text: "One: a pulsatile neck mass with Fontaine's sign and a lyre sign is a paraganglioma — image it with CTA or MRI, and never biopsy it. Two: Shamblin grades carotid body resection risk, large tumors get preop embolization, and every paraganglioma earns SDHx genetic testing plus metanephrine screening with pheochromocytoma excluded before surgery." },
-      { speaker: "host",   text: "And three." },
-      { speaker: "cohost", text: "Three: schwannomas are encapsulated and often enucleable — vagal means hoarseness, sympathetic chain means Horner — while neurofibromas intertwine with the nerve, link to NF1, and can transform to MPNST; and cervical sarcomas get MRI, tract-planned biopsy, and wide excision plus radiation." },
-      { speaker: "host",   text: "Vascular, neural, or sarcomatous — know the family, and never needle a lyre sign." },
-      { speaker: "cohost", text: "That's the chapter." }
+      { speaker: "host",   text: "Welcome to ENT Academy — I'm Elena with Marcus. Today: tumors that start in the neck itself — paragangliomas, nerve sheath tumors, sarcomas — and the unknown primary." },
+      { speaker: "cohost", text: "The first rule: primary neck tumors are rare, and metastases are common. Most cystic neck masses in adults are HPV-related oropharyngeal metastases, and since 2018 a p16-positive node is staged as oropharyngeal cancer even if you never find the primary." },
+      { speaker: "host",   text: "And the second rule?" },
+      { speaker: "cohost", text: "Before you put a needle in a neck mass, rule out a vascular tumor. A pulsatile mass that moves side to side but not up and down — the Fontaine sign — is a carotid body tumor until imaging says otherwise." },
+      { speaker: "host",   text: "Let's do paragangliomas. Who gets them?" },
+      { speaker: "cohost", text: "They're the most common benign vascular tumor of the neck. Carotid first, then jugulotympanic, then vagal. Women predominate, up to eight to one. Head and neck ones are parasympathetic, so only one to three percent secrete catecholamines." },
+      { speaker: "host",   text: "And genetics is huge here." },
+      { speaker: "cohost", text: "About forty percent are germline — the most heritable tumor we know — and around twelve percent of apparently sporadic cases carry a mutation. So everyone gets genetic testing. SDHD is the commonest, inherited through the father, and gives multiple tumors. SDHB gives fewer head and neck tumors but is found in about a third of metastatic cases." },
+      { speaker: "host",   text: "How do you screen for a secreting tumor?" },
+      { speaker: "cohost", text: "Ask about headaches, palpitations, flushing, sweating and blood pressure spikes, and check plasma metanephrines or a 24-hour urine. If epinephrine is high, look at the adrenal, because head and neck paragangliomas can't make epinephrine. A functional tumor gets alpha then beta blockade and is never biopsied." },
+      { speaker: "host",   text: "Imaging signs?" },
+      { speaker: "cohost", text: "The lyre sign — the internal and external carotids splayed apart. On MRI, salt-and-pepper flow voids in tumors over two centimeters, and fast uptake and washout. And for functional imaging, gallium sixty-eight DOTATATE PET, ninety-four to a hundred percent sensitive." },
+      { speaker: "host",   text: "When is a paraganglioma malignant?" },
+      { speaker: "cohost", text: "Only when it has metastasized — to nodes, lung or bone. Mitoses and capsular invasion don't count. About six percent of carotid tumors and ten percent of vagal tumors metastasize." },
+      { speaker: "host",   text: "Shamblin classification." },
+      { speaker: "cohost", text: "Group one is small and barely attached. Group two partly wraps the vessels. Group three encases them completely. It predicts difficulty and nerve injury, but it ignores how high the tumor goes toward the skull base." },
+      { speaker: "host",   text: "Surgery — what are the risks?" },
+      { speaker: "cohost", text: "Cranial nerve injury in about twenty to twenty-four percent: vagus eleven, hypoglossal ten, superior laryngeal five. The risk rises one and a half times for every centimeter closer to the skull base. And if the internal carotid has to be tied off, neurologic complications reach sixty-six percent. So a vascular surgeon is in the room, and you dissect the bifurcation last." },
+      { speaker: "host",   text: "And alternatives?" },
+      { speaker: "cohost", text: "Small asymptomatic tumors can be watched — the median doubling time is about seven years. Radiation gives about ninety-seven percent local control, mostly for poor surgical candidates. Embolization is still debated. For metastatic disease, PRRT and somatostatin analogues, and now belzutifan, a HIF-2 alpha inhibitor that controlled disease in eighty-five percent in its trial." },
+      { speaker: "host",   text: "What about vagal paragangliomas?" },
+      { speaker: "cohost", text: "They push the carotids forward without splaying them. And removing one almost always sacrifices the vagus, so most are watched. If someone has bilateral tumors, the priority is saving at least one vagus, and after bilateral carotid surgery you watch for baroreflex failure — wild blood pressure and tachycardia from day one to three." },
+      { speaker: "host",   text: "Nerve sheath tumors." },
+      { speaker: "cohost", text: "Schwannomas are encapsulated, with Antoni A and B areas and Verocay bodies. Most surgeons don't biopsy them, and asymptomatic ones can be watched. Neurofibromas are unencapsulated; in NF1 the worry is malignant peripheral nerve sheath tumor, up to thirteen percent lifetime risk." },
+      { speaker: "host",   text: "Now the unknown primary." },
+      { speaker: "cohost", text: "Test level two and three squamous nodes for p16, and EBV if HPV is negative. A p16-positive node is staged T-zero oropharynx; EBV-positive is T-zero nasopharynx. But in a patient with lots of skin cancer, p16 can be positive without HPV, so don't trust it there." },
+      { speaker: "host",   text: "The search sequence?" },
+      { speaker: "cohost", text: "Exam and scope, contrast CT, PET-CT, then operative endoscopy with directed biopsies — never random ones — and palatine tonsillectomy with frozen section. If that's negative, tongue-base mucosectomy finds the primary in about seventy-eight percent. And no neck dissection until the search is done." },
+      { speaker: "host",   text: "Finally, sarcomas." },
+      { speaker: "cohost", text: "About one percent of head and neck cancers. Rhabdomyosarcoma in children — orbit does best, parameningeal worst. In adults, osteosarcoma, angiosarcoma and fibrosarcoma. Most need wide margins and no elective neck, with exceptions like scalp angiosarcoma." },
+      { speaker: "host",   text: "Three takeaways." },
+      { speaker: "cohost", text: "One: rule out a vascular tumor before any needle, and test every paraganglioma patient genetically. Two: a p16-positive node is oropharyngeal cancer — search before you dissect. Three: primary neck sarcomas are rare, and margins matter more than the neck." },
+      { speaker: "host",   text: "That's neoplasms of the neck. See you next time on ENT Academy." }
     ]
   },
   111: {
@@ -35666,6 +35843,52 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
    anatomically accurate teaching schematics. */
 window.__atlasPick=function(el){try{var s=el.closest&&el.closest('svg');if(!s)return;var g=s.querySelectorAll('.atlas-q');g.forEach(function(x){var on=(x===el);x.style.opacity=on?'1':'0.32';var r=x.querySelector('rect,circle,ellipse');if(r)r.setAttribute('stroke-width',on?'3':'1.2');});}catch(e){}};
 const ANATOMY_SVG = {
+  carotidSpacePGL: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
+    <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Carotid space masses (schematic, not to scale)</text>
+    <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Lateral view of the bifurcation · anterior to the left · head at the top</text>
+    <rect x="30" y="52" width="300" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="350" y="52" width="300" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="180" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">A · Carotid body PGL</text>
+    <text x="500" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">B · Vagal PGL</text>
+    <path d="M180,330 L180,250" stroke="#dc2626" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M180,250 Q120,200 110,100" stroke="#dc2626" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M180,250 Q245,200 250,100" stroke="#dc2626" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="180" cy="205" rx="38" ry="46" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="180" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">tumor in the</text>
+    <text x="180" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">bifurcation</text>
+    <text x="86" y="96" font-size="10" fill="#991b1b">ECA</text>
+    <text x="258" y="96" font-size="10" fill="#991b1b">ICA</text>
+    <text x="192" y="320" font-size="10" fill="#991b1b">CCA</text>
+    <text x="180" y="342" text-anchor="middle" font-size="10" fill="#0f172a">ICA and ECA splayed apart = lyre sign</text>
+    <path d="M500,330 L500,250" stroke="#dc2626" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M500,250 Q440,190 445,100" stroke="#dc2626" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M500,250 Q470,190 485,100" stroke="#dc2626" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="555" cy="175" rx="42" ry="60" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="555" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">behind the</text>
+    <text x="555" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">vessels</text>
+    <path d="M590,120 L615,100" stroke="#64748b" stroke-width="0.8"/>
+    <text x="560" y="96" font-size="9.5" fill="#475569">CN X (nodose ganglion)</text>
+    <text x="410" y="96" font-size="10" fill="#991b1b">ECA</text>
+    <text x="492" y="118" font-size="10" fill="#991b1b">ICA</text>
+    <text x="512" y="320" font-size="10" fill="#991b1b">CCA</text>
+    <path d="M520,215 L470,215" stroke="#0f172a" stroke-width="1.2" fill="none" marker-end="url(#arr110)"/>
+    <defs><marker id="arr110" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0f172a"/></marker></defs>
+    <text x="500" y="342" text-anchor="middle" font-size="10" fill="#0f172a">Both arteries pushed forward together, no splaying</text>
+    <text x="340" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Shamblin groups (cross-section at the bifurcation)</text>
+    <circle cx="105" cy="450" r="34" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+    <circle cx="160" cy="440" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <circle cx="160" cy="472" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="130" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">I · small, minimally attached</text>
+    <path d="M300,420 Q378,404 392,456 Q380,500 300,486 Q336,468 334,456 Q336,440 300,420 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+    <circle cx="352" cy="440" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <circle cx="352" cy="472" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="340" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">II · partly surrounding</text>
+    <ellipse cx="550" cy="456" rx="58" ry="46" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+    <circle cx="550" cy="440" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <circle cx="550" cy="472" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="550" y="512" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">III · encasing the vessels</text>
+    <text x="340" y="545" text-anchor="middle" font-size="9.5" fill="#64748b">Source: Cummings 8e Ch. 113, pp. 1763, 1765, 1767, 1770 · red circles = ICA and ECA</text>
+  </svg>`,
   neckUSTransverse: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" style="background:#fdfbf7;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;">
     <text x="340" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Transverse central neck on ultrasound (schematic, not to scale)</text>
     <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">Viewed from below like CT · patient's right on the screen's left · probe on the skin at the top</text>
